@@ -9,11 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/dami.css">
 <link rel="stylesheet" href="css/dami2.css?v=1120z">
-<link rel="stylesheet" href="css/produkt.css">
+<link rel="stylesheet" href="css/produkt.css?v=1201a">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js"></script>
-<script src="js/dami.js?v=1120z"></script>
-<script src="js/track.js?v=1121a"></script>
+<script src="../data/catalog-malfini.js?v=2612011833"></script>
+<script src="js/dami.js?v=1201a"></script>
+<script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
 </head>
 <body class="pg-prod">
@@ -74,9 +75,12 @@
   if (cat) crumbs.push([catUrl(cat), D.cats[cat].name]);
   const backUrl = crumbs.at(-1)[0];
   const vt = (() => { try { const v = sessionStorage.getItem("dami-vt") === p.id; sessionStorage.removeItem("dami-vt"); return v; } catch { return false; } })();
-  const imgs = p.img.length ? p.img : ["../assets/img/logo-light.png"];
+  /* produkt z feedu dodávateľa: fotky podľa farby, cena a dostupnosť podľa veľkosti */
+  const feed = !!p.colors[0]?.vr;
+  const colorImgs = i => { const c = p.colors[i]; return c?.img?.length ? (i === 0 ? [p.img[0], ...c.img.slice(1)] : c.img) : null; };
+  let imgs = (feed && colorImgs(0)) || (p.img.length ? p.img : ["../assets/img/logo-light.png"]);
   const mailQ = `mailto:${FIRM.mail}?subject=${encodeURIComponent("Cena: " + p.name)}&body=${encodeURIComponent("Dobrý deň,\nzaujíma ma cena produktu " + p.name + ".\n" + location.href)}`;
-  const priceHtml = onRequest ? `<b>Cena na dopyt</b>` : `<b>${eur(p.price)}</b>${sale ? `<s>${eur(p.was)}</s>` : ""}<small>s DPH</small>`;
+  const priceHtml = onRequest ? `<b>Cena na dopyt</b>` : `${p.priceMax > p.price ? "<small data-from>od</small>" : ""}<b data-price>${eur(p.price)}</b>${sale ? `<s>${eur(p.was)}</s>` : ""}<small>s DPH</small>`;
   const addBtn = (cls = "") => onRequest ? `<a class="btn btn--red btn--add ${cls}" href="${mailQ}">${ico("mail")} Opýtať sa na cenu</a>` : `<button class="btn btn--red btn--add ${cls}" data-add>${ico("cart")} Do košíka</button>`;
 
   /* hodí sa k tomu: po jednom produkte z ďalších podkategórií tej istej sekcie */
@@ -90,7 +94,7 @@
       <div class="pc__img fitc__img"><img src="${x.img[0]}" alt="${esc(x.name)}" loading="lazy" decoding="async"></div>
       <div class="fitc__b"><h3 class="pc__name"><a href="${prodUrl(x.id)}">${esc(x.name)}</a></h3>
         ${x.sizes.length ? `<div class="fitc__sz">${x.sizes.slice(0, 5).map(z => `<i>${esc(z)}</i>`).join("")}${x.sizes.length > 5 ? `<i class="m">+${x.sizes.length - 5}</i>` : ""}</div>` : ""}
-        <div class="fitc__price">${eur(x.price)}${x.was > x.price ? `<s>${eur(x.was)}</s>` : ""}</div>
+        <div class="fitc__price">${DAMI.priceTxt(x)}${x.was > x.price ? `<s>${eur(x.was)}</s>` : ""}</div>
         <button class="pc__add" data-quick="${esc(x.id)}">${ico("cart2")} Do košíka</button></div></article>`;
 
   const STK = `<a class="pstk" href="predajna.html" aria-label="Príď si ho vyskúšať do predajne v Piešťanoch"><img src="img/hand-white.svg" alt="" width="458" height="600"><span>Príď si ${sec === "obuv" ? "ju" : "ho"}<br>vyskúšať</span>
@@ -115,8 +119,8 @@
       <h1>${esc(nm)}</h1>
       <div class="price ${sale ? "is-sale" : ""}">${priceHtml}</div>
       <div id="vyber"></div>
-      ${p.colors.length ? `<div class="opt" data-opt="color"><div class="opt__hd"><b>Farba</b><span data-color-name>${p.colors.length === 1 ? esc(p.colors[0].n) : ""}</span><span class="opt__err">Vyber farbu</span></div>
-        <div class="swb">${p.colors.map((c, i) => `<button class="${p.colors.length === 1 ? "is-on" : ""}" data-color="${i}" title="${esc(c.n)}" aria-label="${esc(c.n)}" style="background:${c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0]}"></button>`).join("")}</div></div>` : ""}
+      ${p.colors.length ? `<div class="opt" data-opt="color"><div class="opt__hd"><b>Farba</b><span data-color-name>${p.colors.length === 1 || feed ? esc(p.colors[0].n) : ""}</span><span class="opt__err">Vyber farbu</span></div>
+        <div class="swb">${p.colors.map((c, i) => `<button class="${p.colors.length === 1 || (feed && !i) ? "is-on" : ""}" data-color="${i}" title="${esc(c.n)}" aria-label="${esc(c.n)}" style="background:${c.sw || (c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0])}"></button>`).join("")}</div></div>` : ""}
       ${p.sizes.length ? `<div class="opt" data-opt="size"><div class="opt__hd"><b>Veľkosť</b><span class="opt__err">Vyber veľkosť</span><button class="sztab" data-tabgo="size">Tabuľka veľkostí</button></div>
         <div class="szb">${p.sizes.map((s, i) => `<button class="${p.sizes.length === 1 ? "is-on" : ""}" data-size="${i}" aria-pressed="${p.sizes.length === 1}">${esc(s)}</button>`).join("")}</div></div>` : ""}
       ${p.price ? `<div class="opt" data-opt="logo"><div class="opt__hd"><b>Logo firmy</b><span class="opt__note">cenu potvrdíme podľa loga</span></div>
@@ -126,6 +130,7 @@
           <textarea data-lgo-note rows="2" maxlength="300" placeholder="Predstava: kde má byť logo (hruď, chrbát, rukáv), veľkosť, farby…"></textarea>
           <p class="lgo-hint">Logo môžete poslať aj neskôr na ${FIRM.mail}. Pred výrobou vám pošleme náhľad a cenu na potvrdenie.</p>
         </div></div>` : ""}
+      ${feed ? `<p class="avail" data-stock style="display:none"><i></i><span></span></p>` : ""}
       <div class="buy">
         <span class="buy__lab">Množstvo</span>
         <div class="buy__row"><div class="qty"><button data-qd="-1" aria-label="Menej">−</button><input data-qty value="1" inputmode="numeric" aria-label="Množstvo"><button data-qd="1" aria-label="Viac">+</button></div>
@@ -133,7 +138,8 @@
       </div>
       <a class="btn rez" href="mailto:${FIRM.mail}" data-rez>${ico("store")} Rezervovať na vyskúšanie v predajni</a>
       <p class="avail"><i></i>Osobný odber v predajni ${esc(FIRM.street)}</p>
-      <p class="dlv">${ico("truck")}<span>Objednaj dnes, doručíme zvyčajne do <b>${DAMI.deliveryDate()}</b> · nad ${DAMI.FREE} € zadarmo</span></p>
+      ${feed ? `<p class="dlv">${ico("truck")}<span>Doručenie po Slovensku · nad ${DAMI.FREE} € zadarmo</span></p>`
+        : `<p class="dlv">${ico("truck")}<span>Objednaj dnes, doručíme zvyčajne do <b>${DAMI.deliveryDate()}</b> · nad ${DAMI.FREE} € zadarmo</span></p>`}
       <div class="pacc" data-acc></div>
       <ul class="bens">
         <li>${ico("truck")}Doručenie po Slovensku</li>
@@ -175,7 +181,7 @@
     mat: () => `<div class="pp"><div class="pp__main">${matSpecs.length ? specList(matSpecs) : ""}${matLines.filter(l => !matSpecs.some(([k, v]) => l.includes(v))).slice(0, 6).map(l => `<p>${esc(l)}</p>`).join("")}
       ${!matSpecs.length && !matLines.length ? `<p>Zloženie materiálu je uvedené na etikete výrobku. Ak ho potrebuješ vedieť vopred, zavolaj nám na ${tel}.</p>` : ""}</div>
       <div class="pp__side"><h3>Starostlivosť</h3><p>Pri praní a žehlení sa riaď symbolmi na etikete výrobcu. S výberom materiálu pre tvoju prevádzku ti radi poradíme v predajni.</p></div></div>`,
-    size: () => `<div class="pp"><div class="pp__main">${p.sizes.length ? `<p>Dostupné veľkosti tohto produktu:</p><div class="szlist">${p.sizes.map(s => `<i>${esc(s)}</i>`).join("")}</div>` : "<p>Tento produkt sa predáva v univerzálnej veľkosti.</p>"}</div>
+    size: () => `<div class="pp"><div class="pp__main">${p.sizes.length ? `<p>Dostupné veľkosti tohto produktu:</p><div class="szlist">${p.sizes.map(s => `<i>${esc(s)}</i>`).join("")}</div>` : "<p>Tento produkt sa predáva v univerzálnej veľkosti.</p>"}${p.sizeChart ? `<p><a href="${p.sizeChart}" target="_blank" rel="noopener"><b>Tabuľka veľkostí výrobcu (PDF)</b></a></p>` : ""}</div>
       <div class="pp__side"><h3>Nevieš veľkosť?</h3><p>Presné miery sa líšia podľa výrobcu. Zavolaj nám na ${tel} alebo si produkt príď vyskúšať do predajne na ${esc(FIRM.street)} v Piešťanoch.</p></div></div>`,
   };
   const panel = $("[data-panel]");
@@ -191,15 +197,40 @@
   gal.addEventListener("scroll", () => { const i = Math.round(gal.scrollLeft / gal.clientWidth); if (i !== cur) mark(i); }, { passive: true });
 
   /* ---------- výber variantu ---------- */
-  const sel = { color: p.colors.length === 1 ? 0 : -1, size: p.sizes.length === 1 ? 0 : -1 };
+  const sel = { color: p.colors.length === 1 || feed ? 0 : -1, size: p.sizes.length === 1 ? 0 : -1 };
   const qtyIn = $("[data-qty]");
+  function setImgs(list) {
+    imgs = list; cur = 0;
+    gal.innerHTML = imgs.map((s, i) => `<div class="stage__slide"><img src="${s}" alt="${i ? "" : esc(p.name)}" ${i ? "loading=lazy" : "data-main"}></div>`).join("");
+    const dots = $(".stage__dots"), th = $(".thumbs");
+    if (dots) dots.innerHTML = imgs.map((_, i) => `<button class="${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"></button>`).join("");
+    if (th) th.innerHTML = imgs.map((s, i) => `<button class="thumb ${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"><img src="${s}" alt=""></button>`).join("");
+    gal.scrollTo({ left: 0 });
+  }
+  function refreshVar() {
+    if (!feed) return;
+    const v = p.colors[sel.color].vr, all = Object.values(v);
+    $$("[data-size]").forEach(b => { const x = v[p.sizes[+b.dataset.size]]; b.disabled = !x || !x[1]; b.title = !x ? "V tejto farbe sa nevyrába" : x[1] ? "" : "Momentálne nie je skladom u dodávateľa"; });
+    let x = sel.size >= 0 ? v[p.sizes[sel.size]] : null;
+    if (sel.size >= 0 && (!x || !x[1])) { sel.size = -1; x = null; $$("[data-size]").forEach(b => { b.classList.remove("is-on"); b.setAttribute("aria-pressed", false); }); }
+    const lo = Math.min(...all.map(a => a[0])), hi = Math.max(...all.map(a => a[0]));
+    const from = !x && hi > lo, txt = eur(x ? x[0] : lo);
+    $("[data-price]").textContent = txt;
+    const f = $("[data-from]"); if (f) f.style.display = from ? "" : "none";
+    $(".pbar__p").textContent = (from ? "od " : "") + txt;
+    const st = $("[data-stock]"), any = all.some(a => a[1]);
+    st.style.display = x || !any ? "" : "none";
+    st.classList.toggle("is-off", !any);
+    st.querySelector("span").textContent = x ? "Skladom u dodávateľa" : "Táto farba momentálne nie je skladom u dodávateľa";
+  }
+  refreshVar();
   document.addEventListener("click", e => {
     const t = e.target.closest("button, [data-stage], a[data-rez]"); if (!t) return;
     if (t.dataset.img) showImg(+t.dataset.img);
     else if (t.matches("[data-pfav]")) { const on = toggleFav(p.id); t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", on); toast(on ? "Pridané k obľúbeným" : "Odstránené z obľúbených"); }
     else if (t.matches("[data-stage]")) { const lb = $("[data-lb]"); lb.querySelector("img").src = imgs[cur]; lb.classList.add("is-on"); }
-    else if (t.dataset.color) { sel.color = +t.dataset.color; $$("[data-color]").forEach(b => b.classList.toggle("is-on", b === t)); $("[data-color-name]").textContent = p.colors[sel.color].n; t.closest(".opt").classList.remove("is-err"); }
-    else if (t.dataset.size) { sel.size = +t.dataset.size; $$("[data-size]").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); t.closest(".opt").classList.remove("is-err"); }
+    else if (t.dataset.color) { sel.color = +t.dataset.color; $$("[data-color]").forEach(b => b.classList.toggle("is-on", b === t)); $("[data-color-name]").textContent = p.colors[sel.color].n; t.closest(".opt").classList.remove("is-err"); if (feed) { setImgs(colorImgs(sel.color) || imgs); refreshVar(); } }
+    else if (t.dataset.size) { sel.size = +t.dataset.size; $$("[data-size]").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); t.closest(".opt").classList.remove("is-err"); refreshVar(); }
     else if (t.dataset.logo !== undefined && t.closest(".lgo")) { sel.logo = t.dataset.logo; $$(".lgo button").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); $("[data-lgo-up]").hidden = !sel.logo; }
     else if (t.dataset.qd) qtyIn.value = Math.max(1, Math.min(99, (+qtyIn.value || 1) + +t.dataset.qd));
     else if (t.dataset.tab) showTab(t.dataset.tab);

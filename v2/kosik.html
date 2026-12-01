@@ -13,8 +13,9 @@
 <link rel="stylesheet" href="css/kosik.css">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js"></script>
-<script src="js/dami.js?v=1120z"></script>
-<script src="js/track.js?v=1121a"></script>
+<script src="../data/catalog-malfini.js?v=2612011833"></script>
+<script src="js/dami.js?v=1201a"></script>
+<script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
 </head>
 <body class="ck ck-s1">
@@ -116,7 +117,7 @@
       <div class="kit__txt"><a class="kit__name" href="${prodUrl(p.id)}">${esc(p.name)}</a>
         <span class="kit__var">${l.size ? `Veľkosť: ${esc(l.size)}` : ""}${l.size && l.color ? " · " : ""}${l.color ? `Farba: ${esc(l.color)}` : ""}</span></div>
       <div class="kqty"><button type="button" data-q="${i}" data-d="-1" aria-label="Menej kusov">−</button><span><b>${l.qty}</b><i> ks</i></span><button type="button" data-q="${i}" data-d="1" aria-label="Viac kusov">+</button></div>
-      <b class="kit__price">${eur(p.price * l.qty)}</b>
+      <b class="kit__price">${eur(DAMI.linePrice(l) * l.qty)}</b>
       <button type="button" class="kit__rm" data-q="${i}" data-d="rm" aria-label="Odstrániť ${esc(p.name)}">${I.trash}</button>
     </article>`; }).join("");
   }
@@ -125,7 +126,7 @@
     const sp = shipPrice(st.ship), pp = payPrice(st.pay), t = total();
     const s1 = st.step === 1;
     return `<aside class="ksum" aria-label="Súhrn objednávky">
-      ${s1 ? "" : `<div class="kmini">${cart().map(l => `<div><img src="${P[l.id].img[0]}" alt=""><span>${l.qty}× ${esc(P[l.id].name)}${l.size ? ` <small>· ${esc(l.size)}</small>` : ""}</span><b>${eur(P[l.id].price * l.qty)}</b></div>`).join("")}</div>`}
+      ${s1 ? "" : `<div class="kmini">${cart().map(l => `<div><img src="${P[l.id].img[0]}" alt=""><span>${l.qty}× ${esc(P[l.id].name)}${l.size ? ` <small>· ${esc(l.size)}</small>` : ""}</span><b>${eur(DAMI.linePrice(l) * l.qty)}</b></div>`).join("")}</div>`}
       <div class="ksum__rows">
         <div><span>Medzisúčet</span><span>${eur(cartTotal())}</span></div>
         <div><span>Doprava</span><span>${eur(sp)}</span></div>

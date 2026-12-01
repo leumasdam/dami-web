@@ -202,3 +202,9 @@
 @media (max-width: 360px) {
   .szb { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 }
+
+/* produkty z feedu dodávateľa: nedostupné veľkosti, stav skladu, „od“ pri cene */
+.szb button:disabled { opacity: .38; text-decoration: line-through; cursor: not-allowed; }
+.szb button:disabled:hover { border-color: #e2ddd6; }
+.avail.is-off i { background: #b9b3aa; }
+.price small[data-from] { display: inline; }

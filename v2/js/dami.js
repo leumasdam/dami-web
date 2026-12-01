@@ -16,8 +16,10 @@
   fit(); addEventListener("resize", fit);
 
   const D = window.DAMI_DATA;
-  if (!D.__v2) { D.products.forEach(p => p.img = p.img.map(s => "../" + s)); D.__v2 = true; }
+  if (!D.__v2) { D.products.forEach(p => p.img = p.img.map(s => /^https?:/.test(s) ? s : "../" + s)); D.__v2 = true; }
   const P = Object.fromEntries(D.products.map(p => [p.id, p]));
+  /* staré adresy produktov, ktoré nahradil feed dodávateľa, vedú na nový produkt (nevstupujú do výpisov) */
+  Object.entries(D.alias || {}).forEach(([a, b]) => { if (!P[a] && P[b]) Object.defineProperty(P, a, { value: P[b], enumerable: false }); });
 
   const FIRM = {
     name: "DAMI pracovné odevy", legal: "Adriána Piknová - DAMI", ico: "40 749 797",
@@ -112,6 +114,10 @@
   }
   /* krátky názov: bez značky na začiatku */
   const shortName = p => p.name.replace(/^(CXS|ARDON®?|Batz|CHEFLINE)\s+/i, "");
+  /* produkty z feedu dodávateľa majú cenu a dostupnosť podľa farby a veľkosti: colors[].vr = { veľkosť: [cena, skladom] } */
+  const varOf = (p, color, size) => p.colors.find(c => c.n === color)?.vr?.[size] || null;
+  const linePrice = l => varOf(P[l.id], l.color, l.size)?.[0] ?? P[l.id].price;
+  const priceTxt = p => p.price ? (p.priceMax > p.price ? "od " : "") + eur(p.price) : "Cena na dopyt";
 
   /* ---------- NAV ---------- */
   const SEC_IMG = {
@@ -307,7 +313,7 @@
       <div class="pc__body">
         <span class="pc__brand">${esc(brandLabel(p))}</span>
         <h3 class="pc__name"><a href="${prodUrl(p.id)}">${esc(o.name || (o.compact ? shortName(p) : p.name))}</a></h3>
-        <div class="pc__price ${sale ? "is-sale" : ""}">${p.price ? eur(p.price) : "Cena na dopyt"}${sale ? `<s>${eur(p.was)}</s>` : ""}</div>
+        <div class="pc__price ${sale ? "is-sale" : ""}">${priceTxt(p)}${sale ? `<s>${eur(p.was)}</s>` : ""}</div>
         ${p.sizes.length && !o.noSz ? `<div class="pc__sizes">${p.sizes.slice(0, 5).map(z => `<i>${esc(z)}</i>`).join("")}${p.sizes.length > 5 ? `<i class="more">+${p.sizes.length - 5}</i>` : ""}</div>` : ""}
         ${cols.length && !o.noSw ? `<div class="sw">${cols.map(c => `<i title="${esc(c.n)}" style="background:${c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0]}"></i>`).join("")}${more > 0 ? `<small>+${more}</small>` : ""}</div>` : ""}
         ${o.add ? (p.price ? `<div class="pc__buy"><button class="pc__add" data-quick="${esc(p.id)}">${ico("cart2")} Do košíka</button>${LOGO_OPT.map(([k, ic, t]) => `<button class="pc__lg" data-quick="${esc(p.id)}" data-logo="${k}" title="Do košíka ${t}" aria-label="Do košíka ${t}">${ico(ic)}</button>`).join("")}</div>` : `<a class="pc__add" href="${prodUrl(p.id)}">Opýtať sa na cenu</a>`) : ""}
@@ -335,7 +341,7 @@
     toast(`${shortName(P[id])} je v košíku${logo ? ` · ${logoName(logo)} loga` : ""}`);
   }
   function setQty(i, q) { const c = cart(); if (!c[i]) return; if (q < c[i].qty) document.dispatchEvent(new CustomEvent("dami:remove", { detail: { id: c[i].id, qty: c[i].qty - Math.max(0, q) } })); q < 1 ? c.splice(i, 1) : (c[i].qty = q); store.set("dami-cart", c); syncBadges(); renderCart(); document.dispatchEvent(new Event("dami:cart")); }
-  const cartTotal = () => cart().reduce((s, l) => s + P[l.id].price * l.qty, 0);
+  const cartTotal = () => cart().reduce((s, l) => s + linePrice(l) * l.qty, 0);
   const cartCount = () => cart().reduce((s, l) => s + l.qty, 0);
   function syncBadges() {
     document.querySelectorAll("[data-cart-count]").forEach(e => e.textContent = cartCount());
@@ -356,7 +362,7 @@
       <a class="ci__img" href="${prodUrl(p.id)}"><img src="${p.img[0]}" alt=""></a>
       <div><div class="ci__name">${esc(p.name)}</div><div class="ci__var">${[l.color && "Farba: " + esc(l.color), l.size && "Veľkosť: " + esc(l.size), l.logo && "Logo: " + logoName(l.logo) + (l.file ? " · " + esc(l.file) : " · logo pošlete neskôr") + (l.note ? " · „" + esc(l.note) + "“" : "") + " (cenu potvrdíme)"].filter(Boolean).join(" · ")}</div>
         <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Menej">−</button><span>${l.qty}</span><button data-q="${i}" data-d="1" aria-label="Viac">+</button></div></div>
-      <div><div class="ci__price">${eur(p.price * l.qty)}</div><button class="ci__rm" data-q="${i}" data-d="rm">Odstrániť</button></div></div>`; }).join("");
+      <div><div class="ci__price">${eur(linePrice(l) * l.qty)}</div><button class="ci__rm" data-q="${i}" data-d="rm">Odstrániť</button></div></div>`; }).join("");
     const t = cartTotal(), left = FREE - t;
     ft.innerHTML = `<div class="drawer__sum"><span>Spolu s DPH</span><b>${eur(t)}</b></div>
       <div class="drawer__free">${left > 0 ? `Do dopravy zadarmo chýba ${eur(left)}. Osobný odber v Piešťanoch je vždy zadarmo.` : "Máte dopravu zadarmo."}</div>
@@ -384,7 +390,7 @@
       inp.addEventListener("input", () => {
         const r = search(inp.value).slice(0, 7);
         if (!inp.value.trim()) return res.classList.remove("is-open");
-        res.innerHTML = r.length ? r.map(p => `<a href="${prodUrl(p.id)}"><img src="${p.img[0]}" alt=""><span>${esc(p.name)}</span><b>${eur(p.price)}</b></a>`).join("") +
+        res.innerHTML = r.length ? r.map(p => `<a href="${prodUrl(p.id)}"><img src="${p.img[0]}" alt=""><span>${esc(p.name)}</span><b>${priceTxt(p)}</b></a>`).join("") +
           `<a href="kategoria.html?c=all&q=${encodeURIComponent(inp.value)}" style="display:block;text-align:center;font-weight:600;color:var(--red)">Všetky výsledky</a>` : `<div class="search__empty">Nič sme nenašli. Skúste iný výraz alebo nám zavolajte na ${FIRM.phone}.</div>`;
         res.classList.add("is-open");
       });
@@ -406,7 +412,7 @@
     else if (t.matches("[data-quick]")) {
       e.preventDefault(); const p = P[t.dataset.quick];
       const logo = t.dataset.logo || "";
-      if (logo || p.sizes.length > 1 || p.colors.length > 1) { nameImg(t.closest(".pc")); location.href = prodUrl(p.id) + (logo ? "&logo=" + logo : "") + "#vyber"; }
+      if (logo || p.sizes.length > 1 || p.colors.length > 1 || p.colors[0]?.vr) { nameImg(t.closest(".pc")); location.href = prodUrl(p.id) + (logo ? "&logo=" + logo : "") + "#vyber"; }
       else addToCart(p.id, p.sizes[0] || "", p.colors[0]?.n || "", 1, logo);
     }
     else if (t.matches("[data-q]")) { const c = cart(), i = +t.dataset.q; t.dataset.d === "rm" ? setQty(i, 0) : setQty(i, c[i].qty + +t.dataset.d); }
@@ -443,6 +449,6 @@
     syncBadges(); bindSearch(); reveal();
   }
 
-  window.DAMI = { LOGO_OPT, logoName, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
+  window.DAMI = { varOf, linePrice, priceTxt, LOGO_OPT, logoName, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
     card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE };
 })();

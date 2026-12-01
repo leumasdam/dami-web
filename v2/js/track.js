@@ -37,10 +37,11 @@
   /* ---------- e-commerce ---------- */
   const item = (id, extra = {}) => { const p = window.DAMI?.P?.[id]; if (!p) return null;
     return { item_id: p.id, item_name: p.name, item_brand: window.DAMI.brandLabel?.(p) || "", item_category: window.DAMI.sectionOf?.(p.cats?.[0]) || "", price: p.price || 0, quantity: 1, ...extra }; };
-  const cartItems = () => (window.DAMI?.cart?.() || []).map(l => item(l.id, { quantity: l.qty, item_variant: [l.size, l.color, l.logo && "logo " + l.logo].filter(Boolean).join(" / ") })).filter(Boolean);
+  const lp = l => { try { return window.DAMI.linePrice(l) || 0; } catch { return 0; } };
+  const cartItems = () => (window.DAMI?.cart?.() || []).map(l => item(l.id, { price: lp(l), quantity: l.qty, item_variant: [l.size, l.color, l.logo && "logo " + l.logo].filter(Boolean).join(" / ") })).filter(Boolean);
   const sum = items => Math.round(items.reduce((s, i) => s + i.price * i.quantity, 0) * 100) / 100;
 
-  document.addEventListener("dami:add", e => { const d = e.detail || {}; const it = item(d.id, { quantity: d.qty || 1, item_variant: [d.size, d.color, d.logo && "logo " + d.logo].filter(Boolean).join(" / ") });
+  document.addEventListener("dami:add", e => { const d = e.detail || {}; const it = item(d.id, { price: lp(d), quantity: d.qty || 1, item_variant: [d.size, d.color, d.logo && "logo " + d.logo].filter(Boolean).join(" / ") });
     if (it) ev("add_to_cart", { currency: "EUR", value: it.price * it.quantity, items: [it] }); });
   document.addEventListener("dami:remove", e => { const it = item(e.detail?.id, { quantity: e.detail?.qty || 1 }); if (it) ev("remove_from_cart", { currency: "EUR", value: it.price * it.quantity, items: [it] }); });
 
