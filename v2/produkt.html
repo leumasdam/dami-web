@@ -9,11 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/dami.css">
 <link rel="stylesheet" href="css/dami2.css?v=1120z">
-<link rel="stylesheet" href="css/produkt.css?v=1201a">
+<link rel="stylesheet" href="css/compare.css?v=1201c">
+<link rel="stylesheet" href="css/produkt.css?v=1201c">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js"></script>
-<script src="../data/catalog-malfini.js?v=2612011833"></script>
-<script src="js/dami.js?v=1201a"></script>
+<script src="../data/catalog-malfini.js?v=2612011948"></script>
+<script src="js/dami.js?v=1201c"></script>
+<script src="js/compare.js?v=1201c" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
 </head>
@@ -110,12 +112,13 @@
       <div class="stage" data-stage>
         <div class="stage__track" data-gal>${imgs.map((s, i) => `<div class="stage__slide"><img src="${s}" alt="${i ? "" : esc(p.name)}" ${i ? 'loading="lazy"' : `data-main fetchpriority="high" ${vt ? 'style="view-transition-name:pimg"' : ""}`}></div>`).join("")}</div>
         <button class="stage__fav ${isFav(p.id) ? "is-on" : ""}" data-pfav aria-label="Pridať k obľúbeným" aria-pressed="${isFav(p.id)}">${ico("heart")}</button>
+        <button class="stage__zoom" data-zoom aria-label="Zväčšiť fotografiu">${ico("zoomin")}</button>
         ${imgs.length > 1 ? `<div class="stage__dots">${imgs.map((_, i) => `<button class="${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"></button>`).join("")}</div>` : ""}
       </div>
       ${imgs.length > 1 ? `<div class="thumbs" aria-label="Fotografie">${imgs.map((s, i) => `<button class="thumb ${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"><img src="${s}" alt=""></button>`).join("")}</div>` : ""}
     </div>
     <div class="info">
-      <span class="info__brand">${esc(brand)}</span>
+      <div class="info__top"><span class="info__brand">${esc(brand)}</span><button class="btn btn--sm btn--line cmpb" data-cmp="${esc(p.id)}" aria-pressed="false">${ico("cmp")}<span>Porovnať</span></button></div>
       <h1>${esc(nm)}</h1>
       <div class="price ${sale ? "is-sale" : ""}">${priceHtml}</div>
       <div id="vyber"></div>
@@ -228,7 +231,7 @@
     const t = e.target.closest("button, [data-stage], a[data-rez]"); if (!t) return;
     if (t.dataset.img) showImg(+t.dataset.img);
     else if (t.matches("[data-pfav]")) { const on = toggleFav(p.id); t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", on); toast(on ? "Pridané k obľúbeným" : "Odstránené z obľúbených"); }
-    else if (t.matches("[data-stage]")) { const lb = $("[data-lb]"); lb.querySelector("img").src = imgs[cur]; lb.classList.add("is-on"); }
+    else if (t.matches("[data-stage], [data-zoom]")) { const lb = $("[data-lb]"); lb.querySelector("img").src = feed ? p.colors[sel.color].img[cur].replace(/~w\d+/, "~w1200") : imgs[cur]; lb.classList.add("is-on"); }
     else if (t.dataset.color) { sel.color = +t.dataset.color; $$("[data-color]").forEach(b => b.classList.toggle("is-on", b === t)); $("[data-color-name]").textContent = p.colors[sel.color].n; t.closest(".opt").classList.remove("is-err"); if (feed) { setImgs(colorImgs(sel.color) || imgs); refreshVar(); } }
     else if (t.dataset.size) { sel.size = +t.dataset.size; $$("[data-size]").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); t.closest(".opt").classList.remove("is-err"); refreshVar(); }
     else if (t.dataset.logo !== undefined && t.closest(".lgo")) { sel.logo = t.dataset.logo; $$(".lgo button").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); $("[data-lgo-up]").hidden = !sel.logo; }

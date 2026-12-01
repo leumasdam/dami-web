@@ -208,3 +208,20 @@
 .szb button:disabled:hover { border-color: #e2ddd6; }
 .avail.is-off i { background: #b9b3aa; }
 .price small[data-from] { display: inline; }
+
+/* ---------- kompaktná galéria na počítači: malý náhľad, veľká fotka až po kliknutí ----------
+   Výška náhľadu sa riadi výškou okna (--z je zväčšenie stránky na širokých obrazovkách), takže na širokom
+   monitore nezaberie fotka celú obrazovku. Náhľady sú zvislo vedľa nej, galéria pri rolovaní ostáva na mieste. */
+.stage__zoom { position: absolute; right: clamp(12px, 1.1vw, 16px); bottom: clamp(12px, 1.1vw, 16px); width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(20,20,20,.08); z-index: 2; cursor: zoom-in; transition: transform .2s var(--ease); }
+.stage__zoom .ico { width: 48%; height: 48%; stroke-width: 1.9; }
+.stage__zoom:hover { transform: scale(1.06); }
+@media (min-width: 1101px) {
+  .pd { --stage-h: clamp(380px, calc(60vh / var(--z, 1) - 40px), 560px); grid-template-columns: minmax(0, calc(var(--stage-h) + 110px)) minmax(0, 1fr); }
+  .gal { display: flex; gap: 14px; align-items: flex-start; position: sticky; top: calc(var(--hdr-h) + 16px); }
+  .stage { flex: 1 1 0; min-width: 0; aspect-ratio: auto; height: var(--stage-h); min-height: 0; max-height: none; }
+  .thumbs { order: -1; flex: 0 0 84px; margin-top: 0; display: flex; flex-direction: column; gap: 10px; height: var(--stage-h); }
+  .thumb { aspect-ratio: auto; flex: 1 1 0; min-height: 0; max-height: 96px; }  /* všetky náhľady sa zmestia na výšku fotky */
+}
+@media (min-width: 1700px) { .pd { --stage-h: clamp(380px, calc(57vh / var(--z, 1) - 40px), 560px); } }
+@media (min-width: 2100px) { .pd { --stage-h: clamp(360px, calc(54vh / var(--z, 1) - 40px), 540px); } }
+@media (max-width: 820px) { .stage__zoom { display: none; } }
