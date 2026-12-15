@@ -8,6 +8,7 @@
 
 /* podkategórie s fotkou */
 .hv-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; padding-top: 22px; }
+@media (min-width: 1101px) { .hv-tiles--c9 { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
 .hv-tile { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); }
 .hv-tile__ph { position: relative; aspect-ratio: 1 / .92; border-radius: var(--r); background: var(--card); overflow: hidden; }
 .hv-tile__ph img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; mix-blend-mode: multiply; transition: transform .35s var(--ease); }

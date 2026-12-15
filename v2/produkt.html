@@ -14,8 +14,11 @@
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
-<script src="js/dami.js?v=1201c"></script>
-<script src="js/compare.js?v=1201c" defer></script>
+<script src="../data/feed-loader.js?v=1215b"></script>
+<script src="../data/catalog-vm.js?v=2612151418"></script>
+<script src="../data/catalog-cerva.js?v=2612151416"></script>
+<script src="js/dami.js?v=1215c"></script>
+<script src="js/compare.js?v=1215b" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
 </head>
@@ -29,7 +32,7 @@
 <div class="lb" data-lb><img alt=""></div>
 
 <script>
-(() => {
+(async () => {
   const { D, ico, esc, eur, catUrl, prodUrl, catProducts, secProducts, FIRM, addToCart, isFav, toggleFav, toast, brandLabel, shortName } = DAMI;
   const $ = s => document.querySelector(s);
   const $$ = s => document.querySelectorAll(s);
@@ -38,6 +41,7 @@
     $("[data-page]").innerHTML = `<div class="wrap missing"><h1 class="h-l">Produkt sme nenašli</h1><p class="muted">Možno bol medzičasom vypredaný alebo sa zmenila adresa. Pozri si naše kolekcie alebo nám zavolaj na ${FIRM.phone}.</p><a class="btn btn--red" href="${catUrl("gastro")}">Pozrieť kolekcie ${ico("arrow")}</a></div>`;
     return;
   }
+  await DAMI.loadDetail(p);
   document.title = `${p.name} | DAMI pracovné odevy`;
 
   /* ---------- odvodené texty (len z dát katalógu) ---------- */
@@ -113,18 +117,18 @@
         <div class="stage__track" data-gal>${imgs.map((s, i) => `<div class="stage__slide"><img src="${s}" alt="${i ? "" : esc(p.name)}" ${i ? 'loading="lazy"' : `data-main fetchpriority="high" ${vt ? 'style="view-transition-name:pimg"' : ""}`}></div>`).join("")}</div>
         <button class="stage__fav ${isFav(p.id) ? "is-on" : ""}" data-pfav aria-label="Pridať k obľúbeným" aria-pressed="${isFav(p.id)}">${ico("heart")}</button>
         <button class="stage__zoom" data-zoom aria-label="Zväčšiť fotografiu">${ico("zoomin")}</button>
-        ${imgs.length > 1 ? `<div class="stage__dots">${imgs.map((_, i) => `<button class="${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"></button>`).join("")}</div>` : ""}
+        ${imgs.length > 1 || p.detail ? `<div class="stage__dots">${imgs.map((_, i) => `<button class="${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"></button>`).join("")}</div>` : ""}
       </div>
-      ${imgs.length > 1 ? `<div class="thumbs" aria-label="Fotografie">${imgs.map((s, i) => `<button class="thumb ${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"><img src="${s}" alt=""></button>`).join("")}</div>` : ""}
+      ${imgs.length > 1 || p.detail ? `<div class="thumbs" aria-label="Fotografie">${imgs.map((s, i) => `<button class="thumb ${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"><img src="${s}" alt=""></button>`).join("")}</div>` : ""}
     </div>
     <div class="info">
       <div class="info__top"><span class="info__brand">${esc(brand)}</span><button class="btn btn--sm btn--line cmpb" data-cmp="${esc(p.id)}" aria-pressed="false">${ico("cmp")}<span>Porovnať</span></button></div>
       <h1>${esc(nm)}</h1>
       <div class="price ${sale ? "is-sale" : ""}">${priceHtml}</div>
       <div id="vyber"></div>
-      ${p.colors.length ? `<div class="opt" data-opt="color"><div class="opt__hd"><b>Farba</b><span data-color-name>${p.colors.length === 1 || feed ? esc(p.colors[0].n) : ""}</span><span class="opt__err">Vyber farbu</span></div>
+      ${p.colors.length && (p.colors.length > 1 || p.colors[0].n) ? `<div class="opt" data-opt="color"><div class="opt__hd"><b>Farba</b><span data-color-name>${p.colors.length === 1 || feed ? esc(p.colors[0].n) : ""}</span><span class="opt__err">Vyber farbu</span></div>
         <div class="swb">${p.colors.map((c, i) => `<button class="${p.colors.length === 1 || (feed && !i) ? "is-on" : ""}" data-color="${i}" title="${esc(c.n)}" aria-label="${esc(c.n)}" style="background:${c.sw || (c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0])}"></button>`).join("")}</div></div>` : ""}
-      ${p.sizes.length ? `<div class="opt" data-opt="size"><div class="opt__hd"><b>Veľkosť</b><span class="opt__err">Vyber veľkosť</span><button class="sztab" data-tabgo="size">Tabuľka veľkostí</button></div>
+      ${p.sizes.length && !(p.sizes.length === 1 && p.sizes[0] === "uni") ? `<div class="opt" data-opt="size"><div class="opt__hd"><b>Veľkosť</b><span class="opt__err">Vyber veľkosť</span><button class="sztab" data-tabgo="size">Tabuľka veľkostí</button></div>
         <div class="szb">${p.sizes.map((s, i) => `<button class="${p.sizes.length === 1 ? "is-on" : ""}" data-size="${i}" aria-pressed="${p.sizes.length === 1}">${esc(s)}</button>`).join("")}</div></div>` : ""}
       ${p.price ? `<div class="opt" data-opt="logo"><div class="opt__hd"><b>Logo firmy</b><span class="opt__note">cenu potvrdíme podľa loga</span></div>
         <div class="lgo"><button class="is-on" data-logo="" aria-pressed="true">Bez loga</button>${DAMI.LOGO_OPT.map(([k, ic]) => `<button data-logo="${k}" aria-pressed="false">${ico(ic)}${DAMI.logoName(k)}</button>`).join("")}</div>
@@ -231,7 +235,7 @@
     const t = e.target.closest("button, [data-stage], a[data-rez]"); if (!t) return;
     if (t.dataset.img) showImg(+t.dataset.img);
     else if (t.matches("[data-pfav]")) { const on = toggleFav(p.id); t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", on); toast(on ? "Pridané k obľúbeným" : "Odstránené z obľúbených"); }
-    else if (t.matches("[data-stage], [data-zoom]")) { const lb = $("[data-lb]"); lb.querySelector("img").src = feed ? p.colors[sel.color].img[cur].replace(/~w\d+/, "~w1200") : imgs[cur]; lb.classList.add("is-on"); }
+    else if (t.matches("[data-stage], [data-zoom]")) { const lb = $("[data-lb]"); const lc = p.colors[sel.color]; lb.querySelector("img").src = (lc && lc.big && lc.big[cur]) || (p.big && p.big[cur]) || (lc && lc.img && lc.img[cur] ? lc.img[cur].replace(/~w\d+/, "~w1200") : imgs[cur]); lb.classList.add("is-on"); }
     else if (t.dataset.color) { sel.color = +t.dataset.color; $$("[data-color]").forEach(b => b.classList.toggle("is-on", b === t)); $("[data-color-name]").textContent = p.colors[sel.color].n; t.closest(".opt").classList.remove("is-err"); if (feed) { setImgs(colorImgs(sel.color) || imgs); refreshVar(); } }
     else if (t.dataset.size) { sel.size = +t.dataset.size; $$("[data-size]").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); t.closest(".opt").classList.remove("is-err"); refreshVar(); }
     else if (t.dataset.logo !== undefined && t.closest(".lgo")) { sel.logo = t.dataset.logo; $$(".lgo button").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); $("[data-lgo-up]").hidden = !sel.logo; }

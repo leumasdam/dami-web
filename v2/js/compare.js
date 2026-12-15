@@ -26,7 +26,7 @@
     ["Gramáž", p => esc(spec(p, ["Gramáž"]))],
     ["Určenie", p => esc(spec(p, ["Rozdelenie"]))],
     ["Veľkosti", p => p.sizes.length ? esc(p.sizes.length > 1 ? `${p.sizes[0]} – ${p.sizes.at(-1)}` : p.sizes[0]) : ""],
-    ["Farby", p => p.colors.length ? `<span class="cmp__sw">${p.colors.slice(0, 8).map(c => `<i title="${esc(c.n)}" style="background:${c.sw || c.h[0]}"></i>`).join("")}${p.colors.length > 8 ? `<small>+${p.colors.length - 8}</small>` : ""}</span>` : ""],
+    ["Farby", p => { const cs = p.colors.filter(c => c.n); return cs.length ? `<span class="cmp__sw">${cs.slice(0, 8).map(c => `<i title="${esc(c.n)}" style="background:${c.sw || (c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0]) || "#d9d6d0"}"></i>`).join("")}${cs.length > 8 ? `<small>+${cs.length - 8}</small>` : ""}</span>` : ""; }],
     ["Pranie", p => esc(spec(p, ["Pranie na"]))],
     ["Normy", p => esc(spec(p, ["Normy", "Norma", "Certifikáty"]))],
     ["Prevedenie", p => esc(spec(p, ["Prevedenie", "Typ obuvi", "Podošva"]))],
@@ -80,7 +80,7 @@
       <div class="cmp__ft"><span>${list.length} z ${MAX} produktov</span><button class="cmp__clear" data-cmp-clear>Vymazať porovnanie</button></div>`
       : `<p class="cmp__empty">Zatiaľ nič neporovnávaš. Na stránke produktu klikni na „Porovnať“ a produkt sa pridá sem.</p>`;
   }
-  function open() { ensure(); render(); if (!dlg.open) dlg.showModal(); }
+  function open() { ensure(); render(); if (!dlg.open) dlg.showModal(); Promise.all(ids().map(id => DAMI.loadDetail(P[id]))).then(render); }
   function add(id) {
     const list = ids();
     if (list.includes(id)) return true;
@@ -109,7 +109,7 @@
     if (t.dataset.cmp) { add(t.dataset.cmp); open(); }
     else if (t.matches("[data-open-cmp]")) open();
     else if (t.dataset.cmpRm) { save(ids().filter(id => id !== t.dataset.cmpRm)); render(); }
-    else if (t.dataset.cmpAdd) { add(t.dataset.cmpAdd); render(); }
+    else if (t.dataset.cmpAdd) { add(t.dataset.cmpAdd); render(); DAMI.loadDetail(P[t.dataset.cmpAdd]).then(render); }
     else if (t.matches("[data-cmp-clear]")) { save([]); render(); }
     else if (t.matches("[data-cmp-close]")) dlg?.close();
   });

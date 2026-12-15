@@ -120,6 +120,14 @@
   const varOf = (p, color, size) => p.colors.find(c => c.n === color)?.vr?.[size] || null;
   const linePrice = l => varOf(P[l.id], l.color, l.size)?.[0] ?? P[l.id].price;
   const priceTxt = p => p.price ? (p.priceMax > p.price ? "od " : "") + eur(p.price) : "Cena na dopyt";
+  /* podrobnosti produktu z feedu (popis, galéria: malé fotky do náhľadu, veľké do zväčšenia) sa dočítajú až pri potrebe */
+  const loadDetail = p => !p || !p.detail ? Promise.resolve(p) : (p.__det ||= fetch(p.detail).then(r => r.ok ? r.json() : {}).then(d => {
+    if (d.t) p.desc = d.t;
+    if (d.g && d.g.length) { const all = d.g.map((_, j) => j);
+      const own = new Set(Object.values(d.c || {})), shared = all.filter(j => !own.has(j));
+      p.colors.forEach(c => { const k = d.c ? d.c[c.k] : undefined, order = (k == null ? (shared.length ? shared : all) : [k, ...shared]).slice(0, 8); c.img = order.map(j => d.g[j]); c.big = order.map(j => d.b[j]); }); }
+    return p;
+  }).catch(() => p));
 
   /* ---------- NAV ---------- */
   const SEC_IMG = {
@@ -141,7 +149,8 @@
     const s = D.sections[k]; if (!s) return "";
     const subs = s.subs.filter(c => D.cats[c]?.products.length);
     const cols = [[], [], []]; subs.forEach((c, i) => cols[Math.floor(i / Math.ceil(subs.length / 3))].push(c));
-    const brands = [...new Set(secProducts(k).map(p => p.brand).filter(Boolean))];
+    const bc = new Map(); secProducts(k).forEach(p => { if (p.brand) bc.set(p.brand, (bc.get(p.brand) || 0) + 1); });
+    const brands = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
     const zd = k === "zdravotnictvo", allUrl = zd ? "zdravotnictvo.html#vsetko" : catUrl(k);
     const brandUrl = b => zd ? `zdravotnictvo.html?b=${encodeURIComponent(b)}#vsetko` : `${catUrl(k)}&b=${encodeURIComponent(b)}`;
     return `<div class="mega"><div class="mega__in">
@@ -222,12 +231,13 @@
       ${o.rail && o.rail.length ? `<aside class="hv-c__rail"><h2>${o.railTitle || "Odporúčame"}</h2>${o.rail.map(p => `<a class="hv-c__item" href="${prodUrl(p.id)}"><span><img src="${cleanImg(p) || p.img[0]}" alt="" loading="lazy"></span><b>${esc(shortName(p))}</b><i>${eur(p.price)}</i></a>`).join("")}</aside>` : ""}</section>`;
   }
   /* dlaždice podkategórií s fotkou produktu: [{href, name, n, img, on}] */
-  const heroTiles = items => `<div class="wrap hv-tiles" role="list">${items.map(t => `<a class="hv-tile${t.on ? " is-on" : ""}" role="listitem" href="${t.href}"${t.on ? ' aria-current="page"' : ""}><span class="hv-tile__ph">${t.img ? `<img src="${t.img}" alt="" loading="lazy">` : ""}</span><span class="hv-tile__t"><b>${esc(t.name)}</b>${t.n != null ? `<i>${t.n}</i>` : ""}</span></a>`).join("")}</div>`;
+  /* 9 alebo 17 dlaždíc by pri ôsmich stĺpcoch nechalo jednu samu v riadku, preto vtedy 9 stĺpcov */
+  const heroTiles = items => `<div class="wrap hv-tiles${items.length > 8 && items.length % 8 === 1 ? " hv-tiles--c9" : ""}" role="list">${items.map(t => `<a class="hv-tile${t.on ? " is-on" : ""}" role="listitem" href="${t.href}"${t.on ? ' aria-current="page"' : ""}><span class="hv-tile__ph">${t.img ? `<img src="${t.img}" alt="" loading="lazy">` : ""}</span><span class="hv-tile__t"><b>${esc(t.name)}</b>${t.n != null ? `<i>${t.n}</i>` : ""}</span></a>`).join("")}</div>`;
   /* skutočné vlastnosti produktu z katalógu (značka, veľkosti, farby) */
   function prodSpecs(p) {
     const out = [];
     if (p.brand) out.push(`Značka ${p.brand}`);
-    if (p.sizes.length) out.push(p.sizes.length > 1 ? `Veľkosti ${p.sizes[0]} – ${p.sizes.at(-1)}` : `Veľkosť ${p.sizes[0]}`);
+    if (p.sizes.length && p.sizes[0] !== "uni") out.push(p.sizes.length > 1 ? `Veľkosti ${p.sizes[0]} – ${p.sizes.at(-1)}` : `Veľkosť ${p.sizes[0]}`);
     if (p.colors.length > 1) out.push(`${p.colors.length} ${p.colors.length < 5 ? "farby" : "farieb"}`);
     out.push("Vyskúšaš v predajni v Piešťanoch");
     return out.slice(0, 3);
@@ -306,8 +316,9 @@
   const logoName = k => k === "vysivka" ? "výšivka" : k === "potlac" ? "potlač" : "";
   function card(p, o = {}) {
     const sale = p.price > 0 && p.was > p.price;
-    const cols = p.colors.slice(0, 4);
-    const more = p.colors.length - cols.length;
+    const tinted = p.colors.filter(c => c.h.length);
+    const cols = tinted.slice(0, 4);
+    const more = tinted.length - cols.length;
     const badge = o.badge ? `<span class="pc__badge tg ${o.badge === "Novinka" ? "tg-new" : "tg-hl"}">${o.badge}</span>` : sale ? `<span class="pc__badge tg tg-sale">−${Math.round((1 - p.price / p.was) * 100)}&nbsp;%</span>` : "";
     return `<article class="pc ${o.compact ? "pc--compact" : ""}" data-id="${esc(p.id)}">
       <div class="pc__img">${badge}<button class="pc__fav ${isFav(p.id) ? "is-on" : ""}" data-fav="${esc(p.id)}" aria-label="Pridať k obľúbeným">${ico("heart")}</button>
@@ -316,7 +327,7 @@
         <span class="pc__brand">${esc(brandLabel(p))}</span>
         <h3 class="pc__name"><a href="${prodUrl(p.id)}">${esc(o.name || (o.compact ? shortName(p) : p.name))}</a></h3>
         <div class="pc__price ${sale ? "is-sale" : ""}">${priceTxt(p)}${sale ? `<s>${eur(p.was)}</s>` : ""}</div>
-        ${p.sizes.length && !o.noSz ? `<div class="pc__sizes">${p.sizes.slice(0, 5).map(z => `<i>${esc(z)}</i>`).join("")}${p.sizes.length > 5 ? `<i class="more">+${p.sizes.length - 5}</i>` : ""}</div>` : ""}
+        ${p.sizes.length && !o.noSz && p.sizes[0] !== "uni" ? `<div class="pc__sizes">${p.sizes.slice(0, 5).map(z => `<i>${esc(z)}</i>`).join("")}${p.sizes.length > 5 ? `<i class="more">+${p.sizes.length - 5}</i>` : ""}</div>` : ""}
         ${cols.length && !o.noSw ? `<div class="sw">${cols.map(c => `<i title="${esc(c.n)}" style="background:${c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0]}"></i>`).join("")}${more > 0 ? `<small>+${more}</small>` : ""}</div>` : ""}
         ${o.add ? (p.price ? `<div class="pc__buy"><button class="pc__add" data-quick="${esc(p.id)}">${ico("cart2")} Do košíka</button>${LOGO_OPT.map(([k, ic, t]) => `<button class="pc__lg" data-quick="${esc(p.id)}" data-logo="${k}" title="Do košíka ${t}" aria-label="Do košíka ${t}">${ico(ic)}</button>`).join("")}</div>` : `<a class="pc__add" href="${prodUrl(p.id)}">Opýtať sa na cenu</a>`) : ""}
       </div></article>`;
@@ -451,6 +462,6 @@
     syncBadges(); bindSearch(); reveal();
   }
 
-  window.DAMI = { varOf, linePrice, priceTxt, LOGO_OPT, logoName, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
+  window.DAMI = { loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
     card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE };
 })();
