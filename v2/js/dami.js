@@ -124,8 +124,8 @@
   const loadDetail = p => !p || !p.detail ? Promise.resolve(p) : (p.__det ||= fetch(p.detail).then(r => r.ok ? r.json() : {}).then(d => {
     if (d.t) p.desc = d.t;
     if (d.g && d.g.length) { const all = d.g.map((_, j) => j);
-      const own = new Set(Object.values(d.c || {})), shared = all.filter(j => !own.has(j));
-      p.colors.forEach(c => { const k = d.c ? d.c[c.k] : undefined, order = (k == null ? (shared.length ? shared : all) : [k, ...shared]).slice(0, 8); c.img = order.map(j => d.g[j]); c.big = order.map(j => d.b[j]); }); }
+      const own = new Set(Object.values(d.c || {}).flat()), shared = all.filter(j => !own.has(j));   /* d.c: farba -> index fotky alebo zoznam indexov */
+      p.colors.forEach(c => { const k = d.c ? d.c[c.k] : undefined, order = (k == null ? (shared.length ? shared : all) : [].concat(k, shared)).slice(0, 8); c.img = order.map(j => d.g[j]); c.big = order.map(j => d.b[j]); }); }
     return p;
   }).catch(() => p));
 

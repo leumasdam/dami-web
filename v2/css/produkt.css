@@ -15,7 +15,7 @@
 .stage { position: relative; aspect-ratio: 1.06 / 1; max-height: calc(100vh / var(--z, 1) - var(--hdr-h) - 60px); min-height: 320px; width: 100%; background: var(--card); border-radius: var(--r); overflow: hidden; cursor: zoom-in; }
 .stage__track { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .stage__track::-webkit-scrollbar { display: none; }
-.stage__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: center; display: grid; place-items: center; }
+.stage__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: center; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }   /* pevný riadok: aj vysoká úzka fotka sa zmestí */
 .stage__slide img { width: 88%; height: 92%; object-fit: contain; mix-blend-mode: multiply; }
 .stage__fav { position: absolute; top: clamp(12px, 1.1vw, 16px); right: clamp(12px, 1.1vw, 16px); width: clamp(40px, 2.8vw, 40px); height: clamp(40px, 2.8vw, 40px); border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(20,20,20,.08); z-index: 2; transition: transform .2s var(--ease); }
 .stage__fav .ico { width: 46%; height: 46%; stroke-width: 1.8; }
@@ -24,7 +24,7 @@
 .stage__fav.is-on .ico { fill: currentColor; }
 .stage__dots { display: none; }
 .thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 16px); margin-top: clamp(12px, 1.3vw, 19px); }
-.thumb { aspect-ratio: 1 / 1.08; background: var(--card); border-radius: var(--r); border: 2px solid transparent; display: grid; place-items: center; overflow: hidden; transition: border-color .2s; }
+.thumb { aspect-ratio: 1 / 1.08; background: var(--card); border-radius: var(--r); border: 2px solid transparent; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; transition: border-color .2s; }
 .thumb img { width: 86%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
 .thumb:hover { border-color: #c9c4bc; }
 .thumb.is-on { border-color: var(--red); }
