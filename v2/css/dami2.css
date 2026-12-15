@@ -103,6 +103,10 @@ body.is-scrolled .hdr { border-bottom-color: var(--line); box-shadow: 0 6px 20px
 .pgrid { gap: clamp(12px, 1.2vw, 16px); }
 .pc { background: var(--card); border-radius: var(--r); }
 .pc__img { border-radius: var(--r) var(--r) 0 0; aspect-ratio: 1 / 1; }
+/* druhá fotka pri prejdení myšou: prvá sa musí schovať. V karte je pred fotkami štítok a tlačidlo obľúbených,
+   takže pôvodné img:first-child / img:only-child (assets/css/dami.css) fotku nenašli a obe sa prelínali cez seba. */
+.pc:hover .pc__img img:first-of-type:not(:only-of-type) { opacity: 0; }
+.pc:hover .pc__img img:only-of-type { transform: scale(1.04); }
 .pc__body { padding: 4px 14px 14px; gap: 4px; }
 .pc__brand { font-size: 11px; color: var(--muted); font-weight: 700; }
 .pc__name { font-family: var(--f); font-stretch: 100%; letter-spacing: 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
