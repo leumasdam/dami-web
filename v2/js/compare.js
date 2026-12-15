@@ -3,7 +3,7 @@
    (najviac 4 produkty) s návrhmi podobných produktov. Zoznam sa pamätá v prehliadači (localStorage „dami-cmp“).
    Parametre v tabuľke sa čítajú z popisu produktu (riadky „Kľúč hodnota“), nič sa nedomýšľa. */
 (function () {
-  const { D, P, ico, esc, prodUrl, priceTxt, brandLabel, toast, store } = DAMI;
+  const { D, P, ico, esc, eur, prodUrl, priceTxt, brandLabel, toast, store } = DAMI;
   const MAX = 4, KEY = "dami-cmp";
   const ids = () => store.get(KEY, []).filter(id => P[id]);
   const save = list => { store.set(KEY, list); sync(); };
@@ -11,25 +11,42 @@
 
   /* ---------- parametre z popisu ---------- */
   const lines = p => p.desc.flatMap(d => String(d).split(/\n+/)).map(l => l.trim());
+  /* staré popisy majú niekedy viac parametrov v jednom riadku („160 g/m2 Značka CXS“) – hodnota končí pred ďalším kľúčom */
+  const NEXT = /\s+(?=(?:Značka|Kategória|Rozdelenie|Gramáž|Materiálové zloženie|Vrchný materiál|Normy|Farebnosť|Veľkosť|Výrobca|Bezpečnostné informácie|Reflexné doplnky|Podšívka|Sezóna)(?:\s|:|$))/;
   const spec = (p, keys) => {
     for (const l of lines(p)) {
-      const low = l.toLowerCase();
-      for (const k of keys) {
-        const kk = k.toLowerCase();
-        if ((low.startsWith(kk + " ") || low.startsWith(kk + ":")) && l.length < 220) return l.slice(k.length).replace(/^[:\s]+/, "");
-      }
+      for (const k of keys)
+        if ((l.startsWith(k + " ") || l.startsWith(k + ":")) && l.length < 220) return l.slice(k.length).replace(/^[:\s]+/, "").split(NEXT)[0];
     }
     return "";
   };
+  /* dlhé vety dodávateľa (zvršok, podošva) sa v tabuľke skrátia na začiatok, poznámky v zátvorke idú preč */
+  const cut = (t, n = 110) => { if (t.endsWith(":")) return ""; const i = t.indexOf(" ("); if (i > 11 && !t.slice(0, i).endsWith(":")) t = t.slice(0, i); return t.length > n ? t.slice(0, n).replace(/[\s,;–-]+\S*$/, "") + "…" : t; };
+  const gsm = p => { const m = (spec(p, ["Gramáž"]) || lines(p).join(" ")).match(/\b(\d{2,3})\s*g\s*\/\s*m\s*[²2]/); return m ? m[1] + " g/m²" : ""; };
+  const inStock = p => p.colors.some(c => c.vr && Object.values(c.vr).some(v => v[1]));
+  /* trieda ochrany obuvi z názvu („… S3 SR“, „O2 FO“), ak ju popis neuvádza zvlášť */
+  const pclass = p => {
+    const st = spec(p, ["Stupeň ochrany"]); if (st) return st;
+    const pv = spec(p, ["Prevedenie"]).match(/^(?:S[1-7B]|O[1-7B])[A-Z]*(?: [A-Z]{2,4}\b)*/); if (pv) return pv[0];
+    return (p.name.match(/(?:^|[\s(-])((?:S[1-7]|SB|O[1-7]|OB)[A-Z]{0,2})(?=$|[\s,)]|[A-Z]*$)/) || [])[1] || "";
+  };
   const ROWS = [
-    ["Materiál", p => esc(spec(p, ["Materiálové zloženie", "Vrchný materiál", "Materiál", "Zloženie"]))],
-    ["Gramáž", p => esc(spec(p, ["Gramáž"]))],
+    ["Dostupnosť", p => p.colors[0]?.vr ? (inStock(p) ? "Skladom u dodávateľa" : "Momentálne nie je skladom") : ""],
+    ["Materiál", p => esc(cut(spec(p, ["Materiálové zloženie", "Vrchný materiál", "Materiál", "Zloženie", "Zvršok"])))],
+    ["Gramáž", p => esc(gsm(p))],
+    ["Podšívka", p => esc(cut(spec(p, ["Podšívka"])))],
+    ["Trieda ochrany", p => esc(pclass(p))],
+    ["Špica", p => esc(spec(p, ["Špica"]))],
+    ["Podošva", p => esc(cut(spec(p, ["Podošva"])))],
+    ["Máčanie", p => esc(spec(p, ["Máčanie"]))],
     ["Určenie", p => esc(spec(p, ["Rozdelenie"]))],
-    ["Veľkosti", p => p.sizes.length ? esc(p.sizes.length > 1 ? `${p.sizes[0]} – ${p.sizes.at(-1)}` : p.sizes[0]) : ""],
+    ["Sezóna", p => esc(spec(p, ["Sezóna"]))],
+    ["Strih", p => esc(spec(p, ["Strih"]))],
+    ["Veľkosti", p => p.sizes.length && p.sizes[0] !== "uni" ? esc(p.sizes.length > 1 ? `${p.sizes[0]} – ${p.sizes.at(-1)}` : p.sizes[0]) : ""],
     ["Farby", p => { const cs = p.colors.filter(c => c.n); return cs.length ? `<span class="cmp__sw">${cs.slice(0, 8).map(c => `<i title="${esc(c.n)}" style="background:${c.sw || (c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0]) || "#d9d6d0"}"></i>`).join("")}${cs.length > 8 ? `<small>+${cs.length - 8}</small>` : ""}</span>` : ""; }],
     ["Pranie", p => esc(spec(p, ["Pranie na"]))],
-    ["Normy", p => esc(spec(p, ["Normy", "Norma", "Certifikáty"]))],
-    ["Prevedenie", p => esc(spec(p, ["Prevedenie", "Typ obuvi", "Podošva"]))],
+    ["Normy", p => esc(cut(spec(p, ["Normy", "Norma", "Certifikáty"])))],
+    ["Typ obuvi", p => esc(spec(p, ["Typ obuvi"]))],
     ["Logo na odev", p => esc(spec(p, ["Typ aplikácie"]))],
   ];
 
@@ -89,6 +106,76 @@
     return true;
   }
 
+  /* ---------- porovnanie s podobnými priamo pod produktom ([data-simc] v produkt.html) ----------
+     Tento produkt + 3 podobné v jednej tabuľke. Podobné = rovnaký druh tovaru v tej istej podkategórii,
+     pri obuvi rovnaká trieda ochrany, rovnaké určenie (pánske/dámske) a čo najbližšia cena. */
+  const KINDS = [["tielko", /tielk/], ["tricko", /tričk/], ["polokosela", /polokoš/], ["kosela", /koše[ľl]/], ["mikina", /mikin|sveter|fleece/], ["bunda", /bund|kabát|parka/],
+    ["vesta", /vest/], ["traky", /nohavice.*(trak|náprs|lacl)|(trak|lacl).*nohavice/], ["kratasy", /kraťas|šortk/], ["nohavice", /nohavic|montérk|legín/],
+    ["bluza", /blúz|rond[óo]n|kabátik|tunik/], ["plast", /plášť/], ["zastera", /záster/], ["kombineza", /kombinéz|overal/], ["ciapka", /čiapk|šiltovk|klobú|čapic|kukl/],
+    ["rukavice", /rukavic/], ["sandale", /sandál/], ["cizmy", /čižm|gumák/], ["clenkova", /členkov/], ["poltopanky", /poltopánk/], ["obuv", /obuv|topánk|tenisk|šľapk|papuč|sabot/],
+    ["ponozky", /ponožk/], ["okuliare", /okuliar/], ["prilba", /prilb/], ["dychanie", /respirátor|rúšk|polomask|mask[ay]\b|filter/], ["sluch", /chránič|zátk|slúchadl/], ["stielka", /stielk|vložk/]];
+  const kindOf = p => { const n = p.name.toLowerCase(); const k = KINDS.find(([, re]) => re.test(n)); return k ? k[0] : n.split(" ")[0]; };
+  /* opisné slová z názvu („kombinované“, „zimná“, „softshellová“, „krátky rukáv“); názvy modelov písané veľkými sa nerátajú */
+  const words = p => new Set(p.name.split(/[\s,./()-]+/).filter(w => w.length > 3 && w !== w.toUpperCase() && !/\d/.test(w)).map(w => w.toLowerCase().slice(0, 6)));
+  const gender = p => { const n = p.name.toLowerCase(); return /dámsk|lady|women/.test(n) ? "d" : /pánsk|\bmen\b/.test(n) ? "p" : /detsk|kids/.test(n) ? "k" : ""; };
+  function similar(p, n = 3) {
+    const roots = Object.values(D.sections).map(s => s.root);
+    let cats = p.cats.filter(k => D.cats[k] && !roots.includes(k) && k !== "muzi" && k !== "zeny");
+    if (!cats.length) cats = p.cats.filter(k => D.cats[k]);
+    const pool = new Map();
+    cats.forEach(k => D.cats[k].products.forEach(id => { const x = P[id]; if (x && x.id !== p.id && x.price > 0 && x.img.length) pool.set(x.id, x); }));
+    const k0 = kindOf(p), g0 = gender(p), c0 = pclass(p).slice(0, 2), w0 = words(p);
+    /* najužšia spoločná podkategória váži najviac (kuchárske nohavice ku kuchárskym, nie k montérkam) */
+    const main = [...cats].sort((a, b) => D.cats[a].products.length - D.cats[b].products.length)[0];
+    const scored = [...pool.values()].filter(x => kindOf(x) === k0).map(x => {
+      let s = x.cats.filter(k => cats.includes(k)).length + (x.cats.includes(main) ? 3 : 0);
+      s += Math.min(2, [...words(x)].filter(w => w0.has(w)).length) * 1.5;
+      if (c0) s += pclass(x).slice(0, 2) === c0 ? 3 : -2;
+      const g = gender(x);
+      if (g0) s += g === g0 ? 2 : g ? -3 : 0;
+      else s -= g === "k" || g === "d" ? 3 : 0;  /* k tovaru bez určenia nedávame detské ani čisto dámske */
+      if (p.price > 0) s -= Math.min(4, Math.abs(Math.log(x.price / p.price)) * 3);
+      if (x.brand === p.brand) s += .5;
+      if (x.colors[0]?.vr) s += inStock(x) ? 1.5 : 1;  /* tovar z feedu má sklad a ceny podľa veľkosti, je s čím porovnávať */
+      return [x, s];
+    }).sort((a, b) => b[1] - a[1]);
+    /* ten istý model vedený zvlášť po veľkostiach („… 3XL“, „… 4XL-5XL“) sa berie raz */
+    const model = x => x.name.toLowerCase().replace(/\b(\d?x{0,3}[sl]|\d?xs|m)\b/g, "").replace(/[\s,–-]+/g, " ").trim();
+    const out = [], seen = new Set([model(p)]);
+    for (const [x] of scored) { const key = model(x); if (seen.has(key)) continue; seen.add(key); out.push(x); if (out.length === n) break; }
+    return out;
+  }
+  async function inline(el, p) {
+    const sim = similar(p);
+    if (sim.length < 2) return;
+    const list = [p, ...sim];
+    await Promise.all(sim.map(x => DAMI.loadDetail(x)));
+    const rows = ROWS.filter(([label]) => label !== "Logo na odev").map(([label, fn]) => [label, list.map(fn)]).filter(([, vals]) => vals.filter(Boolean).length >= 2);
+    if (rows.length < 2) return;
+    const diff = x => { if (!(p.price > 0)) return ""; const d = Math.round((x.price - p.price) * 100) / 100; return !d ? "rovnaká cena" : Math.abs(d) < .1 ? "takmer rovnaká cena" : `o ${eur(Math.abs(d))} ${d < 0 ? "lacnejšie" : "drahšie"}`; };
+    el.innerHTML = `<h2>Porovnaj s podobnými</h2>
+      <div class="simc__scroll"><table class="simc__t" style="--n:${list.length}">
+        <colgroup><col class="lab">${list.map(() => "<col>").join("")}</colgroup>
+        <thead><tr><td></td>${list.map((x, i) => `<th scope="col"${i ? "" : ' class="is-me"'}><div class="simc__p">
+          ${i ? `<a class="simc__img" href="${prodUrl(x.id)}"><img src="${x.img[0]}" alt="" loading="lazy"></a>` : `<span class="simc__img"><img src="${x.img[0]}" alt=""></span>`}
+          <span class="simc__brand">${i ? esc(brandLabel(x)) : "Tento produkt"}</span>
+          ${i ? `<a class="simc__name" href="${prodUrl(x.id)}">${esc(x.name)}</a>` : `<span class="simc__name">${esc(x.name)}</span>`}
+          <span class="simc__price">${priceTxt(x)}</span>${i ? `<span class="simc__diff">${diff(x)}</span>` : ""}</div></th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([label, vals]) => `<tr${vals.every(v => v === vals[0]) ? ' class="is-same"' : ""}><th scope="row">${label}</th>${vals.map((v, i) => `<td${i ? "" : ' class="is-me"'}>${v || "–"}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+      <button class="simc__all" data-simc-all>${ico("cmp")}<span>Upraviť porovnanie</span></button>`;
+    el.hidden = false;
+    /* „Upraviť porovnanie“ presunie túto štvoricu do veľkého porovnania, kde sa dá meniť */
+    el.querySelector("[data-simc-all]").addEventListener("click", () => { save(list.map(x => x.id)); open(); });
+  }
+  function mountInline() {
+    const el = document.querySelector("[data-simc]");
+    if (!el || el.dataset.done || !window.PROD) return;
+    el.dataset.done = 1;
+    inline(el, window.PROD);
+  }
+  document.addEventListener("dami:product", mountInline);
+
   /* ---------- hlavička a tlačidlá ---------- */
   function sync() {
     const n = ids().length;
@@ -115,6 +202,7 @@
   });
   addEventListener("pageshow", e => { if (e.persisted) sync(); });
   sync();
+  mountInline();
   if (location.hash === "#porovnanie") open();  /* odkaz, ktorý rovno otvorí porovnanie */
   DAMI.compare = { open, add, ids };
 })();
