@@ -7,8 +7,8 @@
 <meta name="description" content="Gastro, zdravotnícke a pracovné odevy, obuv a doplnky. E-shop aj predajňa na Gaštanovej 6396 v Piešťanoch.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/dami.css">
-<link rel="stylesheet" href="css/dami2.css?v=1215g">
+<link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
+<link rel="stylesheet" href="css/dami2.css?v=1215i">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/home.css?v=1122c">
 <script src="../data/catalog.js"></script>
@@ -349,10 +349,13 @@
   $("[data-infos]").innerHTML = `<div>${ico("pin")}<span>${FIRM.street}, Piešťany</span></div><div>${ico("clock")}<span>Po–Pi 9:30–17:00 · So 9:00–12:00</span></div>
     <div>${ico("phone")}<a href="tel:${FIRM.phone.replace(/\s/g, "")}">${FIRM.phone}</a></div>`;
   $("[data-map]").href = FIRM.map;
-  const CLS = { CXS: "cxs", ARDON: "ardon", Giblors: "giblors", CHEFLINE: "chefline", CESARE: "cesare" };
+  const CLS = { CXS: "cxs", MALFINI: "malfini", CERVA: "cerva", ARDON: "ardon", "VM Footwear": "vm", "3M": "m3", Giblors: "giblors", JSP: "jsp",
+    CHEFLINE: "chefline", "Sundström": "sundstrom", Sioen: "sioen", CESARE: "cesare", Ansell: "ansell", Batz: "batz" };
+  const WM = { CHEFLINE: "CHEF<b>LINE</b>", CERVA: "ČERVA", "VM Footwear": "VM<b> FOOTWEAR</b>" };
   /* značky: nekonečný pás v jednom riadku (2 rovnaké polovice, posun o -50 %) */
-  const bl = (hid) => Object.keys(CLS).map(b => `<a href="znacky.html?b=${encodeURIComponent(b)}" aria-label="${b}"${hid ? ' tabindex="-1"' : ""}><span class="wm wm--${CLS[b]}">${b === "CHEFLINE" ? "CHEF<b>LINE</b>" : b}</span></a>`).join("");
-  $("[data-brands]").innerHTML = `<div class="brands__run"><div class="brands__set">${bl()}${bl(1)}</div><div class="brands__set" aria-hidden="true">${bl(1)}${bl(1)}</div></div>`;
+  const bl = (hid) => Object.keys(CLS).map(b => `<a href="znacky.html?b=${encodeURIComponent(b)}" aria-label="${b}"${hid ? ' tabindex="-1"' : ""}><span class="wm wm--${CLS[b]}">${WM[b] || b}</span></a>`).join("");
+  /* rýchlosť pásu ostáva rovnaká ako pri 5 značkách: dĺžka animácie rastie s počtom */
+  $("[data-brands]").innerHTML = `<div class="brands__run" style="animation-duration:${4 * Object.keys(CLS).length}s"><div class="brands__set">${bl()}</div><div class="brands__set" aria-hidden="true">${bl(1)}</div></div>`;
 })();
 </script>
 <script>DAMI.mountFooter()</script>

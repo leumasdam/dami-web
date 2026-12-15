@@ -7,8 +7,8 @@
 <meta name="description" content="CXS, ARDON, Batz, Giblors a ďalšie overené značky pracovného, gastro a zdravotníckeho oblečenia a obuvi. Online aj v predajni v Piešťanoch.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/dami.css">
-<link rel="stylesheet" href="css/dami2.css?v=1215g">
+<link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
+<link rel="stylesheet" href="css/dami2.css?v=1215i">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
@@ -213,9 +213,18 @@
     Giblors: { cls: "giblors", h: "Talianske oblečenie pre gastro a zdravotníctvo", p: "Kuchárske rondony, nohavice, tuniky a zástery s dôrazom na strih a moderný vzhľad.", img: "../assets/img/gastro-kuchar.webp" },
     CHEFLINE: { cls: "chefline", h: "Kuchárske rondony pre profesionálov", p: "Kuchárske oblečenie v klasickom aj modernom strihu pre reštaurácie a hotely.", img: "../assets/img/hero-kuchar-2.webp" },
     CESARE: { cls: "cesare", h: "Zdravotnícke súpravy blúza a nohavice", p: "Praktické a pohodlné zdravotnícke oblečenie na celý pracovný deň.", img: "../assets/img/zdravotnictvo.webp" },
+    MALFINI: { cls: "malfini", h: "Tričká, polokošele a mikiny aj na potlač", p: "Česká značka tričiek, polokošieľ, mikín, búnd a pracovných odevov. Veľa farieb a veľkostí, vhodné na potlač aj výšivku loga.", img: "../assets/gen/znacky-banner.webp" },
+    CERVA: { cls: "cerva", h: "Pracovné odevy, rukavice a ochranné pomôcky", p: "Česká firma s veľkým sortimentom pracovných odevov, obuvi, rukavíc a osobných ochranných pomôcok.", img: "../assets/gen/znacky-banner.webp" },
+    "VM Footwear": { cls: "vm", h: "Pracovná a bezpečnostná obuv", p: "Česká značka pracovnej a bezpečnostnej obuvi v triedach O1 až S3, k tomu rukavice a ponožky.", img: "../assets/img/gastro-obuv.webp" },
+    "3M": { cls: "m3", h: "Ochrana dýchania, sluchu a zraku", p: "Respirátory, masky a filtre, chrániče sluchu a ochranné okuliare.", img: "../assets/gen/znacky-banner.webp" },
+    JSP: { cls: "jsp", h: "Prilby a ochrana hlavy", p: "Ochranné prilby, chrániče sluchu, okuliare a ochrana dýchania.", img: "../assets/gen/znacky-banner.webp" },
+    "Sundström": { cls: "sundstrom", h: "Ochrana dýchacích ciest", p: "Polomasky, celotvárové masky, filtre a ventilačné jednotky.", img: "../assets/gen/znacky-banner.webp" },
+    Sioen: { cls: "sioen", h: "Ochranné a nepremokavé odevy", p: "Odevy do dažďa, výstražné a ochranné oblečenie do náročného prostredia.", img: "../assets/gen/znacky-banner.webp" },
+    Ansell: { cls: "ansell", h: "Pracovné a ochranné rukavice", p: "Rukavice proti porezaniu, chemikáliám aj na jemnú prácu.", img: "../assets/gen/znacky-banner.webp" },
     ARMEN: { cls: "armen", h: "Pracovné sandále s pevnou oporou", p: "Pracovná obuv a sandále vhodné do gastro prevádzok, výroby aj zdravotníctva.", img: "../assets/img/gastro-obuv.webp" },
   };
-  const wm = b => b === "CHEFLINE" ? `<span class="wm wm--chefline">CHEF<b>LINE</b></span>` : `<span class="wm wm--${INFO[b].cls}">${esc(b)}</span>`;
+  const WMT = { CHEFLINE: "CHEF<b>LINE</b>", CERVA: "ČERVA", "VM Footwear": "VM<b> FOOTWEAR</b>" };
+  const wm = b => `<span class="wm wm--${INFO[b].cls}">${WMT[b] || esc(b)}</span>`;
   const byBrand = {};
   D.products.forEach(p => p.brand && (byBrand[p.brand] ||= []).push(p));
   const brands = Object.keys(INFO).filter(b => byBrand[b]).sort((a, b) => byBrand[b].length - byBrand[a].length);

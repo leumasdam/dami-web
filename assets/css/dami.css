@@ -202,6 +202,16 @@ p { margin: 0; }
 .wm--chefline b { font-weight: 400; }
 .wm--cesare { font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: .22em; }
 .wm--armen { font-weight: 900; font-size: 25px; letter-spacing: -.02em; text-transform: uppercase; border: 2.5px solid currentColor; padding: 3px 7px 2px; }
+/* značky z feedov dodávateľov: textové logá v duchu ich písma (nie originálne logá) */
+.wm--malfini { font-weight: 800; font-size: 26px; letter-spacing: .08em; }
+.wm--cerva { font-weight: 900; font-size: 27px; letter-spacing: .02em; }
+.wm--vm { font-weight: 900; font-size: 26px; letter-spacing: -.01em; }
+.wm--vm b { font-weight: 500; font-size: .62em; letter-spacing: .14em; }
+.wm--m3 { font-weight: 900; font-size: 36px; letter-spacing: -.04em; color: #e1251b; }
+.wm--jsp { font-weight: 900; font-style: italic; font-size: 31px; letter-spacing: .02em; }
+.wm--sundstrom { font-weight: 700; font-size: 24px; letter-spacing: .01em; }
+.wm--sioen { font-weight: 800; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; }
+.wm--ansell { font-weight: 700; font-size: 29px; letter-spacing: -.01em; }
 
 /* ---------- sekcia predajňa (tmavý pás) ---------- */
 .store-dark { background: var(--ink); color: #fff; }

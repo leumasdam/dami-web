@@ -174,6 +174,16 @@ body.is-scrolled .hdr { border-bottom-color: var(--line); box-shadow: 0 6px 20px
 .brands__strip .wm--chefline { font: italic 900 26px/1 var(--f-d); font-stretch: 112%; letter-spacing: .01em; }
 .brands__strip .wm--chefline b { font-weight: 900; }
 .brands__strip .wm--cesare { font: 500 29px/1 var(--f); letter-spacing: .04em; }
+.brands__strip .wm--malfini { font: 900 26px/1 var(--f-d); font-stretch: 110%; letter-spacing: .06em; }
+.brands__strip .wm--cerva { font: 900 30px/1 var(--f-d); font-stretch: 112%; letter-spacing: .01em; }
+.brands__strip .wm--vm { font: 900 27px/1 var(--f-d); font-stretch: 100%; }
+.brands__strip .wm--vm b { font: 600 .55em/1 var(--f); letter-spacing: .16em; }
+.brands__strip .wm--m3 { font: 900 40px/1 var(--f-d); font-stretch: 100%; letter-spacing: -.04em; color: var(--red); }
+.brands__strip .wm--jsp { font: italic 900 32px/1 var(--f-d); font-stretch: 120%; }
+.brands__strip .wm--sundstrom { font: 700 27px/1 var(--f); letter-spacing: 0; }
+.brands__strip .wm--sioen { font: 800 27px/1 var(--f); letter-spacing: .14em; }
+.brands__strip .wm--ansell { font: 700 30px/1 var(--f); letter-spacing: -.01em; }
+.brands__strip .wm--batz { font: italic 400 34px/1 Georgia, "Times New Roman", serif; letter-spacing: -.02em; }
 
 /* ---------- FOOTER ---------- */
 .ftr { background: #050505; padding: 26px 0 18px; }
