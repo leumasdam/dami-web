@@ -50,19 +50,27 @@
     ["Logo na odev", p => esc(spec(p, ["Typ aplikácie"]))],
   ];
 
-  /* podobné produkty: rovnaká podkategória ako prvý porovnávaný, najprv rovnaká značka a určenie */
-  function suggest(list) {
+  /* návrhy na pridanie: podobné prvému porovnávanému (rovnaký výber ako tabuľka pod produktom),
+     keď ich je málo, doplnia sa ďalšími z tej istej podkategórie. Ukazuje sa ich SUG, „Ukázať ďalšie“ pridá ďalších SUG. */
+  const SUG = 8;
+  let sugN = SUG;
+  function suggest(list, n = sugN) {
     const base = list[0];
     if (!base || list.length >= MAX) return [];
-    const roots = Object.values(D.sections).map(s => s.root);
-    const cat = base.cats.find(k => D.cats[k] && !roots.includes(k));
     const have = new Set(list.map(p => p.id));
-    const pool = (cat ? D.cats[cat].products.map(id => P[id]) : D.products.filter(p => p.sec[0] === base.sec[0]))
-      .filter(p => p && !have.has(p.id) && p.price > 0 && p.img.length);
-    const g = spec(base, ["Rozdelenie"]), kind = p => p.name.split(" ")[0].toLowerCase();
-    /* najviac váži rovnaký druh (polokošeľa k polokošeli), potom značka a určenie */
-    return [...new Set(pool)].map(p => [p, (kind(p) === kind(base) ? 4 : 0) + (p.brand === base.brand ? 2 : 0) + (g && spec(p, ["Rozdelenie"]) === g ? 1 : 0)])
-      .sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+    const out = similar(base, n + list.length).filter(p => !have.has(p.id)).slice(0, n);
+    if (out.length < n) {
+      const roots = Object.values(D.sections).map(s => s.root);
+      const cat = base.cats.find(k => D.cats[k] && !roots.includes(k));
+      const seen = new Set(out.map(p => p.id));
+      for (const id of cat ? D.cats[cat].products : []) {
+        const x = P[id];
+        if (!x || have.has(x.id) || seen.has(x.id) || !(x.price > 0) || !x.img.length) continue;
+        seen.add(x.id); out.push(x);
+        if (out.length === n) break;
+      }
+    }
+    return out;
   }
 
   /* ---------- okno ---------- */
@@ -81,7 +89,7 @@
     if (!dlg) return;
     const list = ids().map(id => P[id]);
     const rows = ROWS.map(([label, fn]) => [label, list.map(fn)]).filter(([, vals]) => vals.some(Boolean));
-    const sug = suggest(list);
+    const all = suggest(list, sugN + 1), sug = all.slice(0, sugN);
     dlg.querySelector("[data-cmp-body]").innerHTML = list.length ? `
       <div class="cmp__scroll"><table class="cmp__t" style="--n:${list.length}">
         <colgroup><col class="lab">${list.map(() => "<col>").join("")}</colgroup>
@@ -93,11 +101,11 @@
           <span class="cmp__price">${priceTxt(p)}</span></div></th>`).join("")}</tr></thead>
         <tbody>${rows.map(([label, vals]) => `<tr class="${list.length > 1 && vals.every(v => v === vals[0]) ? "is-same" : ""}"><th scope="row">${label}</th>${vals.map(v => `<td>${v || "–"}</td>`).join("")}</tr>`).join("")}</tbody>
       </table></div>
-      ${sug.length ? `<div class="cmp__add"><h3>${list.length > 1 ? "Pridať ďalší" : "S čím ho porovnať"}</h3><div class="cmp__sug">${sug.map(p => `<button class="cmp__s" data-cmp-add="${esc(p.id)}"><img src="${p.img[0]}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><em>${priceTxt(p)}</em></span></button>`).join("")}</div></div>` : ""}
+      ${sug.length ? `<div class="cmp__add"><h3>${list.length > 1 ? "Pridať ďalší" : "S čím ho porovnať"}</h3><div class="cmp__sug">${sug.map(p => `<button class="cmp__s" data-cmp-add="${esc(p.id)}"><img src="${p.img[0]}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><em>${priceTxt(p)}</em></span></button>`).join("")}</div>${all.length > sugN ? `<button class="cmp__more" data-cmp-more>Ukázať ďalšie</button>` : ""}</div>` : ""}
       <div class="cmp__ft"><span>${list.length} z ${MAX} produktov</span><button class="cmp__clear" data-cmp-clear>Vymazať porovnanie</button></div>`
       : `<p class="cmp__empty">Zatiaľ nič neporovnávaš. Na stránke produktu klikni na „Porovnať“ a produkt sa pridá sem.</p>`;
   }
-  function open() { ensure(); render(); if (!dlg.open) dlg.showModal(); Promise.all(ids().map(id => DAMI.loadDetail(P[id]))).then(render); }
+  function open() { sugN = SUG; ensure(); render(); if (!dlg.open) dlg.showModal(); Promise.all(ids().map(id => DAMI.loadDetail(P[id]))).then(render); }
   function add(id) {
     const list = ids();
     if (list.includes(id)) return true;
@@ -191,12 +199,13 @@
     cartBtn.insertAdjacentHTML("beforebegin", `<button class="tool tool--cmp" data-open-cmp aria-label="Porovnanie produktov">${ico("cmp")}<span class="tool__badge" data-cmp-count hidden>0</span></button>`);
 
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-cmp],[data-open-cmp],[data-cmp-rm],[data-cmp-add],[data-cmp-clear],[data-cmp-close]");
+    const t = e.target.closest("[data-cmp],[data-open-cmp],[data-cmp-rm],[data-cmp-add],[data-cmp-clear],[data-cmp-close],[data-cmp-more]");
     if (!t) return;
     if (t.dataset.cmp) { add(t.dataset.cmp); open(); }
     else if (t.matches("[data-open-cmp]")) open();
     else if (t.dataset.cmpRm) { save(ids().filter(id => id !== t.dataset.cmpRm)); render(); }
     else if (t.dataset.cmpAdd) { add(t.dataset.cmpAdd); render(); DAMI.loadDetail(P[t.dataset.cmpAdd]).then(render); }
+    else if (t.matches("[data-cmp-more]")) { sugN += SUG; render(); }
     else if (t.matches("[data-cmp-clear]")) { save([]); render(); }
     else if (t.matches("[data-cmp-close]")) dlg?.close();
   });

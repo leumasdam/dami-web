@@ -49,6 +49,8 @@
 .cmp__s img { width: 64px; height: 64px; object-fit: contain; mix-blend-mode: multiply; }
 .cmp__s b { display: block; font-size: 14.5px; line-height: 1.2; font-weight: 700; }
 .cmp__s em { display: block; margin-top: 4px; font-style: normal; font-weight: 800; font-size: 14px; color: var(--red); }
+.cmp__more { margin-top: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
+.cmp__more:hover { color: var(--red); }
 .cmp__ft { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; color: var(--muted); font-weight: 600; }
 .cmp__clear { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--muted); }
 .cmp__clear:hover { color: var(--red); }
