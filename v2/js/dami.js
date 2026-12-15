@@ -5,11 +5,16 @@
   const root = document.documentElement, MAXW = 2600;
   /* na veľkých monitoroch je všetko o 10 % menšie (ako lupa 90 % v Chrome): od 1920 px sa plynulo zmenšuje, od 2560 px je 0,9 */
   const K = w => w <= 1920 ? 1 : w >= 2560 ? .9 : 1 - .1 * (w - 1920) / 640;
+  /* stránka si môže cez <html data-zoom="0.7"> vypýtať menšie zobrazenie. Vyjde presne tak, ako keby mal návštevník
+     v prehliadači lupu 70 %: počíta sa so šírkou okna vydelenou týmto číslom a výsledok sa ním vynásobí.
+     Pod 1 sa nejde, takže na oknách do 1440 px (notebook, tablet, mobil) sa nič nemení. */
+  const F = +root.dataset.zoom || 1;
   function fit() {
-    const k = K(Math.min(innerWidth, MAXW + 1));
-    const z = Math.min(MAXW / 1440, Math.max(1, innerWidth / 1440)) * k;
+    const w = innerWidth / F;
+    const k = K(Math.min(w, MAXW + 1));
+    const z = Math.max(1, Math.min(MAXW / 1440, Math.max(1, w / 1440)) * k * F);
     root.style.setProperty("--k", k.toFixed(4));
-    root.classList.toggle("is-capped", innerWidth > MAXW);
+    root.classList.toggle("is-capped", w > MAXW);
     root.style.zoom = z > 1.001 ? z.toFixed(4) : "";
     root.style.setProperty("--z", z.toFixed(4));
   }
