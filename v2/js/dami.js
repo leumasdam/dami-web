@@ -254,7 +254,8 @@
     <header class="hdr">
       <div class="wrap hdr__in">
         <a class="hdr__logo" href="index.html" aria-label="DAMI pracovné odevy – domov">${LOGO()}</a>
-        <nav class="nav" aria-label="Hlavné menu">${NAV.map(n => `<div class="nav__i"><a class="nav__a ${n.red ? "nav__a--red" : ""} ${active === n.k ? "is-on" : ""}" href="${n.href}">${n.label}${D.sections[n.k] && !n.noChev ? ico("chev", "") : ""}</a>${mega(n.k)}</div>`).join("")}</nav>
+        <nav class="nav" aria-label="Hlavné menu">${NAV.map(n => `<div class="nav__i" data-nav="${n.k}"><a class="nav__a ${n.red ? "nav__a--red" : ""} ${active === n.k ? "is-on" : ""}" href="${n.href}">${n.label}${D.sections[n.k] && !n.noChev ? ico("chev", "") : ""}</a>${mega(n.k)}</div>`).join("")}
+          <div class="nav__i nav__viac" hidden><button class="nav__a" type="button" aria-haspopup="true" aria-expanded="false">Viac${ico("chev", "")}</button><div class="nav__drop" role="menu"></div></div></nav>
         <div class="hdr__tools">
           <label class="search">${ico("search", "")}<input type="search" placeholder="Hľadať produkty, značky…" aria-label="Hľadať" data-search><div class="search__res" data-search-res></div></label>
           <a class="tool tool--search" href="kategoria.html?c=all" aria-label="Hľadať">${ico("search")}</a>
@@ -461,7 +462,33 @@
   /* ---------- vloženie chrome do stránky ---------- */
   function mount(variant, active) {
     document.currentScript.insertAdjacentHTML("beforebegin", header(variant, active));
+    navFit();
+    document.fonts?.ready.then(navFit);
+    addEventListener("resize", navFit);
+    /* ikony vpravo (porovnanie, suma košíka) pribúdajú až po načítaní, vtedy treba menu prepočítať znova */
+    const tools = document.querySelector(".hdr__tools");
+    if (tools && window.ResizeObserver) { let w = 0; new ResizeObserver(() => { if (tools.offsetWidth !== w) { w = tools.offsetWidth; requestAnimationFrame(navFit); } }).observe(tools); }
   }
+  /* položky menu, ktoré sa na užšej obrazovke nezmestia vedľa vyhľadávania, sa presunú zo zadu do „Viac ▾“
+     (otvára sa prejdením myšou aj kliknutím). Na mobile je menu v hamburgeri, tam sa nič nemení. */
+  function navFit() {
+    const nav = document.querySelector(".hdr .nav"); if (!nav || !nav.offsetParent) return;
+    const more = nav.querySelector(".nav__viac"), drop = more.querySelector(".nav__drop");
+    const items = [...nav.querySelectorAll("[data-nav]")];
+    more.hidden = true; drop.innerHTML = ""; items.forEach(i => i.hidden = false);
+    const over = () => nav.scrollWidth > nav.clientWidth + 1;
+    if (!over()) return;
+    more.hidden = false;
+    const moved = [];
+    for (let k = items.length - 1; k > 0 && over(); k--) { items[k].hidden = true; moved.unshift(items[k]); }
+    drop.innerHTML = moved.map(i => { const a = i.querySelector(".nav__a"); return `<a role="menuitem" class="${a.classList.contains("is-on") ? "is-on" : ""}" href="${a.getAttribute("href")}">${esc(a.textContent.trim())}</a>`; }).join("");
+    more.querySelector(".nav__a").classList.toggle("is-on", moved.some(i => i.querySelector(".nav__a.is-on")));
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".nav__viac > button"), m = document.querySelector(".nav__viac");
+    if (b) { const on = !m.classList.contains("is-open"); m.classList.toggle("is-open", on); b.setAttribute("aria-expanded", on); }
+    else if (m && !e.target.closest(".nav__viac")) { m.classList.remove("is-open"); m.querySelector("button").setAttribute("aria-expanded", false); }
+  });
   function mountFooter() {
     document.currentScript.insertAdjacentHTML("beforebegin", footer() + chrome());
     syncBadges(); bindSearch(); reveal();

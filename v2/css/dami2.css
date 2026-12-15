@@ -97,6 +97,15 @@ body.is-scrolled .hdr { border-bottom-color: var(--line); box-shadow: 0 6px 20px
 .tool--fav:has(.tool__badge[hidden]) { display: none; }
 .burger--r { display: none; }
 .mega { border-top: 1px solid var(--line); box-shadow: 0 30px 60px rgba(20,20,20,.12); }
+/* „Viac ▾“: položky menu, ktoré sa nezmestia (dami.js navFit) */
+.nav__i[hidden] { display: none; }
+.nav__viac { position: relative; }
+.nav__viac > button { background: none; border: 0; cursor: pointer; color: inherit; }
+.nav__drop { position: absolute; top: calc(100% - 14px); right: -6px; min-width: 210px; padding: 8px; background: #fff; border-radius: 12px; box-shadow: 0 18px 50px rgba(20,20,20,.16); border: 1px solid var(--line);
+  display: grid; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility 0s .18s; z-index: 40; }
+.nav__viac:hover .nav__drop, .nav__viac:focus-within .nav__drop, .nav__viac.is-open .nav__drop { opacity: 1; visibility: visible; transform: none; transition-delay: .06s, .06s, 0s; }
+.nav__drop a { padding: 11px 14px; border-radius: 8px; font: 760 17px/1 var(--f-d); font-stretch: 78%; color: var(--ink); white-space: nowrap; }
+.nav__drop a:hover, .nav__drop a.is-on { background: var(--card); color: var(--red); }
 .mega__feat { border-radius: var(--r); }
 
 /* ---------- produktová karta ---------- */
