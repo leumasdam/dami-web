@@ -275,7 +275,7 @@
       <div class="ftr__grid">
         <div class="ftr__brand"><a href="index.html" aria-label="DAMI – domov">${LOGO()}</a></div>
         ${col("Produkty", [[catUrl("gastro"), "Gastro"], ["zdravotnictvo.html", "Zdravotníctvo"], [catUrl("pracovne"), "Pracovné odevy"], [catUrl("obuv"), "Obuv"], [catUrl("doplnky"), "Doplnky"]])}
-        ${col("Pre zákazníkov", [["pre-firmy.html", "Pre firmy"], ["predajna.html", "Predajňa"], ["#", "Doprava a platba"], ["#", "Vrátenie a reklamácia"], ["predajna.html#kontakt", "Kontakt"]])}
+        ${col("Pre zákazníkov", [["pre-firmy.html", "Pre firmy"], ["predajna.html", "Predajňa"], ["podmienky.html#doprava", "Doprava a platba"], ["podmienky.html#vratenie", "Vrátenie a reklamácia"], ["podmienky.html", "Obchodné podmienky"], ["predajna.html#kontakt", "Kontakt"]])}
         <div class="ftr__col"><h5>Predajňa Piešťany</h5><div class="ftr__contact">
           <div>${ico("pin")}<span>${FIRM.street}, Piešťany</span></div><div>${ico("clock")}<span>Po–Pi 9:30–17:00 · So 9:00–12:00</span></div>
           <div>${ico("phone")}<a href="tel:${FIRM.phone.replace(/\s/g, "")}">${FIRM.phone}</a></div></div></div>
