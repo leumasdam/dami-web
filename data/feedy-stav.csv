@@ -1,5 +1,5 @@
 Dodávateľ,Stav,Naposledy obnovené,Produktov,Variantov,Skladom u dodávateľa,Poznámka
-Malfini,v poriadku,15. 12. 2026 o 21:05,397,15473,91 %,"zmenená cena pri 0 produktoch, 0 nových, 0 ubudlo"
-VM Footwear,v poriadku,15. 12. 2026 o 21:05,303,3447,92 %,"zmenená cena pri 0 produktoch, 0 nových, 0 ubudlo"
-Canis (CXS),v poriadku,15. 12. 2026 o 21:05,717,8766,93 %,"zmenená cena pri 0 produktoch, 0 nových, 0 ubudlo"
+Malfini,ZADRŽANÉ,15. 12. 2026 o 21:05,397,15473,91 %,nový import sa nezverejnil: malfini_feed.py skončil chybou: urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+VM Footwear,v poriadku,16. 12. 2026 o 06:22,303,3447,92 %,"zmenená cena pri 0 produktoch, 0 nových, 0 ubudlo"
+Canis (CXS),v poriadku,16. 12. 2026 o 06:22,718,8785,93 %,"zmenená cena pri 0 produktoch, 1 nových, 0 ubudlo"
 Červa,ručne,15. 12. 2026 o 20:13,2725,19909,72 %,"feed sa sťahuje ručne, na automat treba PartnerID z ich faktúry"
