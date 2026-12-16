@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/dami2.css?v=1215k">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
-<link rel="stylesheet" href="css/kosik.css">
+<link rel="stylesheet" href="css/kosik.css?v=1216b">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
@@ -19,7 +19,7 @@
 <script src="../data/catalog-vm.js?v=2612152130"></script>
 <script src="../data/catalog-cerva.js?v=2612152130"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
-<script src="js/dami.js?v=1215k"></script>
+<script src="js/dami.js?v=1216b"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -72,7 +72,18 @@
   /* stav objednávky: krok 1 = košík + doprava + platba, 2 = údaje, 3 = potvrdenie */
   const st = Object.assign({ step: 1, ship: "odber", pay: "karta", c: {} }, store.get("dami-order2", {}));
   st.step = 1;
-  const save = () => store.set("dami-order2", { ship: st.ship, pay: st.pay, c: st.c });
+  const save = () => store.set("dami-order2", { ship: st.ship, pay: st.pay, c: st.c, pickup: st.pickup });
+  /* výber výdajného miesta Packety (ich widget, načíta sa až pri kliknutí) */
+  function pickPoint() {
+    const open = () => window.Packeta.Widget.pick(DAMI.PACKETA_KEY, p => {
+      if (!p) return;
+      st.pickup = { id: String(p.id), name: p.name || p.place || "", address: [p.street, p.zip, p.city].filter(Boolean).join(", ") };
+      save(); const y = scrollY; render(); scrollTo(0, y);
+    }, { country: "sk", language: "sk" });
+    if (window.Packeta) return open();
+    const sc = document.createElement("script"); sc.src = "https://widget.packeta.com/v6/www/js/library.js"; sc.onload = open;
+    sc.onerror = () => DAMI.toast("Mapu výdajných miest sa nepodarilo načítať. Skúste to znova."); document.head.appendChild(sc);
+  }
   const SHIP = {
     odber: { ico: ico("store"), d: "Osobný odber v predajni Piešťany", m: "Osobný odber v Piešťanoch", s: `${FIRM.street}, Piešťany`, price: 0 },
     packeta: { ico: ico("box"), d: "Packeta výdajné miesto", m: "Packeta", s: "Výdajné miesto alebo box, 2–3 pracovné dni", price: 2.9 },
@@ -83,8 +94,9 @@
     prevod: { ico: I.bank, t: "Bankový prevod", s: "Platobné údaje vám pošleme e-mailom." },
     prevzatie: { ico: I.hand, t: "Pri prevzatí" },
   };
+  if (DAMI.API) delete PAY.karta;  /* platobná brána zatiaľ nie je, s ostrým serverom sa kartou neplatí */
   if (!SHIP[st.ship]) st.ship = "odber";
-  if (!PAY[st.pay]) st.pay = "karta";
+  if (!PAY[st.pay]) st.pay = PAY.karta ? "karta" : "prevzatie";
   const shipPrice = k => (k !== "odber" && cartTotal() >= FREE) ? 0 : SHIP[k].price;
   const payPrice = k => (k === "prevzatie" && st.ship !== "odber") ? 1.5 : 0;
   const total = () => cartTotal() + shipPrice(st.ship) + payPrice(st.pay);
@@ -105,6 +117,7 @@
         <span class="kopt__ico">${s.ico}</span>
         <span class="kopt__t"><b><span class="d">${s.d}</span><span class="m">${s.m}</span>${k === "odber" ? " <em>· zadarmo</em>" : ""}</b><small>${s.s}${k === "odber" ? "" : ` · <span class="${shipPrice(k) ? "" : "kopt__free"}">${shipPrice(k) ? eur(shipPrice(k)) : "zadarmo"}</span>`}</small></span>
         <i class="kopt__r" aria-hidden="true"></i></label>`).join("")}</div>
+      ${st.ship === "packeta" && DAMI.PACKETA_KEY ? `<div class="kpick ${st.pickup ? "is-on" : ""}" data-pick-box>${st.pickup ? `<span><b>${esc(st.pickup.name)}</b><small>${esc(st.pickup.address || "")}</small></span>` : `<span><b>Vyberte výdajné miesto</b><small>Packeta box alebo výdajné miesto vo vašom okolí</small></span>`}<button type="button" class="ulink" data-pick>${st.pickup ? "Zmeniť" : "Vybrať na mape"}</button></div>` : ""}
       ${cartTotal() < FREE ? `<p class="knote">Pri nákupe nad ${eur(FREE)} je doprava Packetou aj kuriérom zadarmo. Chýba vám ${eur(FREE - cartTotal())}.</p>` : ""}`;
   }
   function payOpts() {
@@ -164,6 +177,7 @@
         ${addr ? f("ulica", "Ulica a číslo", "text", true, "full", "street-address") + f("mesto", "Mesto", "text", true, "", "address-level2") + f("psc", "PSČ", "text", true, "", "postal-code") : ""}
         <label class="kchk full"><input type="checkbox" name="isFirm" ${c.isFirm ? "checked" : ""}> Nakupujem na firmu – chcem faktúru na IČO</label>
         ${f("firma", "Názov firmy", "text", false, "full")}${f("ico", "IČO", "text", false)}${f("dic", "DIČ / IČ DPH", "text", false)}
+        <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="ff full"><label for="k-pozn">Poznámka k objednávke</label><textarea id="k-pozn" name="pozn">${esc(c.pozn || "")}</textarea></div>
       </form></section>
       <section class="ksec"><h2 class="h2m">Doprava a platba</h2>
@@ -178,7 +192,7 @@
       <h2 class="h2x">Ďakujeme za objednávku!</h2>
       <div class="kdone__no">Číslo objednávky: <b>${st.no || ""}</b></div>
       <p>${st.ship === "odber" ? `Keď bude objednávka pripravená na odber v predajni (${FIRM.street}, Piešťany), ozveme sa vám.` : "Potvrdenie pošleme na váš e-mail a o odoslaní vás budeme informovať."} Otázky? Volajte <a href="tel:${tel}"><b>${FIRM.phone}</b></a>.</p>
-      <p class="kdone__note">Toto je prototyp nového e-shopu – objednávka sa v skutočnosti neodoslala.</p>
+      ${DAMI.API ? "" : `<p class="kdone__note">Toto je prototyp nového e-shopu – objednávka sa v skutočnosti neodoslala.</p>`}
       <a class="btn btn--red bx" href="index.html">Späť na hlavnú stránku ${arrow}</a></section>`;
   }
 
@@ -250,16 +264,42 @@
       if (n === 3 && st.step === 1) return go(2);
       return;
     }
+    if (e.target.closest("[data-pick]")) return pickPoint();
     if (e.target.closest("[data-firm-go]")) { st.c = Object.assign({}, st.c, { isFirm: true }); save(); return go(2); }
     if (!e.target.closest("[data-next]")) return;
     if (st.step === 1 && e.target.closest("[data-bar-btn]") && !payVisible) { const p = $("#platba"); if (p) scrollTo({ top: p.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); return; }
     if (st.step === 2) {
       readContact(); if (!validContact()) return;
+      if (st.ship === "packeta" && DAMI.PACKETA_KEY && !st.pickup) { DAMI.toast("Vyberte výdajné miesto Packety."); return go(1, "doprava"); }
+      if (DAMI.API) return send(e.target.closest("[data-next]"));
       st.no = "DM" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + String(Math.floor(Math.random() * 900 + 100));
       store.set("dami-cart", []); DAMI.syncBadges();
     }
     go(st.step + 1);
   });
+  /* odoslanie na server: ten prepočíta ceny podľa cenníka, uloží objednávku a pošle potvrdenie e-mailom */
+  let sending = false;
+  async function send(btn) {
+    if (sending) return; sending = true;
+    const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = "Odosielam objednávku…";
+    const web = document.querySelector('[data-contact] [name="web"]')?.value || "";
+    const { web: _w, ...contact } = st.c;
+    const body = { items: cart().map(l => ({ id: l.id, color: l.color || "", size: l.size || "", qty: l.qty, ...(l.logo ? { logo: DAMI.logoName(l.logo), note: l.note, file: l.file } : {}) })),
+      ship: st.ship, pay: st.pay, contact: { ...contact, isFirm: !!contact.isFirm }, ...(st.ship === "packeta" && st.pickup ? { pickup: st.pickup } : {}), expectedTotal: Math.round(total() * 100) / 100, ...(web ? { web } : {}) };
+    try {
+      const r = await fetch(DAMI.API + "/api/objednavky", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error(d.error || "Objednávku sa nepodarilo odoslať.");
+      st.no = d.number; st.sum = d.total;
+      document.dispatchEvent(new CustomEvent("dami:purchase", { detail: { number: d.number, total: d.total, items: body.items } }));
+      store.set("dami-cart", []); DAMI.syncBadges();
+      go(3);
+    } catch (err) {
+      DAMI.toast(err.message && !/fetch|network/i.test(err.message) ? err.message : `Objednávku sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na ${FIRM.phone}.`);
+      btn.disabled = false; btn.innerHTML = label;
+    } finally { sending = false; }
+  }
+
   document.addEventListener("change", e => {
     if (e.target.name === "ship") { st.ship = e.target.value; save(); const y = scrollY; render(); scrollTo(0, y); }
     if (e.target.name === "pay") { st.pay = e.target.value; save(); const y = scrollY; render(); scrollTo(0, y); }

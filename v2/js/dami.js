@@ -369,6 +369,11 @@
     document.querySelectorAll("[data-fav-count]").forEach(e => { e.textContent = fc; e.hidden = !fc; });
   }
   const FREE = 60;
+  /* server objednávok (dami-shop). Prázdne = prototyp, objednávka sa nikam neposiela.
+     Na skúšku sa dá zapnúť v prehliadači: localStorage "dami-api" = adresa servera. */
+  const API = (window.DAMI_API || store.get("dami-api", "") || "").replace(/\/$/, "");
+  /* verejný API kľúč Packety pre výber výdajného miesta (client.packeta.com → Nastavenia); prázdne = bez výberu */
+  const PACKETA_KEY = window.DAMI_PACKETA_KEY || store.get("dami-packeta", "") || "";
   function renderCart() {
     const list = document.querySelector("[data-cart-list]"), ft = document.querySelector("[data-cart-ft]");
     if (!list) return;
@@ -495,5 +500,5 @@
   }
 
   window.DAMI = { loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
-    card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE };
+    card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE, API, PACKETA_KEY };
 })();
