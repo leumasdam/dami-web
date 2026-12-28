@@ -99,6 +99,13 @@
 .spec div { display: grid; grid-template-columns: minmax(7em, auto) 1fr; gap: 16px; }
 .spec dt { color: var(--muted); }
 .spec dd { margin: 0; font-weight: 600; }
+/* tabuľka veľkostí výrobcu (js/velkosti.js) */
+.sztab-wrap { overflow-x: auto; margin-top: 4px; }
+.sztab-t { border-collapse: collapse; min-width: 100%; font-size: clamp(14px, 1.05vw, 16px); }
+.sztab-t th { text-align: left; font-weight: 700; color: var(--muted); padding: 8px 14px 8px 0; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+.sztab-t td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sztab-t td.sz { font-weight: 800; }
+.sztab-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .szlist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .szlist i { font-style: normal; min-width: 48px; height: 40px; padding: 0 10px; display: grid; place-items: center; border-radius: 8px; background: var(--card); font-weight: 600; font-size: clamp(15px, 1.1vw, 16px); }
 

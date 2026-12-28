@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
 <link rel="stylesheet" href="css/dami2.css?v=1215k">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
-<link rel="stylesheet" href="css/produkt.css?v=1215d">
+<link rel="stylesheet" href="css/produkt.css?v=1228a">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
@@ -19,6 +19,7 @@
 <script src="../data/catalog-cerva.js?v=2612152130"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
 <script src="js/dami.js?v=1216c"></script>
+<script src="js/velkosti.js?v=1228a"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -193,7 +194,7 @@
     mat: () => `<div class="pp"><div class="pp__main">${matSpecs.length ? specList(matSpecs) : ""}${matLines.filter(l => !matSpecs.some(([k, v]) => l.includes(v))).slice(0, 6).map(l => `<p>${esc(l)}</p>`).join("")}
       ${!matSpecs.length && !matLines.length ? `<p>Zloženie materiálu je uvedené na etikete výrobku. Ak ho potrebuješ vedieť vopred, zavolaj nám na ${tel}.</p>` : ""}</div>
       <div class="pp__side"><h3>Starostlivosť</h3><p>Pri praní a žehlení sa riaď symbolmi na etikete výrobcu. S výberom materiálu pre tvoju prevádzku ti radi poradíme v predajni.</p></div></div>`,
-    size: () => `<div class="pp"><div class="pp__main">${p.sizes.length ? `<p>Dostupné veľkosti tohto produktu:</p><div class="szlist">${p.sizes.map(s => `<i>${esc(s)}</i>`).join("")}</div>` : "<p>Tento produkt sa predáva v univerzálnej veľkosti.</p>"}${p.sizeChart ? `<p><a href="${p.sizeChart}" target="_blank" rel="noopener"><b>Tabuľka veľkostí výrobcu (PDF)</b></a></p>` : ""}</div>
+    size: () => `<div class="pp"><div class="pp__main">${window.DAMI_SIZES?.sizeTable(p) || (p.sizes.length && p.sizes[0] !== "uni" ? `<p>Dostupné veľkosti tohto produktu:</p><div class="szlist">${p.sizes.map(s => `<i>${esc(s)}</i>`).join("")}</div>${p.src === "vm" ? "<p>Veľkosti sú európske (EU). Výrobca VM Footwear tabuľku dĺžok stielok nezverejňuje, ak si nie ste istí, poradíme vám.</p>" : ""}` : "<p>Tento produkt sa predáva v univerzálnej veľkosti.</p>")}${p.sizeChart ? `<p><a href="${p.sizeChart}" target="_blank" rel="noopener"><b>Tabuľka veľkostí výrobcu (PDF)</b></a></p>` : ""}</div>
       <div class="pp__side"><h3>Nevieš veľkosť?</h3><p>Presné miery sa líšia podľa výrobcu. Zavolaj nám na ${tel} alebo si produkt príď vyskúšať do predajne na ${esc(FIRM.street)} v Piešťanoch.</p></div></div>`,
   };
   const panel = $("[data-panel]");
