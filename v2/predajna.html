@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Predajňa v Piešťanoch – Gaštanová 6396 | DAMI pracovné odevy</title>
-<meta name="description" content="Kamenná predajňa DAMI v Piešťanoch: pracovné oblečenie, obuv, gastro a zdravotnícke odevy na vyskúšanie. Gaštanová 6396, Po–Pi 9:30–17:00, So 9:00–12:00.">
+<title>Pracovné odevy Piešťany – predajňa DAMI, Gaštanová 6396</title>
+<meta name="description" content="Pracovné odevy, pracovná a bezpečnostná obuv, gastro a zdravotnícke oblečenie v Piešťanoch. Predajňa DAMI na Gaštanovej 6396, Po–Pi 9:30–17:00, So 9:00–12:00. Vyskúšate si veľkosť, poradíme.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"DAMI pracovné odevy","description":"Predajňa pracovných odevov, pracovnej a bezpečnostnej obuvi, gastro a zdravotníckeho oblečenia v Piešťanoch.","telephone":"+421902482244","email":"damiobchod@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Gaštanová 6396","postalCode":"921 01","addressLocality":"Piešťany","addressCountry":"SK"},"geo":{"@type":"GeoCoordinates","latitude":48.5862924,"longitude":17.8173406},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"42"},"areaServed":["Piešťany","Hlohovec","Nové Mesto nad Váhom","Vrbové","Trnava"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
@@ -12,7 +13,7 @@
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
 <link rel="stylesheet" href="css/hero.css?v=1215b">
-<link rel="stylesheet" href="css/predajna.css">
+<link rel="stylesheet" href="css/predajna.css?v=1228a">
 <link rel="preload" as="image" href="img/predajna-ext-hd.webp">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
@@ -51,6 +52,17 @@
   </section>
 
   <section class="wrap pr-pts" aria-label="Prečo prísť osobne" data-pts></section>
+
+  <section class="wrap sub-sec pr-seo">
+    <h2 class="h2x">Pracovné odevy v Piešťanoch</h2>
+    <div class="pr-seo__txt">
+      <p>V predajni DAMI na Gaštanovej ulici v Piešťanoch nájdete pracovné odevy, pracovnú a bezpečnostnú obuv, rukavice a ochranné pomôcky, kuchárske a čašnícke oblečenie aj zdravotnícke súpravy. Väčšinu tovaru si môžete hneď vyskúšať a zobrať so sebou.</p>
+      <p>Predávame značky CXS, ČERVA, MALFINI, ARDON, VM Footwear, Giblors a ďalšie. Kuchárske nohavice a zástery šijeme aj sami a nohavice vám skrátime v rámci ceny.</p>
+      <p>Firmám pripravíme ponuku na viac kusov a na oblečenie dáme logo potlačou alebo výšivkou. Oblečieme reštauráciu, ambulanciu, stavbu aj výrobu v Piešťanoch, Hlohovci, Novom Meste nad Váhom a okolí.</p>
+      <p>Čo nemáme v predajni, objednáme od dodávateľa. Objednať si môžete aj cez e-shop a vyzdvihnúť si to u nás zadarmo.</p>
+    </div>
+    <div class="pr-seo__links"><a href="kategoria.html?c=pracovne">Pracovné odevy</a><a href="kategoria.html?c=obuv">Pracovná obuv</a><a href="kategoria.html?c=gastro">Gastro odevy</a><a href="zdravotnictvo.html">Zdravotníctvo</a><a href="pre-firmy.html">Pre firmy</a></div>
+  </section>
 </main>
 
 <script>
@@ -87,7 +99,7 @@
   const st = openNow(), tel = FIRM.phone.replace(/\s/g, "");
   document.querySelector("[data-hero]").outerHTML = heroB({
     crumbs: [["index.html", "Domov"], ["", "Predajňa"]], eye: "Predajňa Piešťany",
-    h1: "Príďte si to vyskúšať.",
+    h1: "Pracovné odevy v Piešťanoch. Príďte si to vyskúšať.",
     extra: `<p class="hv-b__live${st.open ? " is-open" : ""}">${st.text}</p>
       <dl class="hv-b__facts"><dt>Adresa</dt><dd>${FIRM.street}, Piešťany</dd><dt>Otvorené</dt><dd>Po–Pi 9:30–17:00 · So 9:00–12:00</dd><dt>Telefón</dt><dd><a href="tel:${tel}">${FIRM.phone}</a></dd></dl>`,
     btns: [[FIRM.map, "Navigovať"], ["tel:" + tel, "Zavolať", "ghost"]],
