@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
 <link rel="stylesheet" href="css/hero.css?v=1215b">
-<link rel="stylesheet" href="css/predajna.css?v=1228a">
+<link rel="stylesheet" href="css/predajna.css?v=1228f">
 <link rel="preload" as="image" href="img/predajna-ext-hd.webp">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
@@ -34,20 +34,21 @@
 <main>
   <div data-hero></div>
 
+  <section class="wrap pr-walk" aria-labelledby="pr-walk-h">
+    <div class="pr-walk__hd"><h2 class="h2x" id="pr-walk-h">Prejdite sa našou predajňou</h2><p>Kliknite na regál a nakúpte to isté online.</p></div>
+    <div data-zones></div>
+  </section>
+
+  <section class="wrap pr-rez-w"><div class="pr-rez">
+    <div><h2>Rezervujte si veľkosť na vyskúšanie</h2><p>Vyberte si tovar v e-shope, pri produkte kliknite na „Rezervovať na vyskúšanie v predajni“ a pripravíme vám ho v predajni.</p></div>
+    <a class="btn pr-rez__btn" href="kategoria.html?c=all">Vybrať tovar <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></section>
+
   <section class="wrap pr-vis" id="kontakt" aria-label="Kontakt a mapa">
     <div class="pr-card" data-info></div>
     <div class="pr-gmap">
       <iframe title="Mapa: DAMI pracovné odevy, Gaštanová 6396, Piešťany" src="https://www.google.com/maps?q=Ga%C5%A1tanov%C3%A1+6396,+921+01+Pie%C5%A1%C5%A5any&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       <a class="pr-gmap__link" data-map target="_blank" rel="noopener">Otvoriť v Google Mapách <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </div>
-  </section>
-
-  <section class="wrap sub-sec pr-in">
-    <h2 class="h2x">V predajni nájdete</h2>
-    <div class="pr-ph">
-      <figure class="photo"><img src="../assets/img/predajna-obuv.webp" alt="Regály s pracovnou a bezpečnostnou obuvou a policami oblečenia v predajni DAMI" width="680" height="510" loading="lazy"></figure>
-      <figure class="photo"><img src="../assets/img/predajna-odevy.webp" alt="Vešiaky s pracovnými bundami, nohavicami a reflexnými odevmi v predajni DAMI" width="680" height="510" loading="lazy"></figure>
-      <figure class="photo"><img src="../assets/img/predajna-pult.webp" alt="Pult predajne DAMI, police s tričkami a obuvou" width="680" height="510" loading="lazy"></figure>
     </div>
   </section>
 
@@ -105,6 +106,47 @@
     btns: [[FIRM.map, "Navigovať"], ["tel:" + tel, "Zavolať", "ghost"]],
     trust: [`<a href="${REVIEWS.url}" target="_blank" rel="noopener">★ 4,7 · 42 hodnotení na Google</a>`, "Odložíme ti tovar z e-shopu", "Osobný odber zadarmo"],
     photo: "img/predajna-ext-hd.webp", pos: "50% 60%", alt: "Predajňa DAMI pracovné odevy a obuv na Gaštanovej 6396 v Piešťanoch" });
+})();
+</script>
+<script>
+/* Prejdite sa predajňou: skutočné fotky regálov so štítkami na kategórie a pod každou 4 produkty z tých kategórií */
+(() => {
+  const { D, P, ico, esc, eur, prodUrl, catProducts, priceTxt } = DAMI;
+  const url = k => `kategoria.html?c=${k}`;
+  const ZONES = [
+    { img: "predajna-zona-obuv", alt: "Regály s pracovnou a bezpečnostnou obuvou a policami kuchárskych nohavíc v predajni DAMI", tags: [
+      ["Bezpečnostná obuv", "s1-s1p-s3-ocelovou-vystuzou", 17, 33], ["Vložky a doplnky", "doplnky-k-obuvi", 51, 26], ["Biela a gastro obuv", "kucharska-obuv", 29, 70],
+      ["Kuchárske nohavice", "kucharske-nohavice", 79, 24], ["Mikiny a fleece", "mikiny", 41, 82]], cats: [["s1-s1p-s3-ocelovou-vystuzou", /poltop|členk|obuv/i], ["kucharska-obuv", /obuv|šľap|nazúv|sabo|clog/i], ["kucharske-nohavice", /nohavic/i]] },
+    { img: "predajna-zona-odevy", alt: "Vešiaky s pracovnými bundami, nohavicami a reflexnými odevmi v predajni DAMI", tags: [
+      ["Pracovné nohavice", "nohavice", 24, 20], ["Bundy a blúzy", "bundy", 55, 58], ["Reflexné odevy", "reflexne-odevy", 77, 38], ["Nohavice na traky", "na-traky", 87, 18]],
+      cats: [["nohavice", /nohavic/i], ["bundy", /bund|blúz/i], ["reflexne-odevy", /vest|bund|nohavic/i]] },
+    { img: "predajna-zona-pult", alt: "Pult predajne DAMI, police s tričkami a polokošeľami a stojan s mikinami", tags: [
+      ["Rukavice", "rukavice", 7, 14], ["Prilby a ochrana", "ochrana-hlavy", 12, 34], ["Tričká a polokošele", "tricka-kosele-polokosele", 33, 28], ["Mikiny a softshelly", "mikiny", 74, 56]],
+      cats: [["tricka-kosele-polokosele", /tričk|polokoš/i], ["mikiny", /mikin|fleece/i], ["rukavice", /rukavic/i]] },
+  ];
+  const inStock = p => !p.colors[0]?.vr || p.colors.some(c => Object.values(c.vr).some(v => v[1]));
+  const used = new Set();
+  /* z každej kategórie zóny striedavo, skladom, s fotkou, rôzne značky */
+  function pick(cats, n = 4) {
+    const lists = cats.map(([k, re]) => catProducts(k).filter(p => re.test(p.name) && p.price > 0 && p.img.length && inStock(p) && !used.has(p.id))
+      .sort((a, b) => (b.colors.length - a.colors.length) || (a.price - b.price)));
+    const out = [], brands = new Set();
+    for (let round = 0; out.length < n && round < 40; round++)
+      for (const l of lists) {
+        const i = l.findIndex(p => !used.has(p.id) && (!brands.has(p.brand) || round > 2));
+        if (i >= 0 && out.length < n) { const p = l.splice(i, 1)[0]; used.add(p.id); brands.add(p.brand); out.push(p); }
+      }
+    return out;
+  }
+  const card = p => `<article class="pc pr-pc" data-id="${esc(p.id)}">
+      <a class="pr-pc__img pc__img" href="${prodUrl(p.id)}"><img src="${p.img[0]}" alt="${esc(p.name)}" loading="lazy" decoding="async"></a>
+      <div class="pr-pc__b"><h3><a href="${prodUrl(p.id)}">${esc(p.name)}</a></h3><b>${priceTxt(p)}</b>
+        <button class="pr-pc__add" data-quick="${esc(p.id)}">${ico("cart2")} Do košíka</button></div></article>`;
+  document.querySelector("[data-zones]").innerHTML = ZONES.map(z => `<div class="pr-zone">
+      <figure class="pr-zone__ph"><img src="img/${z.img}.webp" srcset="img/${z.img}-sm.webp 800w, img/${z.img}.webp 1600w" sizes="(max-width: 800px) 100vw, 1200px" alt="${esc(z.alt)}" loading="lazy" decoding="async">
+        ${z.tags.map(([t, k, x, y]) => D.cats[k] ? `<a class="pr-tag" href="${url(k)}" style="left:${x}%;top:${y}%">${esc(t)}${ico("arrow")}</a>` : "").join("")}</figure>
+      <div class="pr-zone__chips">${z.tags.map(([t, k]) => D.cats[k] ? `<a href="${url(k)}">${esc(t)}</a>` : "").join("")}</div>
+      <div class="pr-zone__row">${pick(z.cats).map(card).join("")}</div></div>`).join("");
 })();
 </script>
 <script>DAMI.mountFooter()</script>
