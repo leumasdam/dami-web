@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
 <link rel="stylesheet" href="css/hero.css?v=1215b">
-<link rel="stylesheet" href="css/predajna.css?v=1228f">
+<link rel="stylesheet" href="css/predajna.css?v=1228i">
 <link rel="preload" as="image" href="img/predajna-ext-hd.webp">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
@@ -47,7 +47,7 @@
   <section class="wrap pr-vis" id="kontakt" aria-label="Kontakt a mapa">
     <div class="pr-card" data-info></div>
     <div class="pr-gmap">
-      <iframe title="Mapa: DAMI pracovné odevy, Gaštanová 6396, Piešťany" src="https://www.google.com/maps?q=Ga%C5%A1tanov%C3%A1+6396,+921+01+Pie%C5%A1%C5%A5any&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" width="600" height="460" title="Mapa: DAMI pracovné odevy, Gaštanová 6396, Piešťany" src="https://www.google.com/maps?q=Ga%C5%A1tanov%C3%A1+6396,+921+01+Pie%C5%A1%C5%A5any&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       <a class="pr-gmap__link" data-map target="_blank" rel="noopener">Otvoriť v Google Mapách <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
   </section>
@@ -102,9 +102,9 @@
     crumbs: [["index.html", "Domov"], ["", "Predajňa"]], eye: "Predajňa Piešťany",
     h1: "Pracovné odevy v Piešťanoch. Príďte si to vyskúšať.",
     extra: `<p class="hv-b__live${st.open ? " is-open" : ""}">${st.text}</p>
-      <dl class="hv-b__facts"><dt>Adresa</dt><dd>${FIRM.street}, Piešťany</dd><dt>Otvorené</dt><dd>Po–Pi 9:30–17:00 · So 9:00–12:00</dd><dt>Telefón</dt><dd><a href="tel:${tel}">${FIRM.phone}</a></dd></dl>`,
+      <p class="hv-b__addr">${FIRM.street}, Piešťany<br>Po–Pi 9:30–17:00 · So 9:00–12:00</p>`,
     btns: [[FIRM.map, "Navigovať"], ["tel:" + tel, "Zavolať", "ghost"]],
-    trust: [`<a href="${REVIEWS.url}" target="_blank" rel="noopener">★ 4,7 · 42 hodnotení na Google</a>`, "Odložíme ti tovar z e-shopu", "Osobný odber zadarmo"],
+    trust: [`<a href="${REVIEWS.url}" target="_blank" rel="noopener">★ 4,7 · 42 hodnotení na Google</a>`],
     photo: "img/predajna-ext-hd.webp", pos: "50% 60%", alt: "Predajňa DAMI pracovné odevy a obuv na Gaštanovej 6396 v Piešťanoch" });
 })();
 </script>
