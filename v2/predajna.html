@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
 <link rel="stylesheet" href="css/hero.css?v=1215b">
-<link rel="stylesheet" href="css/predajna.css?v=1228i">
+<link rel="stylesheet" href="css/predajna.css?v=1228j">
 <link rel="preload" as="image" href="img/predajna-ext-hd.webp">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
@@ -146,7 +146,33 @@
       <figure class="pr-zone__ph"><img src="img/${z.img}.webp" srcset="img/${z.img}-sm.webp 800w, img/${z.img}.webp 1600w" sizes="(max-width: 800px) 100vw, 1200px" alt="${esc(z.alt)}" loading="lazy" decoding="async">
         ${z.tags.map(([t, k, x, y]) => D.cats[k] ? `<a class="pr-tag" href="${url(k)}" style="left:${x}%;top:${y}%">${esc(t)}${ico("arrow")}</a>` : "").join("")}</figure>
       <div class="pr-zone__chips">${z.tags.map(([t, k]) => D.cats[k] ? `<a href="${url(k)}">${esc(t)}</a>` : "").join("")}</div>
-      <div class="pr-zone__row">${pick(z.cats).map(card).join("")}</div></div>`).join("");
+      <div class="pr-car"><button class="pr-car__arr pr-car__arr--l" data-car="-1" aria-label="Predchádzajúce produkty">${ico("chevL")}</button>
+        <div class="pr-zone__row" data-loop>${pick(z.cats, 12).map(card).join("")}</div>
+        <button class="pr-car__arr pr-car__arr--r" data-car="1" aria-label="Ďalšie produkty">${ico("chevR")}</button></div></div>`).join("");
+
+  /* nekonečný rad: obsah 3×, stojíme v strednej kópii a po dorolovaní na kraj ticho skočíme o jednu sadu späť */
+  document.querySelectorAll("[data-loop]").forEach(row => {
+    const orig = [...row.children], n = orig.length;
+    const clone = () => orig.map(c => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.querySelectorAll("a,button").forEach(x => x.tabIndex = -1); return k; });
+    row.prepend(...clone()); row.append(...clone());
+    const setW = () => row.children[n].offsetLeft - row.children[0].offsetLeft;
+    const step = () => row.children[1].offsetLeft - row.children[0].offsetLeft;
+    const jump = dx => { row.style.scrollSnapType = "none"; row.scrollLeft += dx; row.offsetWidth; row.style.scrollSnapType = ""; };
+    requestAnimationFrame(() => { row.style.scrollSnapType = "none"; row.scrollLeft = setW(); row.style.scrollSnapType = ""; });
+    let t;
+    row.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
+      const w = setW();
+      if (row.scrollLeft < w * .5) jump(w); else if (row.scrollLeft > w * 1.5) jump(-w);
+    }, 140); }, { passive: true });
+    row.parentElement.querySelectorAll("[data-car]").forEach(b => b.onclick = () => row.scrollBy({ left: +b.dataset.car * step(), behavior: "smooth" }));
+    /* ťahanie myšou */
+    let x0 = null, s0 = 0, moved = false;
+    row.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; x0 = e.clientX; s0 = row.scrollLeft; moved = false; });
+    addEventListener("pointermove", e => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; row.classList.add("is-drag"); row.scrollLeft = s0 - dx; } });
+    addEventListener("pointerup", () => { if (x0 === null) return; x0 = null; row.classList.remove("is-drag"); if (moved) row.scrollBy({ left: 1, behavior: "smooth" }); });
+    row.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    row.addEventListener("dragstart", e => e.preventDefault());
+  });
 })();
 </script>
 <script>DAMI.mountFooter()</script>
