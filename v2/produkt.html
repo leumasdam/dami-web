@@ -18,7 +18,7 @@
 <script src="../data/catalog-vm.js?v=2612152130"></script>
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
-<script src="js/dami.js?v=1229a"></script>
+<script src="js/dami.js?v=1229r"></script>
 <script src="../data/velkosti-malfini.js?v=1229a"></script>
 <script src="js/velkosti.js?v=1229b"></script>
 <script src="js/compare.js?v=1215h" defer></script>
@@ -134,7 +134,7 @@
         <div class="swb">${p.colors.map((c, i) => `<button class="${p.colors.length === 1 || (feed && !i) ? "is-on" : ""}" data-color="${i}" title="${esc(c.n)}" aria-label="${esc(c.n)}" style="background:${c.sw || (c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0])}"></button>`).join("")}</div></div>` : ""}
       ${p.sizes.length && !(p.sizes.length === 1 && p.sizes[0] === "uni") ? `<div class="opt" data-opt="size"><div class="opt__hd"><b>Veľkosť</b><span class="opt__err">Vyber veľkosť</span><button class="sztab" data-tabgo="size">Tabuľka veľkostí</button></div>
         <div class="szb">${p.sizes.map((s, i) => `<button class="${p.sizes.length === 1 ? "is-on" : ""}" data-size="${i}" aria-pressed="${p.sizes.length === 1}">${esc(s)}</button>`).join("")}</div></div>` : ""}
-      ${p.price ? `<div class="opt" data-opt="logo"><div class="opt__hd"><b>Logo firmy</b><span class="opt__note">cenu potvrdíme podľa loga</span></div>
+      ${p.price && DAMI.canLogo(p) ? `<div class="opt" data-opt="logo"><div class="opt__hd"><b>Logo firmy</b><span class="opt__note">cenu potvrdíme podľa loga</span></div>
         <div class="lgo"><button class="is-on" data-logo="" aria-pressed="true">Bez loga</button>${DAMI.LOGO_OPT.map(([k, ic]) => `<button data-logo="${k}" aria-pressed="false">${ico(ic)}${DAMI.logoName(k)}</button>`).join("")}</div>
         <div class="lgo-up" data-lgo-up hidden>
           <label class="lgo-file"><input type="file" accept="image/*,.pdf,.ai,.eps,.svg" data-lgo-file>${ico("upload")}<span data-lgo-fname><b>Priložiť logo alebo predlohu</b><small>PNG, JPG, PDF, SVG, AI · aj fotka či skica</small></span></label>

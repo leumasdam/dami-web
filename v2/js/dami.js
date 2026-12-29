@@ -328,6 +328,13 @@
   /* logo na odeve: potlač alebo výšivka (cenu potvrdíme podľa loga) */
   const LOGO_OPT = [["potlac", "layers", "s potlačou loga"], ["vysivka", "needle", "s výšivkou loga"]];
   const logoName = k => k === "vysivka" ? "výšivka" : k === "potlac" ? "potlač" : "";
+  /* logo dávame len na textil (tričká, mikiny, bundy, nohavice, montérky, čiapky, šiltovky, zástery, rondony…),
+     nie na obuv, rukavice, ochranné pomôcky, spodné prádlo ani jednorazové odevy */
+  const LOGO_NO_CAT = /^(kucharska-obuv|zdrav-obuv|pracovna-obuv|s1-s1p-s3-ocelovou-vystuzou|o1-o2-bez-ocelovej-spice|volnocasova-obuv|gumaky|muzi|zeny|doplnky-k-obuvi|rukavice|ochranne-pomocky|ochrana-.*|praca-vo-vyskach|prva-pomoc)$/;
+  const LOGO_NO = /obuv|top[aá]n|poltop|sand[aá]l|šľap|šlap|slap|papu[čc]|čižm|cizm|gum[aá]k|tenisk|clog|nazúv|mokas|ponož|ponoz|podkolien|rukavic|zvárač|rukáv na|okuliar|prilb|chráni|respir|maska|štít|vložk|vlozk|šnúr|krém|lekárn|návlek|navlek|opas|zátk|slúchad|filtr|postroj|lano|karab|spodk|trenír|legín|legin|jednoráz|tyvek|tychem|traky|kríž|cross belt|špongi|utěrk|uterk|dlaždic/i;
+  const LOGO_YES = /trič|tric|triko|košeľ|kosel|polokoš|mikin|bund|vest|nohav|monterk|kra[tť]as|šort|blúz|bluz|rondon|záster|zaster|čiap|ciap|šiltov|siltov|šilt|čapic|capic|plášť|kombin|tunik|kimon|softshell|fleece|klob[uú]|šatk|overal|kabát|parka|bodywarmer|pončo|tepláky|oblek|súprava|set\b/i;
+  const canLogo = p => !!p && !p.cats.some(c => LOGO_NO_CAT.test(c)) && !p.sec.includes("obuv") && !LOGO_NO.test(p.name)
+    && (LOGO_YES.test(p.name) || p.sec.some(s => s === "gastro" || s === "pracovne" || s === "zdravotnictvo"));
   function card(p, o = {}) {
     const sale = p.price > 0 && p.was > p.price;
     const tinted = p.colors.filter(c => c.h.length);
@@ -343,7 +350,7 @@
         <div class="pc__price ${sale ? "is-sale" : ""}">${priceTxt(p)}${sale ? `<s>${eur(p.was)}</s>` : ""}</div>
         ${p.sizes.length && !o.noSz && p.sizes[0] !== "uni" ? `<div class="pc__sizes">${p.sizes.slice(0, 5).map(z => `<i>${esc(z)}</i>`).join("")}${p.sizes.length > 5 ? `<i class="more">+${p.sizes.length - 5}</i>` : ""}</div>` : ""}
         ${cols.length && !o.noSw ? `<div class="sw">${cols.map(c => `<i title="${esc(c.n)}" style="background:${c.h.length > 1 ? `linear-gradient(135deg,${c.h[0]} 50%,${c.h[1]} 50%)` : c.h[0]}"></i>`).join("")}${more > 0 ? `<small>+${more}</small>` : ""}</div>` : ""}
-        ${o.add ? (p.price ? `<div class="pc__buy"><button class="pc__add" data-quick="${esc(p.id)}">${ico("cart2")} Do košíka</button>${LOGO_OPT.map(([k, ic, t]) => `<button class="pc__lg" data-quick="${esc(p.id)}" data-logo="${k}" title="Do košíka ${t}" aria-label="Do košíka ${t}">${ico(ic)}</button>`).join("")}</div>` : `<a class="pc__add" href="${prodUrl(p.id)}">Opýtať sa na cenu</a>`) : ""}
+        ${o.add ? (p.price ? `<div class="pc__buy"><button class="pc__add" data-quick="${esc(p.id)}">${ico("cart2")} Do košíka</button>${(canLogo(p) ? LOGO_OPT : []).map(([k, ic, t]) => `<button class="pc__lg" data-quick="${esc(p.id)}" data-logo="${k}" title="Do košíka ${t}" aria-label="Do košíka ${t}">${ico(ic)}</button>`).join("")}</div>` : `<a class="pc__add" href="${prodUrl(p.id)}">Opýtať sa na cenu</a>`) : ""}
       </div></article>`;
   }
 
@@ -507,6 +514,6 @@
     syncBadges(); bindSearch(); reveal();
   }
 
-  window.DAMI = { loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
+  window.DAMI = { loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, canLogo, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
     card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, leadTime, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE, API, PACKETA_KEY };
 })();
