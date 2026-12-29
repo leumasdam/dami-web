@@ -333,8 +333,9 @@
   const LOGO_NO_CAT = /^(kucharska-obuv|zdrav-obuv|pracovna-obuv|s1-s1p-s3-ocelovou-vystuzou|o1-o2-bez-ocelovej-spice|volnocasova-obuv|gumaky|muzi|zeny|doplnky-k-obuvi|rukavice|ochranne-pomocky|ochrana-.*|praca-vo-vyskach|prva-pomoc)$/;
   const LOGO_NO = /obuv|top[aá]n|poltop|sand[aá]l|šľap|šlap|slap|papu[čc]|čižm|cizm|gum[aá]k|tenisk|clog|nazúv|mokas|ponož|ponoz|podkolien|rukavic|zvárač|rukáv na|okuliar|prilb|chráni|respir|maska|štít|vložk|vlozk|šnúr|krém|lekárn|návlek|navlek|opas|zátk|slúchad|filtr|postroj|lano|karab|spodk|trenír|legín|legin|jednoráz|tyvek|tychem|traky|kríž|cross belt|špongi|utěrk|uterk|dlaždic/i;
   const LOGO_YES = /trič|tric|triko|košeľ|kosel|polokoš|mikin|bund|vest|nohav|monterk|kra[tť]as|šort|blúz|bluz|rondon|záster|zaster|čiap|ciap|šiltov|siltov|šilt|čapic|capic|plášť|kombin|tunik|kimon|softshell|fleece|klob[uú]|šatk|overal|kabát|parka|bodywarmer|pončo|tepláky|oblek|súprava|set\b/i;
-  const canLogo = p => !!p && !p.cats.some(c => LOGO_NO_CAT.test(c)) && !p.sec.includes("obuv") && !LOGO_NO.test(p.name)
-    && (LOGO_YES.test(p.name) || p.sec.some(s => s === "gastro" || s === "pracovne" || s === "zdravotnictvo"));
+  const LOGO_BAG = /tašk|batoh|ruksak|\bvak\b|ľadvin/i;
+  const canLogo = p => !!p && (LOGO_BAG.test(p.name) && !/obuv|nazúv/i.test(p.name) || !p.cats.some(c => LOGO_NO_CAT.test(c)) && !p.sec.includes("obuv") && !LOGO_NO.test(p.name)
+    && (LOGO_YES.test(p.name) || p.sec.some(s => s === "gastro" || s === "pracovne" || s === "zdravotnictvo")));
   function card(p, o = {}) {
     const sale = p.price > 0 && p.was > p.price;
     const tinted = p.colors.filter(c => c.h.length);
