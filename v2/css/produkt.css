@@ -235,3 +235,14 @@
 .sztab-fig { margin: 14px 0 0; max-width: 420px; }
 .sztab-fig img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 .sztab-note a { color: inherit; text-decoration: underline; }
+
+/* mobil 29. 12.: cena v spodnej lište na jeden riadok */
+@media (max-width: 900px) {
+  .pbar__p { white-space: nowrap; font-size: clamp(26px, 8vw, 38px); flex: none; }
+  .pbar__btn { flex: 1 1 auto; max-width: 62%; }
+}
+/* mobil 29. 12.: na produkte nahrádza spodné menu lišta s cenou a košíkom (menu ju prekrývalo) */
+@media (max-width: 760px) {
+  .pg-prod .tabbar { display: none; }
+  body.pg-prod { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

@@ -580,3 +580,12 @@
 .xm-gap { height: clamp(70px, 7vw, 120px); }
 @media (min-width: 761px) { .xm-gap + .wrap .made--patch, .xm-gap ~ section .made--patch { margin-top: 0; } }
 @media (max-width: 760px) { .xm-gap { height: 0; } }
+
+/* mobil 29. 12.: lístok s dierkami je na mobile úzky – bez pečiatky, jemnejšie dierky */
+@media (max-width: 640px) {
+  .promo--ticket, .promo--ticket .tk { padding-left: 34px; padding-right: 12px; }
+  .promo--ticket::before { left: 12px; width: 10px; background: radial-gradient(circle at 5px 50%, #cfc8bf 4px, transparent 4.6px) 0 0 / 10px 20px; background-repeat: no-repeat round; }
+  .promo--ticket .stamp { display: none; }
+  .promo--ticket h2 { font-size: 27px; }
+  .promo--ticket .link { font-size: 19px; }
+}

@@ -201,3 +201,6 @@
   .ksum__tot strong { font-size: 30px; }
   .kbar .btn { height: 50px; font-size: 20px; }
 }
+
+/* mobil 29. 12.: prázdny košík – tlačidlá rovnako široké pod sebou */
+@media (max-width: 640px) { .kempty__cta { display: grid; width: 100%; max-width: 300px; } .kempty__cta .btn { justify-content: center; } }
