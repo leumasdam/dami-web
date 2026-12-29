@@ -68,8 +68,9 @@ for (const u of [...old].sort()) {
   report.push([u, to === null ? "(bez zmeny)" : "/" + to, typ, ist, c, i]);
 }
 /* pravidlá: presné adresy + jedno pravidlo na stránkovanie kategórií */
-const exact = [...new Map(rules.filter(r => !/\/p-[^/]+/.test(r.z)).map(r => [r.z, r])).values()];
-const out = { vytvorene: new Date().toISOString().slice(0, 10), pravidla: exact, vzory: [{ z: "/:kat/p-:h/:n*", na: "/:kat/" }] };
+/* presné adresy vrátane známeho stránkovania (bez ?collection=…); ďalšie stránkovanie chytí vzor */
+const exact = [...new Map(rules.map(r => [r.z.replace(/([^/])$/, "$1/"), { z: r.z.replace(/([^/])$/, "$1/"), na: r.na }])).values()];
+const out = { vytvorene: new Date().toISOString().slice(0, 10), pravidla: exact, vzory: [{ z: "/:kat/(p-[^/]+)/(.*)", na: "/:kat/" }] };
 fs.writeFileSync(path.join(ROOT, "build", "presmerovania.json"), JSON.stringify(out, null, 1));
 if (csvF) fs.writeFileSync(csvF, "﻿stará adresa;nová adresa;typ;poznámka;kliky 16 mes.;zobrazenia 16 mes.\n" + report.map(r => r.map(x => String(x).replace(/;/g, ",")).join(";")).join("\n"));
 const by = {}; report.forEach(r => by[r[2]] = (by[r[2]] || 0) + 1);

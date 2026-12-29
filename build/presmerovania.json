@@ -2,11 +2,23 @@
  "vytvorene": "2026-12-29",
  "pravidla": [
   {
+   "z": "/bundy/p-0mzeymzy/1/",
+   "na": "/bundy/"
+  },
+  {
    "z": "/cart/",
    "na": "/kosik/"
   },
   {
    "z": "/gastro-odevy/",
+   "na": "/kucharske-odevy/"
+  },
+  {
+   "z": "/gastro-odevy/p-eynta5nq/2/",
+   "na": "/kucharske-odevy/"
+  },
+  {
+   "z": "/gastro-odevy/p-eynta5nq/3/",
    "na": "/kucharske-odevy/"
   },
   {
@@ -16,6 +28,38 @@
   {
    "z": "/kopia-reklamacia-tovaru-1/",
    "na": "/obchodne-podmienky/#vratenie"
+  },
+  {
+   "z": "/kucharska-obuv/p-5ode1oty/1/",
+   "na": "/kucharska-obuv/"
+  },
+  {
+   "z": "/kucharska-obuv/p-5ode1oty/2/",
+   "na": "/kucharska-obuv/"
+  },
+  {
+   "z": "/kucharska-obuv/p-5ode1oty/3/",
+   "na": "/kucharska-obuv/"
+  },
+  {
+   "z": "/kucharska-obuv/p-5ode1oty/4/",
+   "na": "/kucharska-obuv/"
+  },
+  {
+   "z": "/kucharske-odevy/p-1mdgxote/1/",
+   "na": "/kucharske-odevy/"
+  },
+  {
+   "z": "/kucharske-odevy/p-1mdgxote/2/",
+   "na": "/kucharske-odevy/"
+  },
+  {
+   "z": "/nohavice/p-5mzcymzk/1/",
+   "na": "/nohavice/"
+  },
+  {
+   "z": "/o1-o2-bez-ocelovej-spice/p-4mjq3mji/1/",
+   "na": "/o1-o2-bez-ocelovej-spice/"
   },
   {
    "z": "/p/a2115-s1-s-ocelovou-spicou/",
@@ -962,12 +1006,52 @@
    "na": "/p/canis-2461-005/"
   },
   {
+   "z": "/pracovna-obuv/p-xntixnzq/1/",
+   "na": "/pracovna-obuv/"
+  },
+  {
+   "z": "/pracovna-obuv/p-xntixnzq/2/",
+   "na": "/pracovna-obuv/"
+  },
+  {
+   "z": "/pracovna-obuv/p-xntixnzq/3/",
+   "na": "/pracovna-obuv/"
+  },
+  {
+   "z": "/pracovna-obuv/p-xntixnzq/4/",
+   "na": "/pracovna-obuv/"
+  },
+  {
+   "z": "/pracovna-obuv/p-xntixnzq/5/",
+   "na": "/pracovna-obuv/"
+  },
+  {
+   "z": "/pracovne-odevy/p-1nzu1njy/1/",
+   "na": "/pracovne-odevy/"
+  },
+  {
+   "z": "/pracovne-odevy/p-1nzu1njy/2/",
+   "na": "/pracovne-odevy/"
+  },
+  {
+   "z": "/pracovne-odevy/p-1nzu1njy/3/",
+   "na": "/pracovne-odevy/"
+  },
+  {
    "z": "/pravidla-ochrany-sukromia/",
    "na": "/obchodne-podmienky/#udaje"
   },
   {
    "z": "/reklamacia-tovaru/",
    "na": "/obchodne-podmienky/#reklamacie"
+  },
+  {
+   "z": "/s1-s1p-s3-ocelovou-vystuzou/p-2oti5ota/1/",
+   "na": "/s1-s1p-s3-ocelovou-vystuzou/"
+  },
+  {
+   "z": "/s1-s1p-s3-ocelovou-vystuzou/p-2oti5ota/2/",
+   "na": "/s1-s1p-s3-ocelovou-vystuzou/"
   },
   {
    "z": "/terms-and-conditions/",
@@ -980,7 +1064,7 @@
  ],
  "vzory": [
   {
-   "z": "/:kat/p-:h/:n*",
+   "z": "/:kat/(p-[^/]+)/(.*)",
    "na": "/:kat/"
   }
  ]

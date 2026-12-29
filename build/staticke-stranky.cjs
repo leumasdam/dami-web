@@ -178,7 +178,7 @@ function catPage(key, out, { name, robots } = {}) {
 /* ---------- výstup ---------- */
 /* vyprázdni výstup (samotný priečinok nechá – môže v ňom bežať lokálny server) */
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of fs.readdirSync(OUT)) fs.rmSync(path.join(OUT, f), { recursive: true, force: true });
+for (const f of fs.readdirSync(OUT).filter(f => f !== ".vercel")) fs.rmSync(path.join(OUT, f), { recursive: true, force: true });
 /* súbory: css, js, img z v2 do koreňa; assets a dáta katalógu */
 const copy = (from, to, filter) => fs.cpSync(path.join(ROOT, from), path.join(OUT, to), { recursive: true, filter });
 copy("v2/css", "css"); copy("v2/img", "img");
@@ -236,7 +236,7 @@ const rules = [...red.pravidla.map(r => ({ source: r.z, destination: r.na, perma
   ...Object.entries(STATIC).filter(([k]) => k !== "index").map(([k, v]) => ({ source: `/${k}.html`, destination: "/" + v, permanent: true })),
   { source: "/index.html", destination: "/", permanent: true },
   /* stránkovanie kategórií starého webu: /kategoria/p-xxxx/2/ */
-  { source: "/:kat/p-:h/:n*", destination: "/:kat/", permanent: true }];
+  { source: "/:kat/(p-[^/]+)/(.*)", destination: "/:kat/", permanent: true }];
 const vercel = { trailingSlash: true, redirects: rules,
   headers: [
     { source: "/data/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
@@ -244,6 +244,7 @@ const vercel = { trailingSlash: true, redirects: rules,
     ...(NOINDEX ? [{ source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
   ] };
 write("vercel.json", JSON.stringify(vercel, null, 1));
-write("_redirects", rules.map(r => `${r.source.replace(/:n\*/, "*").replace("/p-:h/", "/p-:h/")} ${r.destination} 301`).join("\n") + "\n");
+write(".vercelignore", ".env*\n.vercel\n");
+write("_redirects", rules.filter(r => !r.source.includes("(")).map(r => `${r.source} ${r.destination} 301`).join("\n") + "\n");
 
 console.log(`hotovo → ${path.relative(ROOT, OUT)} | ${prods.length} produktov, ${catKeys.length} kategórií, sitemap ${sitemap.length} adries, presmerovaní ${rules.length}${NOINDEX ? " | NÁHĽAD noindex" : ""}`);
