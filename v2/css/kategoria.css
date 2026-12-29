@@ -247,3 +247,16 @@
   .kgrid .pc__buy .pc__add { flex: 1; width: auto; }
   .kgrid .pc__buy .pc__lg { width: 38px; }
 }
+
+/* 29. 12.: cena + tlačidlá vždy na spodku karty (aj keď produkt nemá veľkosti alebo má krátky názov) */
+.kgrid .pc { display: flex; flex-direction: column; }
+.kgrid .pc__body { display: flex; flex-direction: column; flex: 1; }
+.kgrid .pc__price { margin-top: auto !important; padding-top: clamp(10px, 1vw, 14px); }
+.kgrid .pc__buy, .kgrid .pc__body > .pc__add { align-self: flex-start; }
+@media (max-width: 640px) {
+  .kgrid .pc__body { align-items: stretch; }
+  .kgrid .pc__price { padding-top: 12px; }
+  .kgrid .pc__buy { align-self: stretch; }
+  .kgrid .pc__body > .pc__add { align-self: flex-end; }
+  .kgrid .pc__body > a.pc__add { align-self: stretch; }
+}

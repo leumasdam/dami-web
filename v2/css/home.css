@@ -595,3 +595,5 @@
 @media (max-width: 760px) {
   .pgrid--4 .pc__img { aspect-ratio: auto; align-self: start; height: 0; padding-top: 87%; width: 100%; }
 }
+/* 29. 12.: na mobile cena + tlačidlá vždy na spodku karty */
+@media (max-width: 760px) { .pgrid--4 .pc__price { margin-top: auto !important; padding-top: 8px; } }
