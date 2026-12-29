@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
-<link rel="stylesheet" href="css/dami2.css?v=1229n">
+<link rel="stylesheet" href="css/dami2.css?v=1229o">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/kategoria.css?v=1229s">
-<link rel="stylesheet" href="css/hero.css?v=1229a">
+<link rel="stylesheet" href="css/hero.css?v=1229b">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
@@ -21,7 +21,7 @@
 <script src="../data/catalog-canis.js?v=2612152129"></script>
 <script src="../data/nazvy.js?v=1229a"></script>
 <script src="js/packshots.js"></script>
-<script src="js/dami.js?v=1229v"></script>
+<script src="js/dami.js?v=1229w"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -102,14 +102,16 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   /* ---------- zdroj produktov ---------- */
   let base, title, tail = "", crumbs = [["index.html", "Domov"]];
   const S = SEC[sec];
-  if (c === "oblubene") { base = favs().map(id => P[id]).filter(Boolean); title = "Obľúbené produkty"; tail = "uložených v tvojom prehliadači"; }
+  const BR = window.DAMI_BRAND;
+  if (BR) { base = D.products.filter(p => p.brand === BR); title = BR; tail = "– všetky produkty značky v našej ponuke"; crumbs.push([DAMI.CLEAN ? "znacky/" : "znacky.html", "Značky"]); }
+  else if (c === "oblubene") { base = favs().map(id => P[id]).filter(Boolean); title = "Obľúbené produkty"; tail = "uložených v tvojom prehliadači"; }
   else if (c === "all" || (!S && !D.cats[c])) { base = D.products; title = q ? `Výsledky pre „${q}“` : "Všetky produkty"; tail = q ? "" : "– gastro, zdravotníctvo, pracovné odevy, obuv aj doplnky"; }
   else if (isSec) { base = secProducts(sec); title = S.h; tail = S.tail; }
   else { base = secProducts(sec); title = D.cats[c].name; tail = `z kategórie ${D.sections[sec].name.toLowerCase()}`; }
   if (sec) crumbs.push([sec === "zdravotnictvo" ? "zdravotnictvo.html" : catUrl(sec), D.sections[sec].name]);
   if (!isSec && D.cats[c]) crumbs.push(["", D.cats[c].name]);
   if (q) base = search(q).filter(p => base.includes(p));
-  if (c === "all") crumbs.push(["", q ? "Vyhľadávanie" : "Všetky produkty"]);
+  if (c === "all") crumbs.push(["", BR || (q ? "Vyhľadávanie" : "Všetky produkty")]);
   if (c === "oblubene") crumbs.push(["", "Obľúbené"]);
   if (!window.DAMI_CAT) document.title = `${title} | DAMI pracovné odevy`;
 

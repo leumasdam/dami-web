@@ -246,3 +246,4 @@
   .pg-prod .tabbar { display: none; }
   body.pg-prod { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
+a.info__brand { color: inherit; text-decoration: none; } a.info__brand:hover { text-decoration: underline; text-underline-offset: 3px; }

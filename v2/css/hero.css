@@ -152,3 +152,9 @@
 .hv-c .hv-h { font-size: clamp(42px, 3.9vw, 66px); overflow-wrap: break-word; }
 @media (max-width: 760px) { .hv-c .hv-h { font-size: clamp(40px, 12vw, 56px); } }
 h1.hv-c__eye { font-family: var(--f); font-stretch: normal; line-height: 1.3; letter-spacing: .14em; word-spacing: normal; font-weight: 800; font-size: 13px; }
+
+/* mobil: obrázok v hlavičke má pevnú výšku hneď od začiatku, aby obsah pod ním neposkočil po načítaní */
+@media (max-width: 760px) {
+  .hv-c:not(.hv-c--set) .hv-c__prod > img { height: 240px; }
+  .hv-c--set .hv-c__prod > img { height: 340px; }
+}

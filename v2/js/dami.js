@@ -118,6 +118,9 @@
   const withQ = (u, q) => { const [a, h] = u.split("#"); return a + (a.includes("?") ? "&" : "?") + q + (h !== undefined ? "#" + h : ""); };
   const catUrlClean = k => k === "oblubene" ? "kategoria.html?c=oblubene" : /^zdrav-/.test(k) ? `zdravotnictvo/?k=${k}#vsetko` : catPath(k) + (k === "zdravotnictvo" ? "#vsetko" : D.sections[k] || k === "all" ? "" : "#produkty");
   const catUrl = k => CLEAN ? catUrlClean(k) : k === "zdravotnictvo" ? "zdravotnictvo.html#vsetko" : /^zdrav-/.test(k) ? `zdravotnictvo.html?k=${k}#vsetko` : `kategoria.html?c=${k}${D.sections[k] || k === "all" || k === "oblubene" ? "" : "#produkty"}`;
+  /* stránka značky: na ostrom webe /znacka/<slug>/, v prototype filter vo výpise */
+  const brandSlug = b => b.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const brandUrl = b => CLEAN ? `znacka/${brandSlug(b)}/` : `kategoria.html?c=all&b=${encodeURIComponent(b)}`;
   const prodUrl = id => CLEAN ? `p/${encodeURIComponent(id)}/` : `produkt.html?p=${encodeURIComponent(id)}`;
   /* ostrý web má <base href>, takže odkazy len s # alebo ? by išli na úvod – opravíme ich na aktuálnu stránku */
   if (CLEAN) addEventListener("click", e => {
@@ -535,6 +538,6 @@
     syncBadges(); bindSearch(); reveal();
   }
 
-  window.DAMI = { CLEAN, catPath, withQ, loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, canLogo, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
+  window.DAMI = { CLEAN, catPath, withQ, brandSlug, brandUrl, loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, canLogo, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
     card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, leadTime, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE, API, PACKETA_KEY };
 })();

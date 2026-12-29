@@ -215,6 +215,33 @@ for (const [k, out] of catKeys) { write(out + "index.html", catPage(k, out)); ad
 write("produkty/index.html", catPage("all", "produkty/", { name: "Všetky produkty", robots: "noindex,follow" }));
 write("oblubene/index.html", catPage("oblubene", "oblubene/", { name: "Obľúbené", robots: "noindex,follow" }));
 
+/* značky: vlastná stránka pre každú značku s aspoň 5 produktmi */
+const brandSlug = b => b.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const byBrand = new Map(); D.products.forEach(p => p.brand && byBrand.set(p.brand, [...(byBrand.get(p.brand) || []), p]));
+const brandList = [...byBrand].filter(([, l]) => l.length >= 5).sort((a, b) => b[1].length - a[1].length);
+for (const [b, list] of brandList) {
+  const out = `znacka/${brandSlug(b)}/`, priced = list.filter(p => p.price), min = priced.length ? Math.min(...priced.map(p => p.price)) : 0;
+  const cc = new Map(); list.forEach(p => { const c = p.cats.find(k => D.cats[k] && !roots.includes(k) && !/^(muzi|zeny)$/.test(k)); if (c) cc.set(c, (cc.get(c) || 0) + 1); });
+  const topC = [...cc].sort((a, c) => c[1] - a[1]).slice(0, 3).map(([c]) => { const n = D.cats[c]?.name || c; return n.charAt(0).toLowerCase() + n.slice(1); });
+  const TB = TEXTY._znacky?.[b], fillB = t => t.replace(/\{n\}/g, list.length).replace(/\{od\}/g, min ? eur(min) : "");
+  const title = TB ? fillB(TB.title) : `${b}${topC.length ? " – " + topC.slice(0, 2).join(", ") : ""} | DAMI Piešťany`;
+  const desc = TB ? cut(fillB(TB.desc), 160) : cut(`${b} v DAMI: ${list.length} produktov${min ? " od " + eur(min) : ""}${topC.length ? " – " + topC.join(", ") : ""}. Predajňa v Piešťanoch, doprava 3,90 €.`, 158);
+  const top = list.slice(0, 48);
+  const html = page("kategoria", {
+    title, desc, url: out, flags: { DAMI_CAT: "all", DAMI_BRAND: b }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
+    head: SSR_CSS + ld(crumbsLd([["Domov", ""], ["Značky", "znacky/"], [b, out]])) + ld({ "@context": "https://schema.org", "@type": "ItemList", numberOfItems: list.length, itemListElement: top.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) }),
+    body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero><div class="ssr"><h1>${esc(b)}</h1><p>${list.length} produktov</p></div></section>`)
+      .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${top.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}</a>`).join("\n")}</div>`),
+  });
+  write(out + "index.html", html); add(out, "0.6");
+}
+/* na stránke Značky odkazy na všetky stránky značiek */
+{
+  const f = path.join(OUT, "znacky/index.html");
+  const links = `<section class="wrap ktext ballx"><h2>Všetky značky v našej ponuke</h2><p>${brandList.map(([b, l]) => `<a href="znacka/${brandSlug(b)}/">${esc(b)}</a> <small>(${l.length})</small>`).join(" · ")}</p></section>`;
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/(\s*<\/main>)/, "\n" + links + "$1"));
+}
+
 /* produkty */
 const prods = LIMIT ? D.products.slice(0, LIMIT) : D.products;
 for (const p of prods) { write(prodPath(p.id) + "index.html", productPage(p)); add(prodPath(p.id), "0.7"); }
