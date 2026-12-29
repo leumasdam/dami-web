@@ -20,7 +20,7 @@
 <script src="../data/catalog-canis.js?v=2612152129"></script>
 <script src="js/dami.js?v=1229a"></script>
 <script src="../data/velkosti-malfini.js?v=1229a"></script>
-<script src="js/velkosti.js?v=1229a"></script>
+<script src="js/velkosti.js?v=1229b"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -198,7 +198,7 @@
     mat: () => `<div class="pp"><div class="pp__main">${matSpecs.length ? specList(matSpecs) : ""}${matLines.filter(l => !matSpecs.some(([k, v]) => l.includes(v))).slice(0, 6).map(l => `<p>${esc(l)}</p>`).join("")}
       ${!matSpecs.length && !matLines.length ? `<p>Zloženie materiálu je uvedené na etikete výrobku. Ak ho potrebuješ vedieť vopred, zavolaj nám na ${tel}.</p>` : ""}</div>
       <div class="pp__side"><h3>Starostlivosť</h3><p>Pri praní a žehlení sa riaď symbolmi na etikete výrobcu. S výberom materiálu pre tvoju prevádzku ti radi poradíme v predajni.</p></div></div>`,
-    size: () => `<div class="pp"><div class="pp__main">${window.DAMI_SIZES?.sizeTable(p) || (p.sizes.length && p.sizes[0] !== "uni" ? `<p>Dostupné veľkosti tohto produktu:</p><div class="szlist">${p.sizes.map(s => `<i>${esc(s)}</i>`).join("")}</div>${p.src === "vm" ? "<p>Veľkosti sú európske (EU). Výrobca VM Footwear tabuľku dĺžok stielok nezverejňuje, ak si nie ste istí, poradíme vám.</p>" : ""}` : "<p>Tento produkt sa predáva v univerzálnej veľkosti.</p>")}${p.sizeChart ? `<p><a href="${p.sizeChart}" target="_blank" rel="noopener"><b>Tabuľka veľkostí výrobcu (PDF)</b></a></p>` : ""}</div>
+    size: () => `<div class="pp"><div class="pp__main">${window.DAMI_SIZES?.sizeTable(p) || (p.sizes.length && p.sizes[0] !== "uni" ? `<p>Dostupné veľkosti tohto produktu:</p><div class="szlist">${p.sizes.map(s => `<i>${esc(s)}</i>`).join("")}</div>${p.src === "vm" ? `<p>Veľkosti sú európske (EU). <a href="https://www.vmfootwear.cz/images/img/tabulka-velikosti-new.png" target="_blank" rel="noopener"><b>Tabuľka veľkostí výrobcu VM Footwear</b></a> (dĺžka chodidla v mm, UK a US). Ak si nie ste istí, poradíme vám.</p>` : ""}` : "<p>Tento produkt sa predáva v univerzálnej veľkosti.</p>")}${p.sizeChart ? `<p><a href="${p.sizeChart}" target="_blank" rel="noopener"><b>Tabuľka veľkostí výrobcu (PDF)</b></a></p>` : ""}</div>
       <div class="pp__side"><h3>Nevieš veľkosť?</h3><p>Presné miery sa líšia podľa výrobcu. Zavolaj nám na ${tel} alebo si produkt príď vyskúšať do predajne na ${esc(FIRM.street)} v Piešťanoch.</p></div></div>`,
   };
   const panel = $("[data-panel]");

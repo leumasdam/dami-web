@@ -1,7 +1,7 @@
 /* DAMI — tabuľky veľkostí výrobcov (prepísané z ich oficiálnych tabuliek, 28. 12. 2026):
    CANIS: canis.sk/tabulka-velkosti (obrázky tabuliek tel. rozmerov, rukavíc a obuvi)
    ČERVA: cerva.com/sk/sk/k-stiahnutiu/a/p-55#sizes
-   MALFINI má tabuľku pri každom produkte vo feede (PDF, p.sizeChart), VM Footwear tabuľku nezverejňuje.
+   MALFINI má tabuľku pri každom produkte vo feede (PDF, p.sizeChart), VM Footwear má tabuľku len ako obrázok (odkaz v produkt.html), ARDON z ardon.cz/velikostni-tabulky.
    DAMI.sizeTable(p) vráti HTML tabuľky pre produkt alebo "" (vtedy sa ukáže len zoznam veľkostí). */
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -81,7 +81,40 @@
     ], "Obvod dlane meriate pod prstami, bez palca. Tabuľka výrobcu ČERVA."),
   };
 
+  /* ARDON: telesné rozmery v cm z ardon.cz/velikostni-tabulky (PDF veltabmuzi a veltabzeny, 29. 12. 2026); obuv má tabuľku len pri modeli */
+  const ARDON = {
+    panske: T(["Veľkosť", "Obvod hrude", "Obvod pása", "Golier košele"], [
+      ["XXS", "79–84", "67–72", "33/34"], ["XS", "85–90", "73–78", "35/36"], ["S", "91–96", "79–84", "37/38"], ["M", "97–102", "85–90", "39/40"],
+      ["L", "103–108", "91–96", "41/42"], ["XL", "109–114", "97–104", "43/44"], ["2XL", "115–120", "105–111", "45/46"], ["3XL", "121–126", "112–118", "47/48"],
+      ["4XL", "127–132", "119–125", "49/50"], ["5XL", "133–138", "126–132", "51/52"], ["6XL", "139–144", "133–139", "53/54"], ["7XL", "145–150", "140–146", "55/56"],
+    ], "Pánske tričká, mikiny, bundy a blúzy, telesné rozmery v cm. Tabuľka výrobcu ARDON."),
+    damske: T(["Veľkosť", "Obvod hrude"], [
+      ["XS", "78–83"], ["S", "84–89"], ["M", "90–95"], ["L", "96–101"], ["XL", "102–107"], ["2XL", "108–113"], ["3XL", "114–119"], ["4XL", "120–125"],
+    ], "Dámske tričká, mikiny a bundy, telesné rozmery v cm. Tabuľka výrobcu ARDON."),
+    nohavice: T(["Veľkosť", "Obvod pása", "Obvod sedu", "Vnútorná dĺžka nohavíc"], [
+      ["40", "67–70", "79–82", "80"], ["42", "71–74", "83–86", "80"], ["44", "75–78", "87–90", "80"], ["46", "79–82", "91–94", "80"],
+      ["48", "83–86", "95–98", "80"], ["50", "87–90", "99–102", "80"], ["52", "91–94", "103–106", "80"], ["54", "95–98", "107–110", "80"],
+      ["56", "99–103", "111–114", "80"], ["58", "104–108", "115–118", "80"], ["60", "109–113", "119–122", "80"], ["62", "114–118", "123–126", "80"],
+      ["64", "119–123", "127–130", "80"], ["66", "124–128", "131–134", "80"], ["68", "129–132", "135–140", "80"], ["70", "133–136", "140–145", "80"],
+      ["S", "77–85", "89–97", ""], ["M", "86–93", "98–105", ""], ["L", "94–102", "106–113", ""], ["XL", "103–111", "114–121", ""], ["2XL", "112–122", "122–129", ""], ["3XL", "123–131", "130–137", ""],
+    ], "Pánske nohavice, telesné rozmery v cm, bežná dĺžka pre výšku 176–182 cm. Tabuľka výrobcu ARDON."),
+    nohaviceD: T(["Veľkosť", "Obvod pása", "Obvod sedu", "Vnútorná dĺžka nohavíc"], [
+      ["34", "62–65", "88–91", "80"], ["36", "66–69", "92–95", "80"], ["38", "70–73", "96–99", "80"], ["40", "74–77", "100–103", "80"],
+      ["42", "78–81", "104–107", "80"], ["44", "82–85", "108–111", "80"], ["46", "86–89", "112–115", "80"], ["48", "90–93", "116–119", "80"],
+      ["50", "94–97", "120–123", "80"], ["52", "98–101", "124–127", "80"], ["54", "102–105", "128–131", "80"], ["56", "106–109", "132–135", "80"],
+      ["58", "110–113", "136–139", "80"], ["60", "114–117", "140–143", "80"], ["62", "118–121", "144–147", "80"], ["64", "122–125", "148–151", "80"],
+    ], "Dámske nohavice, telesné rozmery v cm, bežná dĺžka pre výšku 164–172 cm. Tabuľka výrobcu ARDON."),
+  };
+  function ardon(p) {
+    const n = (p.name || "").toLowerCase(), cats = p.cats || [];
+    if ((p.sec || []).includes("obuv") || /obuv|šľapk|poltop|čižm|sandál/.test(n) || cats.includes("rukavice") || /rukavic|čiapk|ponož/.test(n)) return null;
+    const lady = /dámsk|lady|women/.test(n) || (p.sizes || []).some(s => s === "34" || s === "36");  /* pánske nohavice začínajú od 40 */
+    if (/nohavic|kraťas|šortk/.test(n) || cats.some(k => /nohavice|kratasy|do-pasa|na-traky/.test(k))) return lady ? ARDON.nohaviceD : ARDON.nohavice;
+    return lady ? ARDON.damske : ARDON.panske;
+  }
+
   function pick(p) {
+    if ((p.brand || "").toUpperCase() === "ARDON") return ardon(p);
     const cats = p.cats || [], n = (p.name || "").toLowerCase(), b = (p.brand || "").toUpperCase();
     const set = p.src === "canis" || (!p.src && b === "CXS") ? CANIS : p.src === "cerva" ? CERVA : null;
     if (!set) return null;
