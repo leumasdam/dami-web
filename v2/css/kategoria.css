@@ -260,3 +260,5 @@
   .kgrid .pc__body > .pc__add { align-self: flex-end; }
   .kgrid .pc__body > a.pc__add { align-self: stretch; }
 }
+/* 29. 12.: produkt bez loga (obuv, rukavice…) – tlačidlo cez celú šírku aj s textom */
+@media (max-width: 640px) { .kgrid .pc__buy .pc__add:only-child { font-size: 14.5px; gap: 8px; } }
