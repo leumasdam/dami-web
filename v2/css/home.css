@@ -589,3 +589,9 @@
   .promo--ticket h2 { font-size: 27px; }
   .promo--ticket .link { font-size: 19px; }
 }
+
+/* Safari/iPhone 29. 12.: obrázok karty na úvode mal výšku 0 (aspect-ratio + stretch + absolútne obrázky).
+   Výšku drží padding, funguje všade. */
+@media (max-width: 760px) {
+  .pgrid--4 .pc__img { aspect-ratio: auto; align-self: start; height: 0; padding-top: 87%; width: 100%; }
+}
