@@ -91,8 +91,26 @@
     return /dámsk|dámy|lady|women/.test(n) ? set.damske : set.panske;
   }
 
+  /* MALFINI: tabuľka a nákres z PDF výrobcu ku každému produktu (data/velkosti-malfini.js, vyrába tools/malfini_velkosti.py) */
+  function malfini(p) {
+    const m = (window.DAMI_SZ_MALFINI || {})[p.code];
+    if (!m) return "";
+    const own = new Set((p.sizes || []).map(String));
+    const html = m.t.map(t => {
+      let cols = t.sizes.map((s, i) => i).filter(i => own.has(t.sizes[i]));
+      if (cols.length < 2) cols = t.sizes.map((s, i) => i);
+      const head = ["Veľkosť", ...t.rows.map(r => r[0])];
+      return `<div class="sztab-wrap"><table class="sztab-t"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${cols.map(i => `<tr><td class="sz">${esc(t.sizes[i])}</td>${t.rows.map(r => `<td>${esc(r[i + 1])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }).join("");
+    const shoe = m.t[0].shoe;
+    return html + (m.img ? `<figure class="sztab-fig"><img src="${m.img}" alt="Nákres: kde sa merajú rozmery ${esc(p.name)}" loading="lazy"></figure>` : "")
+      + `<p class="sztab-note">${shoe ? "Dĺžka chodidla v milimetroch podľa tabuľky výrobcu." : "Rozmery hotového odevu v cm podľa nákresu výrobcu, tolerancia ± 5 %. Porovnajte ich s kúskom, ktorý vám sedí."} Ak ste medzi dvoma veľkosťami, vyberte väčšiu.</p>`;
+  }
+
   /* zvýrazní riadky, ktoré produkt naozaj má (S, 52, 42 …) */
   function sizeTable(p) {
+    if (p.src === "malfini") return malfini(p);
     const t = pick(p);
     if (!t || !p.sizes || !p.sizes.length || p.sizes[0] === "uni") return "";
     const own = new Set(p.sizes.map(s => String(s).replace(".", ",").replace(/^0(?=\d)/, "")));

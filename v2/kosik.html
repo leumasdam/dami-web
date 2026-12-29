@@ -19,7 +19,7 @@
 <script src="../data/catalog-vm.js?v=2612152130"></script>
 <script src="../data/catalog-cerva.js?v=2612152130"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
-<script src="js/dami.js?v=1216c"></script>
+<script src="js/dami.js?v=1229a"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -86,8 +86,8 @@
   }
   const SHIP = {
     odber: { ico: ico("store"), d: "Osobný odber v predajni Piešťany", m: "Osobný odber v Piešťanoch", s: `${FIRM.street}, Piešťany`, price: 0 },
-    packeta: { ico: ico("box"), d: "Packeta výdajné miesto", m: "Packeta", s: "Výdajné miesto alebo box, 2–3 pracovné dni", price: 2.9 },
-    kurier: { ico: I.truck, d: "Kuriér na adresu", m: "Kuriér", s: "Doručenie na vašu adresu, 2–3 pracovné dni", price: 3.9 },
+    packeta: { ico: ico("box"), d: "Packeta výdajné miesto alebo Z-BOX", m: "Packeta", s: "Vyberiete si miesto na mape", price: 3.9 },
+    kurier: { ico: I.truck, d: "Packeta na adresu", m: "Packeta na adresu", s: "Doručenie kuriérom Packety domov alebo do práce", price: 6.9 },
   };
   const PAY = {
     karta: { ico: I.card, t: "Kartou online", s: "Zaplatíte hneď pri dokončení objednávky." },
@@ -98,7 +98,7 @@
   if (!SHIP[st.ship]) st.ship = "odber";
   if (!PAY[st.pay]) st.pay = PAY.karta ? "karta" : "prevzatie";
   const shipPrice = k => (k !== "odber" && cartTotal() >= FREE) ? 0 : SHIP[k].price;
-  const payPrice = k => (k === "prevzatie" && st.ship !== "odber") ? 1.5 : 0;
+  const payPrice = k => (k === "prevzatie" && st.ship !== "odber") ? 1.2 : 0;
   const total = () => cartTotal() + shipPrice(st.ship) + payPrice(st.pay);
   const STEPS = ["Košík", "Doprava a platba", "Údaje"];
   let atShip = false;

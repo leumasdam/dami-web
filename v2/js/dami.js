@@ -194,6 +194,14 @@
     </div>`;
   }
   /* odhad doručenia: objednávka do 13:00 ide v ten deň, doručenie 2 pracovné dni po odoslaní */
+  /* dodacia lehota tovaru od dodávateľa v dňoch, keď nie je v predajni (Danco, 29. 12. 2026); null = nevieme, platí bežná 2–3 dni */
+  function leadTime(p) {
+    const b = (p.brand || "").toLowerCase(), s = p.src || "";
+    if (/batz|giblor/.test(b)) return [14, 28];
+    if (s === "cerva" || /artra|^dami/.test(b)) return [10, 14];
+    if (/^(canis|vm|malfini)$/.test(s) || /ardon|cxs|j[aä]ger/.test(b)) return [7, 10];
+    return null;
+  }
   function deliveryDate(from = new Date()) {
     const d = new Date(from); const work = x => x.getDay() % 6 !== 0;
     if (d.getHours() >= 13 || !work(d)) { do d.setDate(d.getDate() + 1); while (!work(d)); }
@@ -500,5 +508,5 @@
   }
 
   window.DAMI = { loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
-    card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE, API, PACKETA_KEY };
+    card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, leadTime, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE, API, PACKETA_KEY };
 })();

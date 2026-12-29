@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
 <link rel="stylesheet" href="css/dami2.css?v=1215k">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
-<link rel="stylesheet" href="css/produkt.css?v=1228a">
+<link rel="stylesheet" href="css/produkt.css?v=1229a">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
@@ -18,8 +18,9 @@
 <script src="../data/catalog-vm.js?v=2612152130"></script>
 <script src="../data/catalog-cerva.js?v=2612152130"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
-<script src="js/dami.js?v=1216c"></script>
-<script src="js/velkosti.js?v=1228a"></script>
+<script src="js/dami.js?v=1229a"></script>
+<script src="../data/velkosti-malfini.js?v=1229a"></script>
+<script src="js/velkosti.js?v=1229a"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -85,6 +86,7 @@
   const vt = (() => { try { const v = sessionStorage.getItem("dami-vt") === p.id; sessionStorage.removeItem("dami-vt"); return v; } catch { return false; } })();
   /* produkt z feedu dodávateľa: fotky podľa farby, cena a dostupnosť podľa veľkosti */
   const feed = !!p.colors[0]?.vr;
+  const ltime = DAMI.leadTime(p);
   const colorImgs = i => { const c = p.colors[i]; return c?.img?.length ? (i === 0 ? [p.img[0], ...c.img.slice(1)] : c.img) : null; };
   let imgs = (feed && colorImgs(0)) || (p.img.length ? p.img : ["../assets/img/logo-light.png"]);
   const mailQ = `mailto:${FIRM.mail}?subject=${encodeURIComponent("Cena: " + p.name)}&body=${encodeURIComponent("Dobrý deň,\nzaujíma ma cena produktu " + p.name + ".\n" + location.href)}`;
@@ -147,7 +149,8 @@
       </div>
       <a class="btn rez" href="mailto:${FIRM.mail}" data-rez>${ico("store")} Rezervovať na vyskúšanie v predajni</a>
       <p class="avail"><i></i>Osobný odber v predajni ${esc(FIRM.street)}</p>
-      ${feed ? `<p class="dlv">${ico("truck")}<span>Doručenie po Slovensku · nad ${DAMI.FREE} € zadarmo</span></p>`
+      ${ltime ? `<p class="dlv">${ico("truck")}<span>Od dodávateľa doručíme zvyčajne do <b>${ltime[0]}–${ltime[1]} dní</b> · nad ${DAMI.FREE} € zadarmo</span></p>`
+        : feed ? `<p class="dlv">${ico("truck")}<span>Doručenie po Slovensku · nad ${DAMI.FREE} € zadarmo</span></p>`
         : `<p class="dlv">${ico("truck")}<span>Objednaj dnes, doručíme zvyčajne do <b>${DAMI.deliveryDate()}</b> · nad ${DAMI.FREE} € zadarmo</span></p>`}
       <div class="pacc" data-acc></div>
       <ul class="bens">
@@ -181,10 +184,11 @@
   const PANELS = {
     ship: () => `<div class="pp"><div class="pp__main"><table class="shiptab"><tbody>
       <tr><td>Osobný odber v predajni ${esc(FIRM.street)}</td><td>zadarmo</td></tr>
-      <tr><td>Packeta, výdajné miesto alebo box</td><td>2,90 €</td></tr>
-      <tr><td>Kuriér na adresu</td><td>3,90 €</td></tr>
-      <tr><td>Dobierka</td><td>+1,50 €</td></tr></tbody></table>
-      <p>Nad ${DAMI.FREE} € je doprava Packetou aj kuriérom zadarmo. Doručenie zvyčajne do 2–3 pracovných dní.</p></div>
+      <tr><td>Packeta, výdajné miesto alebo Z-BOX</td><td>3,90 €</td></tr>
+      <tr><td>Packeta na adresu</td><td>6,90 €</td></tr>
+      <tr><td>Dobierka</td><td>+1,20 €</td></tr>
+      <tr><td>Bankový prevod</td><td>zadarmo</td></tr></tbody></table>
+      <p>Nad ${DAMI.FREE} € je doprava Packetou zadarmo. ${ltime ? `Ak tento tovar nemáme práve v predajni, objednáme ho od dodávateľa a doručíme zvyčajne do ${ltime[0]}–${ltime[1]} dní.` : "Tovar z predajne odošleme zvyčajne do 2–3 pracovných dní."}</p></div>
       <div class="pp__side"><h3>Odber v Piešťanoch</h3><p>Objednávku si môžeš vyzdvihnúť v predajni Po–Pi 9:30–17:00 a So 9:00–12:00 a rovno si ju vyskúšať.</p></div></div>`,
     ret: () => `<div class="pp"><div class="pp__main"><p>Tovar kúpený cez e-shop môžeš vrátiť do 14 dní bez udania dôvodu. Stačí vyplniť formulár a poslať balík alebo ho priniesť do predajne.</p>
       <p>Pri reklamácii platí záruka 24 mesiacov. Reklamáciu vybavíme najneskôr do 30 dní.</p></div>
