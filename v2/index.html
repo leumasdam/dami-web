@@ -41,7 +41,7 @@
       <a class="promo promo--dark pat--dark" href="kategoria.html?c=gastro&b=Giblors">
         <h2>Giblors</h2><span class="tg tg-sale promo__sale">až −14&nbsp;%</span>
         <span class="link">Pozrieť akcie <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-        <img src="img/trousers.webp" alt="Kuchárske nohavice PLUTONE Giblors" width="700" height="1055">
+        <img src="img/trousers.webp" srcset="img/trousers-m.webp 640w, img/trousers.webp 700w" sizes="(max-width: 760px) 110px, 200px" alt="Kuchárske nohavice PLUTONE Giblors" width="700" height="1055" loading="lazy" decoding="async">
       </a>
       <div class="promo promo--ticket" data-flip>
         <a class="tk" href="predajna.html">
@@ -69,7 +69,7 @@
   <!-- VLASTNÁ VÝROBA (jediný výrazný červený moment) -->
   <section class="wrap">
     <a class="made made--patch" href="vyroba.html">
-      <img class="made__ph" src="img/made-rondon.webp" alt="Nášivka D s rukou DAMI na bielom kuchárskom rondone" loading="lazy">
+      <img class="made__ph" src="img/made-rondon.webp" srcset="img/made-rondon-m.webp 640w, img/made-rondon.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" alt="Nášivka D s rukou DAMI na bielom kuchárskom rondone" loading="lazy">
       <div class="made__txt">
         <h2>Vlastná výroba <span>kuchárskych nohavíc a&nbsp;záster.</span></h2>
         <p>Kvalitné materiály. Poctivé šitie. Profesionálny strih.</p>
@@ -86,14 +86,14 @@
   <section class="wrap sec--firm">
     <a class="firm2" href="pre-firmy.html">
       <div class="firm2__txt"><h2>Pre firmy. <span>Vybavíme celý tím, aj&nbsp;s&nbsp;logom.</span></h2><span class="btn btn--red btn--xl">Napísať nám <svg class="ico" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
-      <img class="firm2__ph" src="img/firmy-rail.webp" alt="Kuchársky rondon, zdravotnícka blúza a pracovná bunda s nášivkou DAMI na vešiaku" loading="lazy">
+      <img class="firm2__ph" src="img/firmy-rail.webp" srcset="img/firmy-rail-m.webp 640w, img/firmy-rail.webp 1700w" sizes="(max-width: 760px) 100vw, 50vw" alt="Kuchársky rondon, zdravotnícka blúza a pracovná bunda s nášivkou DAMI na vešiaku" loading="lazy">
     </a>
   </section>
 
   <!-- PREDAJŇA -->
   <section class="wrap sec--store">
     <div class="store">
-      <div class="store__ph photo"><img src="img/predajna-ext-wide.webp" alt="Predajňa DAMI pracovné odevy a obuv na Gaštanovej v Piešťanoch" loading="lazy"></div>
+      <div class="store__ph photo"><img src="img/predajna-ext-wide.webp" srcset="img/predajna-ext-wide-m.webp 640w, img/predajna-ext-wide.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Predajňa DAMI pracovné odevy a obuv na Gaštanovej v Piešťanoch" loading="lazy"></div>
       <div class="store__txt">
         <h2>Predajňa Piešťany</h2>
         <div class="infos" data-infos></div>
@@ -116,7 +116,7 @@
           <p class="reg__msg" data-reg-msg role="status" aria-live="polite"></p>
         </form>
       </div>
-      <div class="reg__ph"><img src="img/reg-balik-10.webp" alt="Zviazaný balík pracovného oblečenia s nášivkou DAMI a visačkou −10 %" loading="lazy"></div>
+      <div class="reg__ph"><img src="img/reg-balik-10.webp" srcset="img/reg-balik-10-m.webp 640w, img/reg-balik-10.webp 1344w" sizes="(max-width: 760px) 100vw, 50vw" alt="Zviazaný balík pracovného oblečenia s nášivkou DAMI a visačkou −10 %" loading="lazy"></div>
     </div>
   </section>
 
@@ -172,12 +172,15 @@
       line: `${FIRM.street}, Piešťany · ★ 4,7 Google (42)`, live,
       cta: `<a class="btn btn--red btn--xl" href="${FIRM.map}" target="_blank" rel="noopener">Navigovať ${ARR.replace("<svg", '<svg class="ico"')}</a>`, cta2: link("predajna.html", "Otváracie hodiny") },
   ];
+  /* mobil dostane 640 px verziu obrázka (-m.webp), malé ikony kategórií 200 px (-t.webp) */
+  const sm = src => src.replace(/\.webp$/, "-m.webp"), th = src => src.replace(/\.webp$/, "-t.webp");
+  const ss = (src, w, sizes) => `src="${src}" srcset="${sm(src)} 640w, ${src} ${w}w" sizes="${sizes}"`;
   const art = (s, i) => {
-    const lazy = i ? 'loading="lazy"' : 'fetchpriority="high"';
-    if (s.photo) return `<div class="sl__panel sl__panel--photo"><img src="${s.photo}" alt="Predajňa DAMI pracovné odevy a obuv na Gaštanovej v Piešťanoch" ${lazy}>
+    const lazy = i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"';
+    if (s.photo) return `<div class="sl__panel sl__panel--photo"><img ${ss(s.photo, 2000, "(max-width: 760px) 100vw, 60vw")} alt="Predajňa DAMI pracovné odevy a obuv na Gaštanovej v Piešťanoch" ${lazy}>
         <span class="sl__live tg tg--cut2 tg-state ${s.live.open ? "is-open" : ""}"><i></i><span>${s.live.text}</span></span></div>`;
     return `<div class="sl__panel"></div>
-      <div class="sl__fig sl__fig--${s.mode}"><img src="${s.fig}" alt="" ${lazy}></div>
+      <div class="sl__fig sl__fig--${s.mode}"><img ${ss(s.fig, 1300, "(max-width: 760px) 230px, 380px")} alt="" ${lazy}></div>
       ${s.stk ? `<span class="sl__stk tg tg--cut2 tg-price ${s.stkCls || ""}">${s.stkOld ? `<s>predtým ${s.stkOld}</s>` : ""}${/^od /.test(s.stk) ? `<small>od</small><b>${s.stk.slice(3)}</b>` : `<b>${s.stk}</b>`}</span>` : ""}
       ${s.stamp ? `<span class="sl__stamp" aria-hidden="true"><img src="img/hand-red.svg" alt=""></span>` : ""}
       ${s.chip ? `<span class="sl__chip tg tg--cut2">${s.chip}</span>` : ""}`;
@@ -305,11 +308,11 @@
     ["Doplnky", catUrl("doplnky"), "img/cat-doplnky.webp", "rukavice od 0,40 €"],
   ];
   $("[data-cats]").innerHTML = CATS.map(([t, href, img, offer], i) => `<a class="catc rv" data-d="${i * 50}" href="${href}">
-      <img src="${img}" alt="" loading="lazy">
+      <img ${ss(img, 820, "(max-width: 760px) 45vw, 270px")} alt="" loading="lazy" decoding="async">
       <span class="catc__row"><b>${t.replace(" ", "<br> ")}</b><span class="catc__go">${ico("arrow")}</span></span><span class="catc__offer tg tg-offer">${offer}</span></a>`).join("");
 
   /* mobil: okrúhle kategórie v jednom riadku */
-  $("[data-mcats]").innerHTML = CATS.map(([t, href, img]) => `<a href="${href}"><span><img src="${img}" alt="" loading="lazy"></span><b>${t.replace(" odevy", "")}</b></a>`).join("");
+  $("[data-mcats]").innerHTML = CATS.map(([t, href, img]) => `<a href="${href}"><span><img src="${th(img)}" alt="" width="200" height="250" loading="lazy" decoding="async"></span><b>${t.replace(" odevy", "")}</b></a>`).join("");
 
   /* ---------- najpredávanejšie ---------- */
   /* názvy v kartách: plné slová namiesto skratiek z katalógu (produkty a ceny sú reálne) */
