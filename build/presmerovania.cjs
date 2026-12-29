@@ -39,7 +39,7 @@ const FIXED = {
   "/cart/": ["kosik/", "stránka"], "/gastro-odevy/": ["kucharske-odevy/", "kategória"], "/muzi/": ["muzi/", "rovnaká"], "/zeny/": ["zeny/", "rovnaká"],
 };
 /* ručne overené náprotivky, kde podobnosť názvu nestačí */
-const MANUAL = { "pracovne-kucharske-nohavicve": "p/pracovne-kucharske-nohavice-cierne/", "bern-2885-sn-s1-esd": "p/vm-2885-s1/", "ponozky": "doplnky-k-obuvi/" };
+const MANUAL = { "pracovne-kucharske-nohavicve": "p/pracovne-kucharske-nohavice-cierne/", "bern-2885-sn-s1-esd": "p/vm-2885-s1/", "ponozky": "doplnky-k-obuvi/", "kucharske-nohavice-pepito": "p/kucharske-nohavice-pruzok/" };
 /* obuv sa nesmie presmerovať na odev a naopak */
 const SHOE = /slapk|papuc|sandal|nazuv|obuv|topank|poltop|clog|cizm|gumak|(^|-)[so][1-7]/;
 const sameKind = (slug, p) => SHOE.test(norm(slug)) === (p.sec.includes("obuv") || p.cats.some(c => /obuv|muzi|zeny|gumaky/.test(c)));
@@ -54,6 +54,7 @@ for (const u of [...old].sort()) {
   else if (seg[0] === "p" && seg[1]) {
     const s = seg[1];
     if (P[s]) typ = "rovnaká";
+    else if (MANUAL[s]) { to = MANUAL[s]; typ = "produkt (ručne)"; }
     else if (D.alias[s] && P[D.alias[s]]) { to = `p/${D.alias[s]}/`; typ = "produkt (známy náprotivok)"; }
     else {
       const b = best(s);

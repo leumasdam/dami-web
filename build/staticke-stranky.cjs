@@ -250,4 +250,41 @@ write("vercel.json", JSON.stringify(vercel, null, 1));
 write(".vercelignore", ".env*\n.vercel\n");
 write("_redirects", rules.filter(r => !r.source.includes("(")).map(r => `${r.source} ${r.destination} 301`).join("\n") + "\n");
 
+/* ---------- feed pre Google Nákupy (Merchant Center): každá farba × veľkosť = položka s vlastnou cenou ----------
+   odkaz ?farba=<poradie>&vel=<veľkosť> na stránke rovno vyberie variant, takže cena na stránke sedí s feedom */
+const x = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const gid = s => s.length <= 50 ? s : s.slice(0, 41) + "-" + require("crypto").createHash("md5").update(s).digest("hex").slice(0, 8);
+let items = [], nItems = 0;
+const detailOf = p => { if (!p.detail) return null; const f = path.join(ROOT, p.detail.replace(/^\.\.\//, "")); try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
+for (const p of D.products) {
+  if (!p.price) continue;
+  const det = detailOf(p), t = det?.t?.length ? det.t : bullets(p);
+  const descr = cut((t.map(s => s.replace(/[.\s]+$/, "")).join(". ") || p.name).replace(/\s+/g, " "), 4900);
+  const type = crumbsOf(p).slice(1).map(c => c[0]).join(" > ");
+  const base = imgAbs(p.img[0] || "");
+  const colorImgs = c => { const ix = det?.c?.[c.k]; const src = det?.b?.length ? det.b : det?.g || []; return Array.isArray(ix) ? ix.map(i => src[i]).filter(Boolean) : []; };
+  const vars = [];
+  p.colors.forEach((c, ci) => Object.entries(c.vr || {}).forEach(([sz, v]) => vars.push({ ci, c, sz, price: v[0], stock: !!v[1] })));
+  if (!vars.length) (p.sizes.length ? p.sizes : [""]).forEach(sz => vars.push({ ci: p.colors.length === 1 ? 0 : -1, c: p.colors[0], sz, price: p.price, stock: true }));
+  const group = vars.length > 1;
+  for (const v of vars) {
+    if (!v.price) continue;
+    const cn = v.c?.n || "", imgs = v.c ? colorImgs(v.c) : [];
+    const q = [v.ci >= 0 && p.colors.length > 1 ? "farba=" + v.ci : "", v.sz && p.sizes.length > 1 ? "vel=" + encodeURIComponent(v.sz) : ""].filter(Boolean).join("&");
+    const title = cut([p.name, cn && !p.name.toLowerCase().includes(cn.toLowerCase()) ? cn.toLowerCase() : "", v.sz && v.sz !== "uni" ? "veľ. " + v.sz : ""].filter(Boolean).join(", "), 150);
+    const img = imgs[0] || base; if (!img) continue;
+    items.push(`<item><g:id>${x(gid([p.id, v.ci >= 0 ? v.ci : "", v.sz].filter(s => s !== "").join("-")))}</g:id>${group ? `<g:item_group_id>${x(gid(p.id))}</g:item_group_id>` : ""}
+<g:title>${x(title)}</g:title><g:description>${x(descr)}</g:description><g:link>${x(abs(prodPath(p.id)) + (q ? "?" + q : ""))}</g:link>
+<g:image_link>${x(img)}</g:image_link>${(imgs.length ? imgs.slice(1, 6) : p.img.slice(1, 6).map(imgAbs)).map(i => `<g:additional_image_link>${x(i)}</g:additional_image_link>`).join("")}
+<g:availability>${v.stock ? "in_stock" : "out_of_stock"}</g:availability><g:price>${v.price.toFixed(2)} EUR</g:price><g:condition>new</g:condition>
+${p.brand ? `<g:brand>${x(p.brand)}</g:brand>` : `<g:brand>DAMI</g:brand>`}${p.code ? `<g:mpn>${x(p.code)}</g:mpn>` : "<g:identifier_exists>no</g:identifier_exists>"}
+${cn ? `<g:color>${x(cn)}</g:color>` : ""}${v.sz && v.sz !== "uni" ? `<g:size>${x(v.sz)}</g:size>` : ""}${type ? `<g:product_type>${x(type)}</g:product_type>` : ""}
+<g:shipping><g:country>SK</g:country><g:price>3.90 EUR</g:price></g:shipping></item>`);
+  }
+}
+nItems = items.length;
+write("feed/google-nakupy.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>DAMI pracovné odevy</title><link>${abs("")}</link><description>Pracovné, gastro a zdravotnícke odevy a obuv</description>\n${items.join("\n")}\n</channel></rss>\n`);
+items = null;
+
+console.log(`feed Google Nákupy: ${nItems} položiek`);
 console.log(`hotovo → ${path.relative(ROOT, OUT)} | ${prods.length} produktov, ${catKeys.length} kategórií, sitemap ${sitemap.length} adries, presmerovaní ${rules.length}${NOINDEX ? " | NÁHĽAD noindex" : ""}`);

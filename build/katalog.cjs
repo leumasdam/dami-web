@@ -4,7 +4,7 @@ const ROOT = path.dirname(__dirname);
 module.exports = function katalog() {
   const g = { document: { currentScript: null } }; g.window = g;
   const ctx = require("vm").createContext(g);
-  for (const f of ["catalog.js", "catalog-extra.js", "catalog-malfini.js", "feed-loader.js", "catalog-vm.js", "catalog-cerva.js", "catalog-canis.js"]) {
+  for (const f of ["catalog.js", "catalog-extra.js", "catalog-malfini.js", "feed-loader.js", "catalog-vm.js", "catalog-cerva.js", "catalog-canis.js", "nazvy.js"]) {
     const p = path.join(ROOT, "data", f);
     if (fs.existsSync(p)) require("vm").runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
   }
