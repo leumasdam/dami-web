@@ -1,0 +1,94 @@
+{
+ "_info": "Texty kategórií pre ostrý web (build/staticke-stranky.cjs). {n} = počet produktov, {od} = najnižšia cena, {znacky} = 3 najčastejšie značky. NÁVRH – pred spustením dať prečítať (Danco / native).",
+ "kucharske-nohavice": {
+  "title": "Kuchárske nohavice – na gumu, prúžkované, biele aj čierne | DAMI",
+  "desc": "Kuchárske nohavice na gumu, prúžkované, biele aj čierne. {n} modelov od {od}, dámske aj pánske. Skrátenie v cene, predajňa v Piešťanoch.",
+  "h2": "Kuchárske nohavice na gumu",
+  "text": [
+   "Kuchárske nohavice máme biele, čierne aj prúžkované (pepito), v dámskom aj pánskom strihu. Väčšina má gumu v páse, takže sedia aj pri celodennom státí a ohýbaní pri sporáku. Okrem modelov od značiek {znacky} časť kuchárskych nohavíc šijeme sami v Piešťanoch.",
+   "Nohavice vám skrátime v rámci ceny. Ak si nie ste istí veľkosťou, vyskúšajte si ich v predajni na Gaštanovej 6396 v Piešťanoch."
+  ]
+ },
+ "kucharske-odevy": {
+  "title": "Gastro oblečenie – kuchárske rondony, nohavice, zástery | DAMI",
+  "desc": "Gastro a kuchárske oblečenie: rondony, nohavice, zástery, čiapky aj obuv do kuchyne. {n} produktov od {od}. Predajňa v Piešťanoch, aj s logom.",
+  "h2": "Oblečenie do kuchyne a gastro prevádzky",
+  "text": [
+   "Oblečieme kuchára, čašníka aj celú prevádzku: kuchárske rondony a blúzy, nohavice na gumu, zástery do pása aj na krk, čiapky a obuv do kuchyne. Ponúkame značky {znacky}, kuchárske nohavice a zástery šijeme aj sami v Piešťanoch.",
+   "Na rondony, tričká a zástery vám vyšijeme alebo potlačíme logo prevádzky. Pre reštaurácie a hotely pripravíme ponuku pre celý tím."
+  ]
+ },
+ "kucharska-obuv": {
+  "title": "Kuchárska obuv a šľapky do kuchyne – Batz, ARDON, CXS | DAMI",
+  "desc": "Kuchárska a gastro obuv: šľapky, papuče a pracovná obuv do kuchyne. {n} modelov od {od}, značky {znacky}. Vyskúšanie v predajni v Piešťanoch.",
+  "h2": "Obuv do kuchyne a gastro prevádzky",
+  "text": [
+   "V kuchyni sa celý deň stojí a chodí po mokrej dlažbe, preto vyberáme obuv s protišmykovou podrážkou, ktorá sa dá ľahko umyť. Máme biele šľapky a nazúvaky, pracovné sandále, mokasíny, biele čižmy do potravinárstva, dámske papuče Batz aj pracovnú obuv triedy O1 a O2 bez ochrannej špice.",
+   "Obuv je najlepšie vyskúšať. V predajni v Piešťanoch máme veľkosti na vyskúšanie, kúpiť ju môžete aj tu cez e-shop."
+  ]
+ },
+ "pracovne-odevy": {
+  "title": "Pracovné odevy a oblečenie – montérky, bundy, reflexné odevy | DAMI",
+  "desc": "Pracovné odevy: montérky do pása aj na traky, bundy, softshelly, reflexné a zimné odevy. {n} produktov od {od}, značky {znacky}. Predajňa Piešťany.",
+  "h2": "Pracovné oblečenie na stavbu, do dielne aj skladu",
+  "text": [
+   "V ponuke máme montérky do pása aj na traky, kraťasy, pracovné bundy a blúzy, softshellové a zimné bundy, vesty, mikiny, tričká a reflexné odevy. Vyberáme od overených značiek {znacky}.",
+   "Pre firmy oblečieme celý tím a na odevy vyšijeme alebo potlačíme logo. Pracovné odevy si môžete vyskúšať v našej predajni v Piešťanoch."
+  ]
+ },
+ "na-traky": {
+  "title": "Pracovné nohavice na traky – montérky na traky | DAMI Piešťany",
+  "desc": "Pracovné nohavice a montérky na traky, aj zimné a reflexné. {n} modelov od {od}, značky {znacky}. Vyskúšanie v predajni v Piešťanoch.",
+  "h2": "Montérky na traky",
+  "text": [
+   "Nohavice na traky chránia aj chrbát a nepadajú pri ohýbaní, preto sú obľúbené na stavbe, v dielni aj v záhrade. Máme letné aj zimné modely, výstražné s reflexnými pruhmi aj kraťasy na traky, od značiek {znacky}.",
+   "K mnohým modelom nájdete v ponuke aj blúzu alebo bundu z rovnakej série, takže si poskladáte celý komplet."
+  ]
+ },
+ "do-pasa": {
+  "title": "Pracovné nohavice do pása – montérky do pása | DAMI Piešťany",
+  "desc": "Pracovné nohavice a montérky do pása, aj s elastánom, zimné a reflexné. {n} modelov od {od}, značky {znacky}. Predajňa v Piešťanoch.",
+  "h2": "Montérky do pása",
+  "text": [
+   "Pracovné nohavice do pása máme klasické aj strečové s elastánom, s vreckami na náradie a kolenné chrániče, letné, zimné aj výstražné. Ponúkame značky {znacky}.",
+   "Ak potrebujete nohavice kratšie, ozvite sa nám alebo sa zastavte v predajni v Piešťanoch."
+  ]
+ },
+ "reflexne-odevy": {
+  "title": "Reflexné pracovné odevy – výstražné bundy, vesty, nohavice | DAMI",
+  "desc": "Reflexné a výstražné pracovné odevy: vesty, bundy, nohavice, tričká a softshelly. {n} produktov od {od}, značky {znacky}. Predajňa Piešťany.",
+  "h2": "Reflexné a výstražné odevy",
+  "text": [
+   "Výstražné odevy s reflexnými pruhmi sú potrebné všade, kde treba byť vidieť: pri ceste, na stavbe, v sklade alebo na letisku. Máme reflexné vesty, bundy, softshelly, nohavice, tričká aj mikiny v žltej a oranžovej farbe, od značiek {znacky}.",
+   "Na reflexné vesty a bundy vám vieme pridať logo firmy."
+  ]
+ },
+ "zastery-a-plaste": {
+  "title": "Zástery do kuchyne – do pása, na krk, biele aj čierne | DAMI",
+  "desc": "Kuchárske a čašnícke zástery do pása aj na krk, biele, čierne aj pepito. {n} produktov od {od}. Vlastné šitie v Piešťanoch, aj s logom.",
+  "h2": "Zástery do pása aj na krk",
+  "text": [
+   "Zástery šijeme sami v Piešťanoch: do pása aj na krk, krátke, dlhé aj široké, biele, čierne a prúžkované pepito. K tomu máme zástery a plášte od značiek {znacky}.",
+   "Na zástery vám vyšijeme alebo potlačíme logo prevádzky. Ak potrebujete iný rozmer alebo farbu, ozvite sa nám."
+  ]
+ },
+ "pracovna-obuv": {
+  "title": "Pracovná a bezpečnostná obuv S1, S2, S3, O1, O2 | DAMI Piešťany",
+  "desc": "Pracovná a bezpečnostná obuv: poltopánky, členková obuv, sandále aj gumáky. {n} modelov od {od}, značky {znacky}. Vyskúšanie v Piešťanoch.",
+  "h2": "Pracovná a bezpečnostná obuv",
+  "text": [
+   "Bezpečnostná obuv (triedy S1 až S7) má ochrannú špicu, ktorá vydrží náraz 200 J. Pracovná obuv (O1, O2) ochrannú špicu nemá a hodí sa tam, kde nehrozí pád ťažkého predmetu, napríklad do kuchyne, skladu alebo nemocnice. Máme poltopánky, členkovú a poloholeňovú obuv, sandále, gumáky aj voľnočasovú obuv od značiek {znacky}.",
+   "Obuv si môžete vyskúšať v našej predajni v Piešťanoch."
+  ]
+ },
+ "s1-s1p-s3-ocelovou-vystuzou": {
+  "title": "Bezpečnostná obuv S1, S1P, S2, S3 – poltopánky, členková | DAMI",
+  "desc": "Bezpečnostná obuv S1, S1P, S2, S3 a vyššie: poltopánky, členková obuv, sandále. {n} modelov od {od}, značky {znacky}. Predajňa v Piešťanoch.",
+  "h2": "Bezpečnostná obuv S1, S2, S3: aký je rozdiel",
+  "text": [
+   "Všetka bezpečnostná obuv má ochrannú špicu do 200 J, uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte. Ďalej sa triedy líšia podľa toho, čo ešte obuv zvláda:",
+   "S1 je základ pre suché prostredie. S1P má navyše podrážku odolnú proti prepichnutiu, napríklad klincom. S2 nepresakuje vodu cez zvršok. S3 spája S2 s ochranou proti prepichnutiu a má hlbší dezén podrážky, preto je najčastejšou voľbou na stavbu. ESD pri názve znamená, že obuv bezpečne odvádza statickú elektrinu, čo vyžadujú napríklad prevádzky s elektronikou.",
+   "Ponúkame značky {znacky}. Ak si nie ste istí triedou alebo veľkosťou, poradíme vám v predajni v Piešťanoch."
+  ]
+ }
+}

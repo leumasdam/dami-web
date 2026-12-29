@@ -257,7 +257,7 @@
   /* C: nadpis + veľký produkt s cenovkou a vlastnosťami + pás odporúčaných */
   function heroC(o) {
     const pr = o.prod;
-    return `<section class="wrap hv hv-c"><div class="hv-c__txt">${o.crumbs ? crumbsHtml(o.crumbs) : ""}${o.eye ? `<p class="hv-c__eye">${o.eye}</p>` : ""}<h1>${o.h1}</h1>
+    return `<section class="wrap hv hv-c"><div class="hv-c__txt">${o.crumbs ? crumbsHtml(o.crumbs) : ""}${o.eyeH1 ? `<h1 class="hv-c__eye">${o.eye}</h1><p class="hv-h">${o.h1}</p>` : `${o.eye ? `<p class="hv-c__eye">${o.eye}</p>` : ""}<h1>${o.h1}</h1>`}
         ${o.n ? `<p class="hv-c__n">${o.n}</p>` : ""}${o.extra || ""}${o.btns ? `<div class="hv-c__btns">${o.btns.map(heroBtn).join("")}</div>` : ""}</div>
       <a class="hv-c__prod" href="${pr.href}"><img src="${pr.img}" alt="${esc(pr.alt || pr.name)}"${pr.cut ? "" : ' class="is-pack"'}><span class="hv-c__stk tg tg--cut2 tg-price">${/^od /.test(pr.price) ? `<small>od</small><b>${pr.price.slice(3)}</b>` : `<b>${pr.price}</b>`}</span>
         <span class="hv-c__info"><b>${esc(pr.name)}</b><ul>${pr.specs.map(t => `<li>${esc(t)}</li>`).join("")}</ul></span></a>

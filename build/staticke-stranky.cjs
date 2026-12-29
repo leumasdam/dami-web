@@ -147,6 +147,7 @@ ${p.sizes.length ? `<p>Veľkosti: ${esc(p.sizes.join(", "))}</p>` : ""}${cols.le
 
 /* ---------- kategórie ---------- */
 /* názvy sekcií podľa toho, ako ich ľudia hľadajú (zhodné s nadpisom na stránke) */
+const TEXTY = JSON.parse(fs.readFileSync(path.join(__dirname, "texty-kategorii.json"), "utf8"));
 const SEC_NAME = { gastro: "Kuchárske a gastro odevy", pracovne: "Pracovné odevy", obuv: "Pracovná a bezpečnostná obuv", doplnky: "Doplnky a ochranné pomôcky" };
 function catList(key) {
   if (D.sections[key]) return D.products.filter(p => inSec(p, key));
@@ -159,8 +160,9 @@ function catPage(key, out, { name, robots } = {}) {
   const min = priced.length ? Math.min(...priced.map(p => p.price)) : 0;
   const bc = new Map(); list.forEach(p => p.brand && bc.set(p.brand, (bc.get(p.brand) || 0) + 1));
   const brands = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
-  const title = `${nm} | DAMI pracovné odevy Piešťany`;
-  const desc = cut(`${nm}: ${list.length} produktov${min ? " od " + eur(min) : ""}${brands.length ? ", značky " + brands.join(", ") : ""}. Vyskúšanie v predajni v Piešťanoch, doprava 3,90 €.`, 158);
+  const T = TEXTY[out.replace(/\/$/, "")], fill = t => t.replace(/\{n\}/g, list.length).replace(/\{od\}/g, min ? eur(min) : "").replace(/\{znacky\}/g, brands.slice(0, 3).join(", "));
+  const title = T ? fill(T.title) : `${nm} | DAMI pracovné odevy Piešťany`;
+  const desc = T ? cut(fill(T.desc), 160) : cut(`${nm}: ${list.length} produktov${min ? " od " + eur(min) : ""}${brands.length ? ", značky " + brands.join(", ") : ""}. Vyskúšanie v predajni v Piešťanoch, doprava 3,90 €.`, 158);
   const sec = D.sections[key] ? key : sectionOf(key);
   const cr = [["Domov", ""]]; if (sec && sec !== key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
   const top = list.slice(0, 48);
@@ -171,7 +173,8 @@ function catPage(key, out, { name, robots } = {}) {
     title, desc, url: out, robots, flags: { DAMI_CAT: key }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
     head: SSR_CSS + ld(crumbsLd(cr)) + (key === "all" ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
-      .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`),
+      .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}</section>$1` : "$1"),
   });
 }
 

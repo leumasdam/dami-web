@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="css/dami2.css?v=1229n">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
-<link rel="stylesheet" href="css/kategoria.css?v=1229r">
-<link rel="stylesheet" href="css/hero.css?v=1215b">
+<link rel="stylesheet" href="css/kategoria.css?v=1229s">
+<link rel="stylesheet" href="css/hero.css?v=1229a">
 <link rel="stylesheet" href="css/zdrav.css">
 <link rel="preload" as="image" href="img/zdrav-hero.webp">
 <script src="../data/catalog.js"></script>
@@ -23,7 +23,7 @@
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
 <script src="js/packshots.js"></script>
-<script src="js/dami.js?v=1229u"></script>
+<script src="js/dami.js?v=1229v"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -150,7 +150,7 @@
   const rail = ["zdrav-bluzy", "zdrav-obuv", "zdrav-nohavice", "zdrav-bluzy", "zdrav-obuv"]
     .map(k => catProducts(k).find(p => zd.includes(p) && p.id !== set.id && p.price > 0 && cleanImg(p) && !seen.has(p.id) && seen.add(p.id))).filter(Boolean).slice(0, 4);
   document.querySelector("[data-hero]").outerHTML = heroC({
-    crumbs: [["index.html", "Domov"], ["", "Zdravotníctvo a wellness"]], eye: "Zdravotníctvo a wellness",
+    crumbs: [["index.html", "Domov"], ["", "Zdravotníctvo a wellness"]], eye: "Zdravotnícke oblečenie a obuv", eyeH1: true, /* h1 pre Google = kategória, akcia ostáva veľkým písmom */
     h1: "Set blúza + nohavice za&nbsp;29,80&nbsp;€",
     n: "Zdravotnícka súprava CESARE vo veľkostiach XS–3XL. K tomu blúzy, kimoná a obuv pre ambulancie, kozmetiku a wellness.",
     extra: `<div class="hv-c__sw zs-sw" role="group" aria-label="Farba setu">${SET_COLORS.map((c, i) => `<button type="button" data-set="${c.k}" aria-pressed="${i === 0}" aria-label="${c.n}" title="${c.n}" style="background:${c.h}"></button>`).join("")}<span data-set-name>${SET_COLORS[0].n}</span></div>`,
