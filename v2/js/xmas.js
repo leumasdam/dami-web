@@ -20,7 +20,7 @@
   if (TUNE) try { const s = JSON.parse(localStorage.getItem(CKEY) || "null"); if (s) CFG = { d: { ...DEF.d, ...s.d }, m: { ...DEF.m, ...s.m } }; } catch {}
   const mode = () => innerWidth < 761 ? "m" : "d";
   /* svetielka visia len na úvode (poloha je naladená na jeho obsah), sneh padá všade */
-  const HOME = /(^|\/)(index\.html)?$/.test(location.pathname);
+  const HOME = window.DAMI_PAGE ? window.DAMI_PAGE === "index" : /(^|\/)(index\.html)?$/.test(location.pathname);
 
   const css = `
   .topbar { position: relative; z-index: 2; }

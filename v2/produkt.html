@@ -18,7 +18,7 @@
 <script src="../data/catalog-vm.js?v=2612152130"></script>
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
-<script src="js/dami.js?v=1229t"></script>
+<script src="js/dami.js?v=1229u"></script>
 <script src="../data/velkosti-malfini.js?v=1229a"></script>
 <script src="js/velkosti.js?v=1229b"></script>
 <script src="js/compare.js?v=1215h" defer></script>
@@ -27,7 +27,7 @@
 </head>
 <body class="pg-prod">
 <script>
-  window.PROD = DAMI.P[DAMI.qp("p")];
+  window.PROD = DAMI.P[window.DAMI_PID || DAMI.qp("p")];
   DAMI.mount("dark", PROD ? PROD.sec[0] : "");
 </script>
 
@@ -45,7 +45,7 @@
     return;
   }
   await DAMI.loadDetail(p);
-  document.title = `${p.name} | DAMI pracovné odevy`;
+  if (!window.DAMI_PID) document.title = `${p.name} | DAMI pracovné odevy`;
 
   /* ---------- odvodené texty (len z dát katalógu) ---------- */
   const sec = p.sec[0] || "gastro";

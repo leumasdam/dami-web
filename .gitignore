@@ -19,3 +19,6 @@ alternativy/a2/*
 !alternativy/a2/web/
 v2/src/hero/*.png
 v2/src/
+
+# ostrý web generovaný z v2 (node build/staticke-stranky.cjs)
+dist/

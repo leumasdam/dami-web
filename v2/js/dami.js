@@ -21,7 +21,9 @@
   fit(); addEventListener("resize", fit);
 
   const D = window.DAMI_DATA;
-  if (!D.__v2) { D.products.forEach(p => p.img = p.img.map(s => /^https?:/.test(s) ? s : "../" + s)); D.__v2 = true; }
+  /* cesty k fotkám sú od koreňa repa; ostrý web (DAMI_LIVE) má obsah v2/ v koreni, takže v2/img → img */
+  const fixImg = s => /^https?:/.test(s) ? s : window.DAMI_LIVE && s.startsWith("v2/") ? s.slice(3) : "../" + s;
+  if (!D.__v2) { D.products.forEach(p => { p.img = p.img.map(fixImg); if (p.big) p.big = p.big.map(fixImg); }); D.__v2 = true; }
   const P = Object.fromEntries(D.products.map(p => [p.id, p]));
   /* staré adresy produktov, ktoré nahradil feed dodávateľa, vedú na nový produkt (nevstupujú do výpisov) */
   Object.entries(D.alias || {}).forEach(([a, b]) => { if (!P[a] && P[b]) Object.defineProperty(P, a, { value: P[b], enumerable: false }); });
@@ -108,8 +110,26 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const qp = k => new URLSearchParams(location.search).get(k);
   /* podkategórie otvárame rovno pri produktoch (#produkty), hlavné sekcie s hero bannerom */
-  const catUrl = k => k === "zdravotnictvo" ? "zdravotnictvo.html#vsetko" : /^zdrav-/.test(k) ? `zdravotnictvo.html?k=${k}#vsetko` : `kategoria.html?c=${k}${D.sections[k] || k === "all" || k === "oblubene" ? "" : "#produkty"}`;
-  const prodUrl = id => `produkt.html?p=${encodeURIComponent(id)}`;
+  /* ostrý web (DAMI_LIVE): čisté adresy /p/<id>/ a /<kategória>/ ako na starom webe; prototyp ostáva na ?p= a ?c= */
+  const CLEAN = !!window.DAMI_LIVE;
+  const SEC_PATH = { gastro: "kucharske-odevy", pracovne: "pracovne-odevy", obuv: "pracovna-obuv", doplnky: "doplnky" };
+  const catPath = k => k === "zdravotnictvo" ? "zdravotnictvo/" : k === "all" ? "produkty/" : (SEC_PATH[k] || k) + "/";
+  /* pridá parameter pred # (funguje pre ?p= aj čisté adresy) */
+  const withQ = (u, q) => { const [a, h] = u.split("#"); return a + (a.includes("?") ? "&" : "?") + q + (h !== undefined ? "#" + h : ""); };
+  const catUrlClean = k => k === "oblubene" ? "kategoria.html?c=oblubene" : /^zdrav-/.test(k) ? `zdravotnictvo/?k=${k}#vsetko` : catPath(k) + (k === "zdravotnictvo" ? "#vsetko" : D.sections[k] || k === "all" ? "" : "#produkty");
+  const catUrl = k => CLEAN ? catUrlClean(k) : k === "zdravotnictvo" ? "zdravotnictvo.html#vsetko" : /^zdrav-/.test(k) ? `zdravotnictvo.html?k=${k}#vsetko` : `kategoria.html?c=${k}${D.sections[k] || k === "all" || k === "oblubene" ? "" : "#produkty"}`;
+  const prodUrl = id => CLEAN ? `p/${encodeURIComponent(id)}/` : `produkt.html?p=${encodeURIComponent(id)}`;
+  /* ostrý web má <base href>, takže odkazy len s # alebo ? by išli na úvod – opravíme ich na aktuálnu stránku */
+  if (CLEAN) addEventListener("click", e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = e.target.closest && e.target.closest("a[href]"); const h = a && a.getAttribute("href");
+    if (!h || !/^[#?]/.test(h) || a.target) return;
+    e.preventDefault();
+    if (h[0] === "?") { location.href = location.pathname + h; return; }
+    if (h.length > 1) { const t = document.getElementById(decodeURIComponent(h.slice(1))); if (t) t.scrollIntoView({ behavior: "smooth" }); }
+    history.replaceState(null, "", location.pathname + location.search + (h.length > 1 ? h : ""));
+    if (h.length > 1) dispatchEvent(new HashChangeEvent("hashchange"));
+  });
   const inSec = (p, s) => p.sec.includes(s);
   const secProducts = s => D.products.filter(p => inSec(p, s));
   const catProducts = k => (D.cats[k]?.products || []).map(id => P[id]).filter(Boolean);
@@ -157,7 +177,7 @@
     const bc = new Map(); secProducts(k).forEach(p => { if (p.brand) bc.set(p.brand, (bc.get(p.brand) || 0) + 1); });
     const brands = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
     const zd = k === "zdravotnictvo", allUrl = zd ? "zdravotnictvo.html#vsetko" : catUrl(k);
-    const brandUrl = b => zd ? `zdravotnictvo.html?b=${encodeURIComponent(b)}#vsetko` : `${catUrl(k)}&b=${encodeURIComponent(b)}`;
+    const brandUrl = b => withQ(zd ? catUrl("zdravotnictvo") : catUrl(k), "b=" + encodeURIComponent(b));
     return `<div class="mega"><div class="mega__in">
       ${cols.map((col, i) => col.length ? `<div>${i === 0 ? `<h4>${esc(s.name)}</h4>` : "<h4>&nbsp;</h4>"}<ul>${i === 0 ? `<li><a class="mega__all" href="${allUrl}"><b>Všetky produkty</b> <small>${secProducts(k).length}</small></a></li>` : ""}${col.map(c =>
         `<li><a href="${catUrl(c)}">${esc(D.cats[c].name)} <small>${D.cats[c].products.length}</small></a></li>`).join("")}</ul></div>` :
@@ -266,7 +286,7 @@
           <div class="nav__i nav__viac" hidden><button class="nav__a" type="button" aria-haspopup="true" aria-expanded="false">Viac${ico("chev", "")}</button><div class="nav__drop" role="menu"></div></div></nav>
         <div class="hdr__tools">
           <label class="search">${ico("search", "")}<input type="search" placeholder="Hľadať produkty, značky…" aria-label="Hľadať" data-search><div class="search__res" data-search-res></div></label>
-          <a class="tool tool--search" href="kategoria.html?c=all" aria-label="Hľadať">${ico("search")}</a>
+          <a class="tool tool--search" href="${catUrl("all")}" aria-label="Hľadať">${ico("search")}</a>
           <a class="tool tool--acc" href="#" aria-label="Môj účet">${ico("user")}</a>
           <a class="tool tool--fav" href="kategoria.html?c=oblubene" aria-label="Obľúbené">${ico("heart")}<span class="tool__badge" data-fav-count hidden>0</span></a>
           <button class="tool tool--cart" data-open-cart aria-label="Košík">${ico("cart")}<span class="tool__badge" data-cart-count>0</span><span class="tool__sum" data-cart-sum>0,00 €</span></button>
@@ -306,7 +326,7 @@
 
   /* mobil: spodná lišta ako v appke */
   function tabbar() {
-    const pg = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
+    const pg = window.DAMI_PAGE || (location.pathname.split("/").pop() || "index.html").replace(".html", "");
     const on = k => k === pg || (k === "index" && pg === "") ? " is-on" : "";
     return `<nav class="tabbar" aria-label="Rýchla navigácia">
       <a class="tabbar__i${on("index")}" href="index.html">${ico("home")}<span>Domov</span></a>
@@ -431,10 +451,10 @@
         const r = search(inp.value).slice(0, 7);
         if (!inp.value.trim()) return res.classList.remove("is-open");
         res.innerHTML = r.length ? r.map(p => `<a href="${prodUrl(p.id)}"><img src="${p.img[0]}" alt=""><span>${esc(p.name)}</span><b>${priceTxt(p)}</b></a>`).join("") +
-          `<a href="kategoria.html?c=all&q=${encodeURIComponent(inp.value)}" style="display:block;text-align:center;font-weight:600;color:var(--red)">Všetky výsledky</a>` : `<div class="search__empty">Nič sme nenašli. Skúste iný výraz alebo nám zavolajte na ${FIRM.phone}.</div>`;
+          `<a href="${withQ(catUrl("all"), "q=" + encodeURIComponent(inp.value))}" style="display:block;text-align:center;font-weight:600;color:var(--red)">Všetky výsledky</a>` : `<div class="search__empty">Nič sme nenašli. Skúste iný výraz alebo nám zavolajte na ${FIRM.phone}.</div>`;
         res.classList.add("is-open");
       });
-      inp.addEventListener("keydown", e => { if (e.key === "Enter") location.href = `kategoria.html?c=all&q=${encodeURIComponent(inp.value)}`; if (e.key === "Escape") { inp.blur(); res.classList.remove("is-open"); } });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") location.href = withQ(catUrl("all"), "q=" + encodeURIComponent(inp.value)); if (e.key === "Escape") { inp.blur(); res.classList.remove("is-open"); } });
       inp.addEventListener("blur", () => setTimeout(() => res.classList.remove("is-open"), 180));
     });
   }
@@ -452,7 +472,7 @@
     else if (t.matches("[data-quick]")) {
       e.preventDefault(); const p = P[t.dataset.quick];
       const logo = t.dataset.logo || "";
-      if (logo || p.sizes.length > 1 || p.colors.length > 1 || p.colors[0]?.vr) { nameImg(t.closest(".pc")); location.href = prodUrl(p.id) + (logo ? "&logo=" + logo : "") + "#vyber"; }
+      if (logo || p.sizes.length > 1 || p.colors.length > 1 || p.colors[0]?.vr) { nameImg(t.closest(".pc")); location.href = (logo ? withQ(prodUrl(p.id), "logo=" + logo) : prodUrl(p.id)) + "#vyber"; }
       else addToCart(p.id, p.sizes[0] || "", p.colors[0]?.n || "", 1, logo);
     }
     else if (t.matches("[data-q]")) { const c = cart(), i = +t.dataset.q; t.dataset.d === "rm" ? setQty(i, 0) : setQty(i, c[i].qty + +t.dataset.d); }
@@ -515,6 +535,6 @@
     syncBadges(); bindSearch(); reveal();
   }
 
-  window.DAMI = { loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, canLogo, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
+  window.DAMI = { CLEAN, catPath, withQ, loadDetail, varOf, linePrice, priceTxt, LOGO_OPT, logoName, canLogo, D, P, FIRM, I, ico, LOGO, script, eur, esc, qp, catUrl, prodUrl, secProducts, catProducts, sectionOf, brandLabel, catLabel, shortName,
     card, header, footer, mount, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs, REVIEWS, HEUREKA, openNow, stars, gBadge, hBadge, reviewsBlock, deliveryDate, leadTime, mountFooter, addToCart, setQty, cart, cartTotal, cartCount, favs, isFav, toggleFav, search, reveal, toast, openCart, syncBadges, renderCart, store, FREE, API, PACKETA_KEY };
 })();

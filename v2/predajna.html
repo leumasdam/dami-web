@@ -23,7 +23,7 @@
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
 <script src="js/packshots.js"></script>
-<script src="js/dami.js?v=1229t"></script>
+<script src="js/dami.js?v=1229u"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -112,7 +112,7 @@
 /* Prejdite sa predajňou: skutočné fotky regálov so štítkami na kategórie a pod každou 4 produkty z tých kategórií */
 (() => {
   const { D, P, ico, esc, eur, prodUrl, catProducts, priceTxt } = DAMI;
-  const url = k => `kategoria.html?c=${k}`;
+  const url = k => DAMI.catUrl(k);
   const ZONES = [
     { img: "predajna-zona-obuv", alt: "Regály s pracovnou a bezpečnostnou obuvou a policami kuchárskych nohavíc v predajni DAMI", tags: [
       ["Bezpečnostná obuv", "s1-s1p-s3-ocelovou-vystuzou", 17, 33], ["Vložky a doplnky", "doplnky-k-obuvi", 51, 26], ["Biela a gastro obuv", "kucharska-obuv", 29, 70],

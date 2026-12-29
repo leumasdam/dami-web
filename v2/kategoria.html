@@ -20,13 +20,13 @@
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
 <script src="js/packshots.js"></script>
-<script src="js/dami.js?v=1229t"></script>
+<script src="js/dami.js?v=1229u"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
 <script>/* zdravotníctvo má jednu stránku s filtrami: staré adresy presmerovať */
 window.DAMI_GOPROD = location.hash === "#produkty";
-(() => { const c = new URLSearchParams(location.search).get("c") || "";
+(() => { const c = window.DAMI_CAT || new URLSearchParams(location.search).get("c") || "";
   if (c === "zdravotnictvo") location.replace("zdravotnictvo.html#vsetko");
   else if (/^zdrav-/.test(c)) location.replace("zdravotnictvo.html?k=" + encodeURIComponent(c) + "#vsetko"); })();</script>
 </head>
@@ -34,7 +34,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
 <script>
   window.CAT = (() => {
     const { D, qp, sectionOf } = DAMI;
-    const c = qp("c") || "all";
+    const c = window.DAMI_CAT || qp("c") || "all";
     const isSec = !!D.sections[c] || Object.values(D.sections).some(s => s.root === c);
     const sec = D.sections[c] ? c : sectionOf(c) || "";
     return { c, sec, isSec: isSec || !D.cats[c] };
@@ -110,7 +110,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   if (q) base = search(q).filter(p => base.includes(p));
   if (c === "all") crumbs.push(["", q ? "Vyhľadávanie" : "Všetky produkty"]);
   if (c === "oblubene") crumbs.push(["", "Obľúbené"]);
-  document.title = `${title} | DAMI pracovné odevy`;
+  if (!window.DAMI_CAT) document.title = `${title} | DAMI pracovné odevy`;
 
   /* ---------- hlavička kategórie: banner s konkrétnou ponukou (ceny z katalógu) ---------- */
   const PROMO = {
@@ -324,14 +324,14 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     writeUrl();
   }
   function writeUrl() {
-    const u = new URLSearchParams(); u.set("c", c); if (q) u.set("q", q);
+    const u = new URLSearchParams(); if (!window.DAMI_CAT) u.set("c", c); if (q) u.set("q", q);
     const def = !isSec && D.cats[c] && st.cats.length === 1 && st.cats[0] === c;
     if (st.cats.length && !def) u.set("k", st.cats.join(","));
     if (st.brands.length) u.set("b", st.brands.join(",")); if (st.sizes.length) u.set("s", st.sizes.join(","));
     if (st.colors.length) u.set("f", st.colors.map(h => h.slice(1)).join(","));
     if (st.min > LO || st.max < HI) u.set("p", `${st.min}-${st.max}`);
     if (st.sort !== "pop") u.set("o", st.sort); if (st.page > 1) u.set("str", st.page);
-    try { history.replaceState(null, "", "?" + u.toString().replace(/%2C/g, ",")); } catch {}
+    try { const s = u.toString().replace(/%2C/g, ","); history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); } catch {}
   }
   const toggle = (arr, v) => { const i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); };
   const refilter = () => { st.page = 1; render(); };

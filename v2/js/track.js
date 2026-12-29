@@ -46,8 +46,8 @@
   document.addEventListener("dami:remove", e => { const it = item(e.detail?.id, { quantity: e.detail?.qty || 1 }); if (it) ev("remove_from_cart", { currency: "EUR", value: it.price * it.quantity, items: [it] }); });
 
   function onReady() {
-    const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
-    if (page === "produkt") { const id = new URLSearchParams(location.search).get("p"); const it = item(id); if (it) ev("view_item", { currency: "EUR", value: it.price, items: [it] }); }
+    const page = window.DAMI_PAGE || (location.pathname.split("/").pop() || "index.html").replace(".html", "");
+    if (page === "produkt") { const id = window.DAMI_PID || new URLSearchParams(location.search).get("p"); const it = item(id); if (it) ev("view_item", { currency: "EUR", value: it.price, items: [it] }); }
     if (page === "kosik") { const items = cartItems(); if (items.length) { ev("view_cart", { currency: "EUR", value: sum(items), items }); ev("begin_checkout", { currency: "EUR", value: sum(items), items }); }
       /* objednávka: košík si pamätáme priebežne, „purchase“ pošleme, keď sa zobrazí poďakovanie */
       let last = items; document.addEventListener("dami:cart", () => { const c = cartItems(); if (c.length) last = c; });

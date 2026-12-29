@@ -17,7 +17,7 @@
 <script src="../data/catalog-vm.js?v=2612152130"></script>
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612152129"></script>
-<script src="js/dami.js?v=1229t"></script>
+<script src="js/dami.js?v=1229u"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -250,7 +250,7 @@
     const p = e.target.closest("[data-sec]");
     if (p) { sec = p.dataset.sec; document.querySelectorAll("[data-sec]").forEach(x => x.classList.toggle("is-on", x === p)); filter(); }
     const t = e.target.closest("[data-b]");
-    if (t) { show(t.dataset.b, true); history.replaceState(null, "", "?b=" + encodeURIComponent(t.dataset.b)); if (innerWidth < 1240) $("[data-feat]").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (t) { show(t.dataset.b, true); history.replaceState(null, "", location.pathname + "?b=" + encodeURIComponent(t.dataset.b)); if (innerWidth < 1240) $("[data-feat]").scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
   $("[data-bq]").addEventListener("input", e => { q = e.target.value; filter(); });
 
