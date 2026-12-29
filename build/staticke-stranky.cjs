@@ -62,9 +62,32 @@ for (const f of fs.readdirSync(V2).filter(f => f.endsWith(".html"))) {
   tpl[name] = links(up(s));
 }
 
+/* ---------- ľahký katalóg pre ostrý web ----------
+   Všetky stránky dostanú jeden súbor data/katalog.js bez popisov, galérií farieb a veľkých fotiek (tie má len produktová stránka
+   priamo v HTML, ostatné si ich dočítajú z data/p/<id>.json). Ceny variantov sú zapísané úsporne (pole podľa p.sizes). */
+const EXTRA = ["desc", "big", "srcUrl", "sizeChart"];
+const extras = {}, lite = [];
+for (const p of D.products) {
+  const x = {}, q = { ...p };
+  for (const k of EXTRA) { if (p[k] != null && !(Array.isArray(p[k]) && !p[k].length)) x[k] = p[k]; delete q[k]; }
+  q.desc = [];
+  const ci = p.colors.map(c => c.img && c.img.length ? c.img : null); if (ci.some(Boolean)) x.ci = ci;
+  q.colors = p.colors.map(c => { const { img, vr, ...r } = c; if (!vr) return r;
+    const vals = Object.values(vr); if (vals.some(v => !v[0])) return { ...r, vr };
+    return { ...r, v: p.sizes.map(sz => vr[sz] ? (vr[sz][1] ? vr[sz][0] : -vr[sz][0]) : null) }; });
+  if (Object.keys(x).length) { q.__x = 1; extras[p.id] = x; }
+  lite.push(q);
+}
+const liteData = { ...Object.fromEntries(Object.entries(D).filter(([k]) => k !== "P" && k !== "products")), products: lite, __v2: false };
+const DECODE = `(function(D){D.products.forEach(function(p){p.colors.forEach(function(c){if(c.v){c.vr={};c.v.forEach(function(x,i){if(x!==null)c.vr[p.sizes[i]]=[Math.abs(x),x>0?1:0]});delete c.v}})})})(window.DAMI_DATA);`;
+const katalogJs = `window.DAMI_DATA=JSON.parse(${JSON.stringify(JSON.stringify(liteData))});${DECODE}\n`;
+const KAT_V = require("crypto").createHash("md5").update(katalogJs).digest("hex").slice(0, 8);
+/* v šablónach nahradí všetky skripty katalógu jedným */
+const oneCatalog = s => s.replace(/<script src="data\/(catalog[a-z-]*|feed-loader|nazvy)\.js[^"]*"><\/script>\r?\n?/g, (m, n) => n === "catalog" ? `<script src="data/katalog.js?v=${KAT_V}"></script>\n` : "");
+
 /* hlavička stránky: titulok, popis, base, kanonická adresa, robots, OG, prepínače pre JS */
 function page(name, { title, desc, url, robots = "index,follow", flags = {}, head = "", body = null, og = {} }) {
-  let s = tpl[name];
+  let s = oneCatalog(tpl[name]);
   const rb = NOINDEX ? "noindex,nofollow" : robots;
   const js = Object.entries({ DAMI_LIVE: 1, DAMI_PAGE: name, ...flags }).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join("");
   const meta = [
@@ -139,7 +162,7 @@ ${t.length ? `<ul>${t.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 ${p.sizes.length ? `<p>Veľkosti: ${esc(p.sizes.join(", "))}</p>` : ""}${cols.length ? `<p>Farby: ${esc(cols.join(", "))}</p>` : ""}
 </div>`;
   return page("produkt", {
-    title, desc, url, flags: { DAMI_PID: p.id }, og: { type: "product", title: p.name, image: imgs[0] },
+    title, desc, url, flags: { DAMI_PID: p.id, ...(extras[p.id] ? { DAMI_FULL: { id: p.id, ...extras[p.id] } } : {}) }, og: { type: "product", title: p.name, image: imgs[0] },
     head: SSR_CSS + (prodLd ? ld(prodLd) : "") + ld(crumbsLd([...cr, [p.name, url]])),
     body: s => s.replace("<main data-page></main>", `<main data-page>${ssr}</main>`),
   });
@@ -191,7 +214,9 @@ for (const f of fs.readdirSync(path.join(OUT, "js")).filter(f => f.endsWith(".js
   const p = path.join(OUT, "js", f); fs.writeFileSync(p, links(up(fs.readFileSync(p, "utf8"))));
 }
 for (const d of ["css", "img", "gen", "p", "social"]) if (fs.existsSync(path.join(ROOT, "assets", d))) copy("assets/" + d, "assets/" + d);
-copy("data", "data", src => !/\.(py|md|csv|txt)$/i.test(src));
+copy("data", "data", src => !/\.(py|md|csv|txt)$/i.test(src) && !/[\\/](catalog[a-z-]*|feed-loader|nazvy)\.js$/.test(src) && !/[\\/]catalog(\.backup)?\.json$/.test(src));
+write("data/katalog.js", katalogJs);
+for (const [id, x] of Object.entries(extras)) write(`data/p/${id}.json`, JSON.stringify(x));
 
 const sitemap = [];
 const add = (u, pr) => sitemap.push([u, pr]);
@@ -313,5 +338,5 @@ nItems = items.length;
 write("feed/google-nakupy.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>DAMI pracovné odevy</title><link>${abs("")}</link><description>Pracovné, gastro a zdravotnícke odevy a obuv</description>\n${items.join("\n")}\n</channel></rss>\n`);
 items = null;
 
-console.log(`feed Google Nákupy: ${nItems} položiek`);
+console.log(`feed Google Nákupy: ${nItems} položiek | katalóg ${(katalogJs.length / 1024).toFixed(0)} kB, doplnky ${Object.keys(extras).length} súborov`);
 console.log(`hotovo → ${path.relative(ROOT, OUT)} | ${prods.length} produktov, ${catKeys.length} kategórií, sitemap ${sitemap.length} adries, presmerovaní ${rules.length}${NOINDEX ? " | NÁHĽAD noindex" : ""}`);

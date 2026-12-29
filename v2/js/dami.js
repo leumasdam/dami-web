@@ -149,7 +149,13 @@
   const linePrice = l => varOf(P[l.id], l.color, l.size)?.[0] ?? P[l.id].price;
   const priceTxt = p => p.price ? (p.priceMax > p.price ? "od " : "") + eur(p.price) : "Cena na dopyt";
   /* podrobnosti produktu z feedu (popis, galéria: malé fotky do náhľadu, veľké do zväčšenia) sa dočítajú až pri potrebe */
-  const loadDetail = p => !p || !p.detail ? Promise.resolve(p) : (p.__det ||= fetch(p.detail).then(r => r.ok ? r.json() : {}).then(d => {
+  /* ostrý web: popis, galérie farieb a veľké fotky nie sú v spoločnom katalógu (p.__x), dočítajú sa z data/p/<id>.json;
+     produktová stránka ich má rovno v HTML (window.DAMI_FULL) */
+  const mergeExtra = (p, x) => { if (!x) return p; if (x.desc) p.desc = x.desc; if (x.big) p.big = x.big.map(fixImg); if (x.srcUrl) p.srcUrl = x.srcUrl; if (x.sizeChart) p.sizeChart = x.sizeChart;
+    if (x.ci) x.ci.forEach((im, i) => { if (im && p.colors[i]) p.colors[i].img = im.map(fixImg); }); delete p.__x; return p; };
+  if (window.DAMI_FULL && P[window.DAMI_FULL.id]) mergeExtra(P[window.DAMI_FULL.id], window.DAMI_FULL);
+  const loadExtra = p => !p || !p.__x ? Promise.resolve(p) : (p.__xp ||= fetch(`data/p/${encodeURIComponent(p.id)}.json`).then(r => r.ok ? r.json() : null).then(x => mergeExtra(p, x)).catch(() => p));
+  const loadDetail = p => !p ? Promise.resolve(p) : p.__x ? loadExtra(p).then(loadDetail) : !p.detail ? Promise.resolve(p) : (p.__det ||= fetch(p.detail).then(r => r.ok ? r.json() : {}).then(d => {
     if (d.t) p.desc = d.t;
     if (d.g && d.g.length) { const all = d.g.map((_, j) => j);
       const own = new Set(Object.values(d.c || {}).flat()), shared = all.filter(j => !own.has(j));   /* d.c: farba -> index fotky alebo zoznam indexov */
