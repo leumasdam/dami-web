@@ -15,6 +15,10 @@ const LIMIT = +arg("--limit", 0);
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const D = katalog(), P = D.P;
+/* vlastné texty k najhľadanejším produktom: titulok, popis pre Google, úvodný odsek, súvisiace produkty */
+const TEXTY_P = JSON.parse(fs.readFileSync(path.join(__dirname, "texty-produktov.json"), "utf8"));
+for (const [id, t] of Object.entries(TEXTY_P)) { const p = P[id]; if (!p) { if (id[0] !== "_") console.warn("texty-produktov: neznámy produkt " + id); continue; }
+  if (t.uvod) p.lead = t.uvod; if (t.suvisiace) p.rel = t.suvisiace.filter(r => P[r]); }
 const SEC_PATH = { gastro: "kucharske-odevy", pracovne: "pracovne-odevy", obuv: "pracovna-obuv", doplnky: "doplnky" };
 const ROOT_SEC = Object.fromEntries(Object.entries(SEC_PATH).map(([k, v]) => [v, k]));
 const STATIC = { index: "", predajna: "predajna/", "pre-firmy": "pre-firmy/", vyroba: "vlastna-vyroba/", znacky: "znacky/", kosik: "kosik/", podmienky: "obchodne-podmienky/", zdravotnictvo: "zdravotnictvo/" };
@@ -65,7 +69,7 @@ for (const f of fs.readdirSync(V2).filter(f => f.endsWith(".html"))) {
 /* ---------- ľahký katalóg pre ostrý web ----------
    Všetky stránky dostanú jeden súbor data/katalog.js bez popisov, galérií farieb a veľkých fotiek (tie má len produktová stránka
    priamo v HTML, ostatné si ich dočítajú z data/p/<id>.json). Ceny variantov sú zapísané úsporne (pole podľa p.sizes). */
-const EXTRA = ["desc", "big", "srcUrl", "sizeChart"];
+const EXTRA = ["desc", "lead", "big", "srcUrl", "sizeChart"];
 const extras = {}, lite = [];
 for (const p of D.products) {
   const x = {}, q = { ...p };
@@ -142,24 +146,27 @@ function productPage(p) {
   const stock = !vrs.length || vrs.some(v => v[1]);
   const priceT = p.price ? (p.priceMax > p.price ? "od " : "") + eur(p.price) : "";
   const brandIn = p.brand && p.name.toLowerCase().includes(p.brand.toLowerCase());
-  const title = `${p.name}${p.brand && !brandIn ? " – " + p.brand : ""} | DAMI pracovné odevy`;
+  const TP = TEXTY_P[p.id];
+  const title = TP?.title || `${p.name}${p.brand && !brandIn ? " – " + p.brand : ""} | DAMI pracovné odevy`;
   const lead = t.slice(0, 2).join(", ").replace(/\.$/, "");
-  const desc = cut([p.name + (priceT ? ` za ${priceT}` : "") + ".", lead ? lead + "." : "", p.sizes.length > 1 ? `Veľkosti ${sizesTxt(p)}.` : "", "Predajňa v Piešťanoch, doprava 3,90 €."].filter(Boolean).join(" "), 158);
+  const desc = TP?.desc ? cut(TP.desc, 160) : cut([p.name + (priceT ? ` za ${priceT}` : "") + ".", lead ? lead + "." : "", p.sizes.length > 1 ? `Veľkosti ${sizesTxt(p)}.` : "", "Predajňa v Piešťanoch, doprava 3,90 €."].filter(Boolean).join(" "), 158);
   const imgs = p.img.slice(0, 5).map(imgAbs);
   const offer = { url: abs(url), priceCurrency: "EUR", availability: stock ? "https://schema.org/InStock" : "https://schema.org/BackOrder", itemCondition: "https://schema.org/NewCondition", seller: SELLER };
   const offers = !p.price ? null : p.priceMax > p.price
     ? { "@type": "AggregateOffer", lowPrice: p.price, highPrice: p.priceMax, offerCount: Math.max(2, vrs.length), ...offer }
     : { "@type": "Offer", price: p.price, ...offer, shippingDetails: SHIP, hasMerchantReturnPolicy: RETURNS };
-  const prodLd = offers && { "@context": "https://schema.org", "@type": "Product", name: p.name, image: imgs, description: cut(t.join(". ") || p.name, 4900),
+  const prodLd = offers && { "@context": "https://schema.org", "@type": "Product", name: p.name, image: imgs, description: cut([p.lead, ...t].filter(Boolean).join(" ").replace(/\s+/g, " ") || p.name, 4900),
     sku: p.code || p.id, ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}), ...(prodCat(p) ? { category: D.cats[prodCat(p)]?.name } : {}),
     ...(cols.length ? { color: cols.slice(0, 10).join(", ") } : {}), ...(p.sizes.length ? { size: sizesTxt(p) } : {}), offers };
   const ssr = `<div class="wrap ssr">
 <nav aria-label="Kde sa nachádzaš">${cr.map(([n, u]) => `<a href="${u || "./"}">${esc(n)}</a>`).join(" › ")}</nav>
 <h1>${esc(p.name)}</h1>
+${p.lead ? `<p>${esc(p.lead)}</p>` : ""}
 ${p.img[0] ? `<img src="${esc(imgPath(p.img[0]))}" alt="${esc(p.name)}" width="600" height="600">` : ""}
 <p>${priceT ? "Cena " + esc(priceT) + " s DPH" : "Cena na dopyt"}${p.brand ? " · " + esc(p.brand) : ""}</p>
 ${t.length ? `<ul>${t.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
 ${p.sizes.length ? `<p>Veľkosti: ${esc(p.sizes.join(", "))}</p>` : ""}${cols.length ? `<p>Farby: ${esc(cols.join(", "))}</p>` : ""}
+${p.rel?.length ? `<p>Súvisiace: ${p.rel.map(r => `<a href="${prodPath(r)}">${esc(P[r].name)}</a>`).join(", ")}</p>` : ""}
 </div>`;
   return page("produkt", {
     title, desc, url, flags: { DAMI_PID: p.id, ...(extras[p.id] ? { DAMI_FULL: { id: p.id, ...extras[p.id] } } : {}) }, og: { type: "product", title: p.name, image: imgs[0] },
@@ -311,7 +318,7 @@ const detailOf = p => { if (!p.detail) return null; const f = path.join(ROOT, p.
 for (const p of D.products) {
   if (!p.price) continue;
   const det = detailOf(p), t = det?.t?.length ? det.t : bullets(p);
-  const descr = cut((t.map(s => s.replace(/[.\s]+$/, "")).join(". ") || p.name).replace(/\s+/g, " "), 4900);
+  const descr = cut(([p.lead, t.map(s => s.replace(/[.\s]+$/, "")).join(". ")].filter(Boolean).join(" ") || p.name).replace(/\s+/g, " "), 4900);
   const type = crumbsOf(p).slice(1).map(c => c[0]).join(" > ");
   const base = imgAbs(p.img[0] || "");
   const colorImgs = c => { const ix = det?.c?.[c.k]; const src = det?.b?.length ? det.b : det?.g || []; return Array.isArray(ix) ? ix.map(i => src[i]).filter(Boolean) : []; };

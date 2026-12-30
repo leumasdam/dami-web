@@ -68,10 +68,11 @@
   });
   const longLine = rest.find(l => l.length > 90);
   const sentences = (longLine || "").match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)?.map(s => s.trim()).filter(s => s && !/^poznámka/i.test(s)) || [];
-  let lead = sentences[0] || "";
-  if (lead.length < 70 && sentences[1]) lead += " " + sentences[1];
+  /* p.lead = vlastný úvodný odsek (build/texty-produktov.json), pôvodné vety ostanú v zozname */
+  let lead = p.lead || sentences[0] || "";
+  if (!p.lead && lead.length < 70 && sentences[1]) lead += " " + sentences[1];
   const shortLines = rest.filter(l => l !== longLine && l.length <= 120 && l.length > 3 && !/^poznámka|^ak by/i.test(l));
-  const bullets = (shortLines.length >= 2 ? shortLines : sentences.slice(lead === sentences[0] ? 1 : 2).filter(s => s.length < 200)).slice(0, 6);
+  const bullets = (shortLines.length >= 2 ? shortLines : sentences.slice(p.lead ? 0 : lead === sentences[0] ? 1 : 2).filter(s => s.length < 200)).slice(0, 6);
   if (!lead) lead = `${p.name} z kategórie ${D.cats[cat]?.name.toLowerCase() || "pracovné odevy"}. Radi ti poradíme s veľkosťou aj výberom a vyskúšať si ho môžeš v našej predajni v Piešťanoch.`;
   const matSpecs = specs.filter(([k, v]) => /materi|zlože|gramáž|podšív|pranie|podošva|stielka/i.test(k) || /%|g\/m/.test(v));
   const matLines = rest.filter(l => /materi|%|g\/m|pran|°C|bavln|polyester|elastan|koža|podrážk|podošv/i.test(l) && l !== longLine && l.length < 200);
@@ -96,6 +97,8 @@
 
   /* hodí sa k tomu: po jednom produkte z ďalších podkategórií tej istej sekcie */
   const fit = []; const seen = new Set([p.id]);
+  /* ručne vybrané súvisiace produkty idú prvé */
+  (p.rel || []).map(id => DAMI.P[id]).forEach(x => { if (x && fit.length < 4 && !seen.has(x.id) && x.price && x.img.length) { fit.push(x); seen.add(x.id); } });
   const okFit = x => !seen.has(x.id) && x.price && x.img.length && !x.cats.includes(cat);
   const subPick = (D.sections[sec]?.subs || []).filter(k => k !== cat).map(k => { const l = catProducts(k).filter(okFit); return l.find(x => p.brand && x.brand === p.brand) || l[0]; }).filter(Boolean);
   /* najprv kúsky tej istej značky (napr. CHEFLINE rondon → CHEFLINE zástera, čiapka) */
