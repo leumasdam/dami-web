@@ -39,7 +39,9 @@ const FIXED = {
   "/cart/": ["kosik/", "stránka"], "/gastro-odevy/": ["kucharske-odevy/", "kategória"], "/muzi/": ["muzi/", "rovnaká"], "/zeny/": ["zeny/", "rovnaká"],
 };
 /* ručne overené náprotivky, kde podobnosť názvu nestačí */
-const MANUAL = { "pracovne-kucharske-nohavicve": "p/pracovne-kucharske-nohavice-cierne/", "bern-2885-sn-s1-esd": "p/vm-2885-s1/", "ponozky": "doplnky-k-obuvi/", "kucharske-nohavice-pepito": "p/kucharske-nohavice-pruzok/" };
+const MANUAL = { "pracovne-kucharske-nohavicve": "p/pracovne-kucharske-nohavice-cierne/", "bern-2885-sn-s1-esd": "p/vm-2885-s1/", "ponozky": "doplnky-k-obuvi/", "kucharske-nohavice-pepito": "p/kucharske-nohavice-pruzok/",
+  /* vypredané papuče Batz: na stránku značky, nie na všetky dámske produkty (hľadajú „batz papuče“) */
+  "amske-slapky-rea-white-mix": "znacka/batz/", "batz-bori-damske-papuce-v-zlatej-mix-farbe": "znacka/batz/", "damske-papuce-elena-black": "znacka/batz/", "damske-slapky-evelin-mix-gray": "znacka/batz/", "damske-slapky-fc02t-white": "znacka/batz/", "damske-slapky-fc04-white": "znacka/batz/", "damske-slapky-fc06-white": "znacka/batz/", "damske-slapky-fc10-white": "znacka/batz/", "damske-slapky-nlk-white-rainbow": "znacka/batz/", "damske-slapky-olga-white": "znacka/batz/" };
 /* obuv sa nesmie presmerovať na odev a naopak */
 const SHOE = /slapk|papuc|sandal|nazuv|obuv|topank|poltop|clog|cizm|gumak|(^|-)[so][1-7]/;
 const sameKind = (slug, p) => SHOE.test(norm(slug)) === (p.sec.includes("obuv") || p.cats.some(c => /obuv|muzi|zeny|gumaky/.test(c)));

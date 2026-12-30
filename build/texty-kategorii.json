@@ -91,6 +91,105 @@
    "Ponúkame značky {znacky}. Ak si nie ste istí triedou alebo veľkosťou, poradíme vám v predajni v Piešťanoch."
   ]
  },
+ "tricka-kosele-polokosele": {
+  "title": "Pracovné polokošele, tričká a košele | DAMI Piešťany",
+  "desc": "Polokošele, tričká a košele do práce, pánske, dámske aj detské, aj reflexné a flanelové. {n} produktov od {od}. Výšivka loga, predajňa Piešťany.",
+  "h2": "Polokošele, tričká a košele do práce",
+  "text": [
+   "Polokošeľa je najjednoduchšia firemná uniforma: vyzerá upravene, dobre sa perie a dá sa na ňu vyšiť logo. Máme pánske, dámske aj detské strihy, s krátkym aj dlhým rukávom, v desiatkach farieb od značiek {znacky}.",
+   "Na cestu a stavbu sú reflexné polokošele a tričká, do dielne a na chladnejšie dni flanelové košele. Pri väčšom odbere pre firmu vám na ne vyšijeme logo."
+  ]
+ },
+ "tricka-polokosele": {
+  "title": "Tričká a polokošele do kuchyne a zdravotníctva | DAMI",
+  "desc": "Tričká, polokošele, tuniky a blúzky do kuchyne, kaviarne a ambulancie. {n} produktov od {od}, značky {znacky}. Predajňa v Piešťanoch.",
+  "h2": "Tričká, tuniky a polokošele do kuchyne a ambulancie",
+  "text": [
+   "Pod zásteru do kaviarne, do výdajne jedál aj do ambulancie: pánske tuniky, dámske kimoná a zdravotnícke blúzy, k tomu bavlnené tričká a polokošele, ktoré vydržia časté pranie.",
+   "Kompletné kuchárske a zdravotnícke oblečenie nájdete v sekciách kuchárske odevy a zdravotníctvo."
+  ]
+ },
+ "capice-siltovky": {
+  "title": "Pracovné čiapky, šiltovky a kuchárske čiapky | DAMI",
+  "desc": "Čiapky a šiltovky do práce: zimné, reflexné, s výstuhou proti nárazu, kuchárske čiapky a klobúčiky. {n} produktov od {od}. Predajňa Piešťany.",
+  "h2": "Čiapky a šiltovky do práce",
+  "text": [
+   "Šiltovka proti slnku, pletená čiapka s fleecom na zimu, reflexná čiapka na cestu alebo šiltovka s plastovou výstuhou, ktorá ochráni hlavu pri drobných nárazoch tam, kde nie je povinná prilba.",
+   "Do kuchyne máme kuchárske čiapky, klobúčiky, lodičky a jednorazové čiapky po 100 kusov."
+  ]
+ },
+ "zimne-bundy": {
+  "title": "Zimné pracovné bundy, pilotky a parky | DAMI Piešťany",
+  "desc": "Zimné pracovné bundy, pilotky, parky a softshellové bundy, aj reflexné HV. {n} modelov od {od}, značky {znacky}. Vyskúšanie v Piešťanoch.",
+  "h2": "Zimné pracovné bundy",
+  "text": [
+   "Na stavbu, do skladu aj za volant: zateplené bundy, klasické pilotky, dlhšie parky a softshellové bundy, ktoré nešuštia a dobre sa v nich hýbe. Reflexné modely s pruhmi sú určené na prácu pri ceste.",
+   "Pred kúpou si bundu radi vyskúšate v predajni v Piešťanoch. Pri väčšom odbere pre firmu na ňu vyšijeme logo."
+  ]
+ },
+ "doplnky-k-obuvi": {
+  "title": "Vložky do topánok, ponožky, šnúrky a krémy | DAMI",
+  "desc": "Doplnky k pracovnej obuvi: vložky a stielky, pracovné a funkčné ponožky, šnúrky, impregnácia a krémy. {n} produktov od {od}.",
+  "h2": "Vložky, ponožky a starostlivosť o obuv",
+  "text": [
+   "Pohodlie v pracovnej obuvi často rozhodne vložka: z pamäťovej peny s oporou klenby, zateplená s hliníkovou fóliou na zimu alebo antistatická ESD. K tomu ponožky do práce, froté, vlnené, bambusové aj coolmaxové, ktoré odvádzajú pot.",
+   "Na kožené topánky máme impregnáciu, krémy a vosky, a náhradné šnúrky ploché, okrúhle aj elastické."
+  ]
+ },
+ "o1-o2-bez-ocelovej-spice": {
+  "title": "Pracovná obuv O1 a O2 bez oceľovej špice | DAMI",
+  "desc": "Pracovná obuv bez oceľovej špice O1 a O2: poltopánky, členkové, sandále aj zimné. {n} modelov od {od}, značky {znacky}. Vyskúšanie v Piešťanoch.",
+  "h2": "Čo znamená O1 a O2",
+  "text": [
+   "Pracovná obuv triedy O nemá ochrannú špicu, je teda ľahšia a pohodlnejšia tam, kde nehrozí pád ťažkého predmetu na nohu. O1 má uzavretú pätu, je antistatická a tlmí nárazy v päte. O2 navyše odoláva prenikaniu vody cez zvršok.",
+   "Tieto triedy stačia do skladu, dielne, obchodu či na údržbu. Ak potrebujete ochrannú špicu, pozrite si bezpečnostnú obuv S1, S1P a S3."
+  ]
+ },
+ "vesty": {
+  "title": "Pracovné vesty: reflexné, zateplené a softshellové | DAMI",
+  "desc": "Pracovné vesty: reflexné výstražné, zateplené, softshellové a fleecové, pánske aj dámske. {n} produktov od {od}. Predajňa v Piešťanoch.",
+  "h2": "Pracovné vesty",
+  "text": [
+   "Vesta drží v teple trup a nechá voľné ruky, preto je obľúbená v sklade, v dielni aj za pultom. Máme zateplené, softshellové aj fleecové vesty v pánskych a dámskych strihoch.",
+   "Reflexné výstražné vesty sú najlacnejšia ochrana pri práci na ceste a hodia sa aj do auta. Na zateplené a softshellové vesty vám pri väčšom odbere vyšijeme logo."
+  ]
+ },
+ "maskacove-odevy": {
+  "title": "Maskáčové pracovné odevy: nohavice, bundy, mikiny | DAMI",
+  "desc": "Maskáčové nohavice, bundy, mikiny, tričká a kraťasy do práce, na chatu aj do lesa. {n} produktov od {od}. Predajňa v Piešťanoch.",
+  "h2": "Maskáčové oblečenie do práce aj do prírody",
+  "text": [
+   "Maskáčové montérky a bundy sú odolné ako bežné pracovné oblečenie a hodia sa do lesa, na poľovačku, na chatu aj do záhrady. Máme nohavice aj s odopínacími nohavicami, softshellové bundy, mikiny, tričká a kraťasy.",
+   "Veľa modelov je v sérii, takže si poskladáte celý komplet v rovnakom vzore."
+  ]
+ },
+ "ochranne-pomocky": {
+  "title": "Ochranné pomôcky: okuliare, prilby, chrániče sluchu | DAMI",
+  "desc": "Ochranné okuliare, prilby, chrániče sluchu, rúška, jednorazové obleky a návleky. {n} produktov od {od}. Predajňa v Piešťanoch.",
+  "h2": "Ochranné pomôcky",
+  "text": [
+   "Číre ochranné okuliare do dielne, prilby na stavbu, ušné zátky, chrániče kolien, jednorazové rúška, obleky a návleky na ruky. Pri okuliaroch hľadajte označenie AF (nerosia sa) a AS (odolné proti poškriabaniu).",
+   "Ak neviete, akú ochranu predpisuje vaša práca, poradíme vám v predajni v Piešťanoch."
+  ]
+ },
+ "mikiny": {
+  "title": "Pracovné mikiny a fleecové mikiny | DAMI Piešťany",
+  "desc": "Pracovné mikiny, fleecové a softshellové, s kapucňou aj bez, reflexné HV. {n} produktov od {od}, značky {znacky}. Výšivka loga, Piešťany.",
+  "h2": "Pracovné mikiny",
+  "text": [
+   "Mikina je najčastejšia vrstva pod pracovnú bundu aj samostatne na chladnejšie dni. Máme bavlnené mikiny, teplé fleecové, mikiny s kapucňou aj na zips a reflexné modely na prácu pri ceste, v pánskych, dámskych aj detských veľkostiach.",
+   "Mikiny sú obľúbené aj ako firemné oblečenie, logo vám na ne vyšijeme."
+  ]
+ },
+ "gumaky": {
+  "title": "Gumáky a pracovné čižmy, aj bezpečnostné S5 | DAMI",
+  "desc": "Gumáky a pracovné čižmy: nízke, vysoké, zateplené, prsačky aj bezpečnostné S4 a S5 so špicou. {n} produktov od {od}. Predajňa Piešťany.",
+  "h2": "Gumáky a pracovné čižmy",
+  "text": [
+   "Do záhrady, na farmu, do potravinárskej výroby aj na stavbu: nízke a vysoké gumáky, zateplené čižmy s filcovou vložkou na zimu a prsačky do vody.",
+   "Bezpečnostné čižmy S4 a S5 majú ochrannú špicu, S5 navyše podošvu odolnú proti prepichnutiu. SRC znamená protišmykovú podošvu, FO odolnosť voči olejom a CI izoláciu proti chladu."
+  ]
+ },
  "_znacky": {
   "Batz": {
    "title": "Batz papuče a šľapky – dámske aj pánske | DAMI Piešťany",
