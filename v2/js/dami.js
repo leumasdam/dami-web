@@ -30,7 +30,7 @@
 
   const FIRM = {
     name: "DAMI pracovné odevy", legal: "Adriána Piknová - DAMI", ico: "40 749 797",
-    street: "Gaštanová 6396", city: "921 01 Piešťany",
+    place: "Budova Úspora", street: "Gaštanová 6396", city: "921 01 Piešťany",
     phone: "0902 482 244", phone2: "0911 263 250", mail: "damiobchod@gmail.com",
     hours: [["Po – Pi", "9:30 – 17:00"], ["So", "9:00 – 12:00"], ["Ne", "Zatvorené"]],
     map: "https://www.google.com/maps/search/?api=1&query=Ga%C5%A1tanov%C3%A1+6396+Pie%C5%A1%C5%A5any",
@@ -314,7 +314,7 @@
         ${col("Produkty", [[catUrl("gastro"), "Gastro"], ["zdravotnictvo.html", "Zdravotníctvo"], [catUrl("pracovne"), "Pracovné odevy"], [catUrl("obuv"), "Obuv"], [catUrl("doplnky"), "Doplnky"]])}
         ${col("Pre zákazníkov", [["pre-firmy.html", "Pre firmy"], ["predajna.html", "Predajňa"], ["podmienky.html#doprava", "Doprava a platba"], ["podmienky.html#vratenie", "Vrátenie a reklamácia"], ["podmienky.html", "Obchodné podmienky"], ["predajna.html#kontakt", "Kontakt"]])}
         <div class="ftr__col"><h5>Predajňa Piešťany</h5><div class="ftr__contact">
-          <div>${ico("pin")}<span>${FIRM.street}, Piešťany</span></div><div>${ico("clock")}<span>Po–Pi 9:30–17:00 · So 9:00–12:00</span></div>
+          <div>${ico("pin")}<span>${FIRM.street}, Piešťany (Úspora)</span></div><div>${ico("clock")}<span>Po–Pi 9:30–17:00 · So 9:00–12:00</span></div>
           <div>${ico("phone")}<a href="tel:${FIRM.phone.replace(/\s/g, "")}">${FIRM.phone}</a></div></div></div>
       </div>
       <div class="ftr__trust">${gBadge("gbadge--dark")}${hBadge("hbadge--dark")}</div>

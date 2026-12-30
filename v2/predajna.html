@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pracovné odevy Piešťany – predajňa DAMI, Gaštanová 6396</title>
-<meta name="description" content="Pracovné odevy, pracovná a bezpečnostná obuv, gastro a zdravotnícke oblečenie v Piešťanoch. Predajňa DAMI na Gaštanovej 6396, Po–Pi 9:30–17:00, So 9:00–12:00. Vyskúšate si veľkosť, poradíme.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"DAMI pracovné odevy","description":"Predajňa pracovných odevov, pracovnej a bezpečnostnej obuvi, gastro a zdravotníckeho oblečenia v Piešťanoch.","telephone":"+421902482244","email":"damiobchod@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Gaštanová 6396","postalCode":"921 01","addressLocality":"Piešťany","addressCountry":"SK"},"geo":{"@type":"GeoCoordinates","latitude":48.5862924,"longitude":17.8173406},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"42"},"areaServed":["Piešťany","Hlohovec","Nové Mesto nad Váhom","Vrbové","Trnava"]}</script>
+<title>Pracovné odevy Piešťany – predajňa DAMI v Úspore, Gaštanová 6396</title>
+<meta name="description" content="Pracovné odevy, pracovná a bezpečnostná obuv, gastro a zdravotnícke oblečenie v Piešťanoch. Predajňa DAMI v budove Úspora na Gaštanovej 6396, Po–Pi 9:30–17:00, So 9:00–12:00. Vyskúšate si veľkosť, poradíme.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"DAMI pracovné odevy","description":"Predajňa pracovných odevov, pracovnej a bezpečnostnej obuvi, gastro a zdravotníckeho oblečenia v Piešťanoch.","telephone":"+421902482244","email":"damiobchod@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Gaštanová 6396","postalCode":"921 01","addressLocality":"Piešťany","addressCountry":"SK"},"containedInPlace":{"@type":"Place","name":"Úspora","address":"Gaštanová 6396, 921 01 Piešťany"},"geo":{"@type":"GeoCoordinates","latitude":48.5862924,"longitude":17.8173406},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"42"},"areaServed":["Piešťany","Hlohovec","Nové Mesto nad Váhom","Vrbové","Trnava"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
@@ -58,7 +58,7 @@
   <section class="wrap sub-sec pr-seo">
     <h2 class="h2x">Pracovné odevy v Piešťanoch</h2>
     <div class="pr-seo__txt">
-      <p>V predajni DAMI na Gaštanovej ulici v Piešťanoch nájdete pracovné odevy, pracovnú a bezpečnostnú obuv, rukavice a ochranné pomôcky, kuchárske a čašnícke oblečenie aj zdravotnícke súpravy. Väčšinu tovaru si môžete hneď vyskúšať a zobrať so sebou.</p>
+      <p>V predajni DAMI v budove Úspora na Gaštanovej ulici v Piešťanoch nájdete pracovné odevy, pracovnú a bezpečnostnú obuv, rukavice a ochranné pomôcky, kuchárske a čašnícke oblečenie aj zdravotnícke súpravy. Väčšinu tovaru si môžete hneď vyskúšať a zobrať so sebou.</p>
       <p>Predávame značky CXS, ČERVA, MALFINI, ARDON, VM Footwear, Giblors a ďalšie. Kuchárske nohavice a zástery šijeme aj sami a nohavice vám skrátime v rámci ceny.</p>
       <p>Firmám pripravíme ponuku na viac kusov a na oblečenie dáme logo potlačou alebo výšivkou. Oblečieme reštauráciu, ambulanciu, stavbu aj výrobu v Piešťanoch, Hlohovci, Novom Meste nad Váhom a okolí.</p>
       <p>Čo nemáme v predajni, objednáme od dodávateľa. Objednať si môžete aj cez e-shop a vyzdvihnúť si to u nás zadarmo.</p>
@@ -77,7 +77,7 @@
   $("[data-info]").innerHTML = `
     <h2>Kontakt</h2>
     <dl class="pr-dl">
-      <dt>Adresa</dt><dd>${FIRM.street}<br>${FIRM.city}</dd>
+      <dt>Adresa</dt><dd>${FIRM.place}<br>${FIRM.street}<br>${FIRM.city}</dd>
       <dt>Otvorené</dt><dd><table class="pr-hours"><tbody>${FIRM.hours.map(([d, h]) => `<tr><th scope="row">${days[d] || d}</th><td>${h === "Zatvorené" ? "zatvorené" : h}</td></tr>`).join("")}</tbody></table></dd>
       <dt>Telefón</dt><dd class="pr-tel"><a href="tel:${tel(FIRM.phone)}">${FIRM.phone}</a><a href="tel:${tel(FIRM.phone2)}">${FIRM.phone2}</a></dd>
       <dt>E-mail</dt><dd><a href="mailto:${FIRM.mail}">${FIRM.mail}</a></dd>
@@ -103,7 +103,7 @@
     crumbs: [["index.html", "Domov"], ["", "Predajňa"]], eye: "Predajňa Piešťany",
     h1: "Pracovné odevy v Piešťanoch. Príďte si to vyskúšať.",
     extra: `<p class="hv-b__live${st.open ? " is-open" : ""}">${st.text}</p>
-      <p class="hv-b__addr">${FIRM.street}, Piešťany<br>Po–Pi 9:30–17:00 · So 9:00–12:00</p>`,
+      <p class="hv-b__addr">${FIRM.place}, ${FIRM.street}, Piešťany<br>Po–Pi 9:30–17:00 · So 9:00–12:00</p>`,
     btns: [[FIRM.map, "Navigovať"], ["tel:" + tel, "Zavolať", "ghost"]],
     trust: [`<a href="${REVIEWS.url}" target="_blank" rel="noopener">★ 4,7 · 42 hodnotení na Google</a>`],
     photo: "img/predajna-ext-hd.webp", pos: "50% 60%", alt: "Predajňa DAMI pracovné odevy a obuv na Gaštanovej 6396 v Piešťanoch" });
