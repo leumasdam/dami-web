@@ -339,7 +339,17 @@ write("_redirects", rules.filter(r => !r.source.includes("(")).map(r => `${r.sou
    odkaz ?farba=<poradie>&vel=<veľkosť> na stránke rovno vyberie variant, takže cena na stránke sedí s feedom */
 const x = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const gid = s => s.length <= 50 ? s : s.slice(0, 41) + "-" + require("crypto").createHash("md5").update(s).digest("hex").slice(0, 8);
-let items = [], nItems = 0;
+/* EAN (gtin) zo surových feedov dodávateľov: python tools/ean_mapa.py → tools/raw/google/ean.json (súkromné, mimo repa) */
+const EAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "tools/raw/google/ean.json"), "utf8")); } catch { console.warn("feed: chýba tools/raw/google/ean.json (python tools/ean_mapa.py), feed bude bez EAN"); return {}; } })();
+const eanPlatny = e => { if (!/^(\d{8}|\d{12,14})$/.test(e || "")) return false; const d = [...e].map(Number).reverse(); /* kontrolná číslica GS1 */
+  return (10 - d.slice(1).reduce((a, v, i) => a + v * (i % 2 ? 1 : 3), 0) % 10) % 10 === d[0]; };
+const eanOf = (p, c, sz) => { const e = eanRaw(p, c, sz); return eanPlatny(e) ? e : undefined; };
+const eanRaw = (p, c, sz) => { const code = String(p.code || ""), s = sz || "uni";
+  if (p.src === "malfini") return EAN[["malfini", code, (c?.n || "").trim().toLowerCase(), s].join("|")];
+  if (p.src === "vm") return EAN[["vm", code.toLowerCase(), "", s].join("|")];
+  if (p.src === "cerva") return EAN[["cerva", code.slice(0, 8), c?.k || "", s].join("|")];
+  if (p.src === "canis") return EAN[["canis", code.slice(0, 8), c?.k || code.slice(9, 12), s].join("|")]; };
+let items = [], nItems = 0, nEan = 0; const eanUse = [];
 const detailOf = p => { if (!p.detail) return null; const f = path.join(ROOT, p.detail.replace(/^\.\.\//, "")); try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
 for (const p of D.products) {
   if (!p.price) continue;
@@ -362,14 +372,17 @@ for (const p of D.products) {
 <g:title>${x(title)}</g:title><g:description>${x(descr)}</g:description><g:link>${x(abs(prodPath(p.id)) + (q ? "?" + q : ""))}</g:link>
 <g:image_link>${x(img)}</g:image_link>${(imgs.length ? imgs.slice(1, 6) : p.img.slice(1, 6).map(imgAbs)).map(i => `<g:additional_image_link>${x(i)}</g:additional_image_link>`).join("")}
 <g:availability>${v.stock ? "in_stock" : "out_of_stock"}</g:availability><g:price>${v.price.toFixed(2)} EUR</g:price><g:condition>new</g:condition>
-${p.brand ? `<g:brand>${x(p.brand)}</g:brand>` : `<g:brand>DAMI</g:brand>`}${p.code ? `<g:mpn>${x(p.code)}</g:mpn>` : "<g:identifier_exists>no</g:identifier_exists>"}
+${p.brand ? `<g:brand>${x(p.brand)}</g:brand>` : `<g:brand>DAMI</g:brand>`}${(() => { const e = eanOf(p, v.c, v.sz); if (e) eanUse.push(e); return e ? `<g:gtin>${e}</g:gtin>` : ""; })()}${p.code ? `<g:mpn>${x(p.code)}</g:mpn>` : ""}${!p.code && !eanOf(p, v.c, v.sz) ? "<g:identifier_exists>no</g:identifier_exists>" : ""}
 ${cn ? `<g:color>${x(cn)}</g:color>` : ""}${v.sz && v.sz !== "uni" ? `<g:size>${x(v.sz)}</g:size>` : ""}${type ? `<g:product_type>${x(type)}</g:product_type>` : ""}
 <g:shipping><g:country>SK</g:country><g:price>3.90 EUR</g:price></g:shipping></item>`);
   }
 }
+/* rovnaký EAN pri viacerých variantoch (chyba v dátach dodávateľa) Google zamietne – vtedy ho nedáme nikde */
+const eanN = {}; eanUse.forEach(e => eanN[e] = (eanN[e] || 0) + 1);
+items = items.map(it => it.replace(/<g:gtin>(\d+)<\/g:gtin>/, (m, e) => eanN[e] > 1 ? "" : (nEan++, m)));
 nItems = items.length;
 write("feed/google-nakupy.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>DAMI pracovné odevy</title><link>${abs("")}</link><description>Pracovné, gastro a zdravotnícke odevy a obuv</description>\n${items.join("\n")}\n</channel></rss>\n`);
 items = null;
 
-console.log(`feed Google Nákupy: ${nItems} položiek | katalóg ${(katalogJs.length / 1024).toFixed(0)} kB, doplnky ${Object.keys(extras).length} súborov`);
+console.log(`feed Google Nákupy: ${nItems} položiek, s EAN ${nEan} | katalóg ${(katalogJs.length / 1024).toFixed(0)} kB, doplnky ${Object.keys(extras).length} súborov`);
 console.log(`hotovo → ${path.relative(ROOT, OUT)} | ${prods.length} produktov, ${catKeys.length} kategórií, sitemap ${sitemap.length} adries, presmerovaní ${rules.length}${NOINDEX ? " | NÁHĽAD noindex" : ""}`);
