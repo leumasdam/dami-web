@@ -140,14 +140,40 @@ function crumbsOf(p) {
 const sizesTxt = p => p.sizes.length > 6 ? `${p.sizes[0]} – ${p.sizes[p.sizes.length - 1]}` : p.sizes.join(", ");
 const colorsOf = p => p.colors.map(c => c.n).filter(Boolean);
 
+/* automatický titulok: ak názov neobsahuje typ produktu, doplní ho podľa kategórie (Google aj človek hneď vie, čo to je);
+   rozpíše najčastejšie skratky z názvov dodávateľov; koncovka „| DAMI pracovné odevy“ len ak sa zmestí */
+const TYP = { /* len kategórie, kde názvy dodávateľov často nemajú typ (kódy 3M, Ansell, JSP, Sundström…); pri oblečení by typ z kategórie klamal */
+  "rukavice": [/rukav/i, "pracovné rukavice"], "s1-s1p-s3-ocelovou-vystuzou": [/bezpečn/i, "bezpečnostná obuv"],
+  "o1-o2-bez-ocelovej-spice": [/pracovn|bezpečn/i, "pracovná obuv"], "ochrana-dychania": [/respir|mask|filt|dýcha|dýchan/i, "ochrana dýchania"],
+  "ochrana-oci": [/okuliar|okular|štít|zorník|kukl/i, "ochrana očí"], "ochrana-sluchu": [/sluch|slúch|zátk|chránič/i, "ochrana sluchu"],
+  "ochrana-hlavy": [/prilb|čiap|šilt|kukl/i, "ochrana hlavy"], "praca-vo-vyskach": [/pád|postroj|lanyard|lano|karabín|výšk/i, "práca vo výškach"],
+  "kombinezy": [/kombin|overal/i, "kombinéza"],
+};
+/* názov už hovorí, čo to je → typ z kategórie nepridávať (kategórie dodávateľov nie sú vždy presné) */
+const OBUV_SLOVO = /obuv|topán|poltop|členk|sandál|šľap|šlap|papuč|čižm|mokasín/i;
+const TYP_SLOVO = new RegExp(OBUV_SLOVO.source + "|rukav|rukávn|gumák|nohav|teplák|šortk|kraťas|montérk|monterk|overal|kombin|bund|pilotk|parka|blúz|plášť|vest|mikin|trič|triko|košeľ|tielk|spodk|trenír|boxer|ponož|čiap|šilt|šatk|klob|kukl|prilb|okuliar|štít|zorník|mask|respir|filt|slúch|sluch|zátk|postroj|lano|lanyard|karabín|zácht|zástera|pončo|nákoleník|chránič|traky|opasok|vložk|návlek", "i");
+const SKRATKY = [[/\bresp\.\s*(?=FFP)/gi, "respirátor "], [/\bokul\.\s*/gi, "okuliare "], [/\bruk\.\s*/gi, "rukavice "], [/\brukavcie\b/gi, "rukavice"], [/\bpoltop\.(?=\s|$)/gi, "poltopánka"], [/\bholeň\.\s*obuv/gi, "holeňová obuv"],
+  [/\bslúch\.(?=\s|$)/gi, "slúchadlá"], [/\bokular\.\s*/gi, "okuliare "], [/\bnáprs\.\s*nohavice/gi, "nohavice s náprsenkou"], [/\bvložky do top\./gi, "vložky do topánok"]];
+function autoTitle(p) {
+  let n = p.name.replace(/\s+/g, " ").trim();
+  for (const [re, to] of SKRATKY) n = n.replace(re, to);
+  n = n.replace(/\s+/g, " ").trim();
+  const c = prodCat(p), T = TYP[c], parts = [n];
+  const obuvKat = c === "s1-s1p-s3-ocelovou-vystuzou" || c === "o1-o2-bez-ocelovej-spice";
+  if (T && !T[0].test(n) && (!TYP_SLOVO.test(n) || (obuvKat && OBUV_SLOVO.test(n)))) parts.push(T[1]);
+  const brandIn = p.brand && n.toLowerCase().includes(p.brand.toLowerCase());
+  const base = parts.join(" – ");
+  const withBrand = p.brand && !brandIn && (base + " – " + p.brand + " | DAMI").length <= 62 ? base + " – " + p.brand : base;
+  return withBrand + ((withBrand + " | DAMI pracovné odevy").length <= 62 ? " | DAMI pracovné odevy" : " | DAMI");
+}
+
 function productPage(p) {
   const url = prodPath(p.id), t = bullets(p), cr = crumbsOf(p), cols = colorsOf(p);
   const vrs = p.colors.flatMap(c => Object.values(c.vr || {}));
   const stock = !vrs.length || vrs.some(v => v[1]);
   const priceT = p.price ? (p.priceMax > p.price ? "od " : "") + eur(p.price) : "";
-  const brandIn = p.brand && p.name.toLowerCase().includes(p.brand.toLowerCase());
   const TP = TEXTY_P[p.id];
-  const title = TP?.title || `${p.name}${p.brand && !brandIn ? " – " + p.brand : ""} | DAMI pracovné odevy`;
+  const title = TP?.title || autoTitle(p);
   const lead = t.slice(0, 2).join(", ").replace(/\.$/, "");
   const desc = TP?.desc ? cut(TP.desc, 160) : cut([p.name + (priceT ? ` za ${priceT}` : "") + ".", lead ? lead + "." : "", p.sizes.length > 1 ? `Veľkosti ${sizesTxt(p)}.` : "", "Predajňa v Piešťanoch, doprava 3,90 €."].filter(Boolean).join(" "), 158);
   const imgs = p.img.slice(0, 5).map(imgAbs);
