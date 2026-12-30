@@ -4,168 +4,512 @@
   "title": "Dámske biele nohavice na gumu, 100 % bavlna | DAMI",
   "desc": "Dámske biele nohavice na gumu s bočným zapínaním, 100 % bavlna, pranie na 60 °C. Veľkosti 38 – 62, skrátenie v cene. Predajňa v Piešťanoch.",
   "uvod": "Biele dámske nohavice na gumu do kuchyne, ambulancie aj potravinárskej výroby. Guma je v zadnej časti pása, zapínajú sa bokom na gombíky a majú pútka na opasok. Bavlnený materiál Triton (245 g/m²) znesie pranie na 60 °C. Strih je na výšku okolo 180 cm, kratšie nohavice vám skrátime v rámci ceny.",
-  "suvisiace": ["kucharske-nohavice-biele", "zastera-do-pasa-biela", "zastera-na-krk-biela-kratka", "klobucik-classic-304"]
+  "suvisiace": [
+   "kucharske-nohavice-biele",
+   "zastera-do-pasa-biela",
+   "zastera-na-krk-biela-kratka",
+   "klobucik-classic-304"
+  ]
  },
  "kucharske-nohavice-biele": {
   "title": "Biele nohavice na gumu, pánske, 100 % bavlna | DAMI",
   "desc": "Biele pánske nohavice na gumu do kuchyne a zdravotníctva. 100 % bavlna, pranie na 60 °C, veľkosti 42 – 58, skrátenie v cene. Predajňa v Piešťanoch.",
   "uvod": "Biele nohavice na gumu v pánskom strihu, vhodné do kuchyne, zdravotníctva aj potravinárstva. Vpredu sa zapínajú na gombík, vzadu majú gumu a pútka na opasok. Bavlnený materiál Triton (245 g/m²) sa perie na 60 °C. Dámsky strih nájdete pod názvom dámske biele nohavice na gumu.",
-  "suvisiace": ["damske-nohavice-na-gumu", "pracovne-kucharske-nohavice-cierne", "zastera-do-pasa-biela", "zastera-na-krk-biela-kratka"]
+  "suvisiace": [
+   "damske-nohavice-na-gumu",
+   "pracovne-kucharske-nohavice-cierne",
+   "zastera-do-pasa-biela",
+   "zastera-na-krk-biela-kratka"
+  ]
  },
  "malfini-120": {
   "title": "Dámske tričko City 120, 100 % bavlna, 22 farieb | DAMI",
   "desc": "Dámske tričko MALFINI City 120 zo 100 % bavlny (150 g/m²), veľkosti XS – 3XL, 22 farieb. Na tričká dáme logo potlačou. Predajňa v Piešťanoch.",
   "uvod": "Dámske tričko City od MALFINI s voľnejším strihom a kratšími rukávmi, ušité zo 100 % bavlny s gramážou 150 g/m². Hodí sa ako pracovné tričko do obchodu, kaviarne či na recepciu. Je v 22 farbách a vo veľkostiach XS až 3XL, firmám naň dáme logo potlačou.",
-  "suvisiace": ["canis-1610-001", "malfini-414", "malfini-528"]
+  "suvisiace": [
+   "canis-1610-001",
+   "malfini-414",
+   "malfini-528"
+  ]
  },
  "prirucnik": {
   "title": "Príručník cez ruku, 100 % bavlna, 40×40 a 60×40 cm | DAMI",
   "desc": "Bavlnený príručník pre čašníkov a kuchárov, rozmery 40×40 cm a 60×40 cm, pranie na 60 °C. Za 2,90 €, predajňa v Piešťanoch.",
   "uvod": "Príručník je bavlnená utierka, ktorú čašník nosí prehodenú cez ruku a kuchár za zásterou. Je z kepru (100 % bavlna, 190 g/m²) a perie sa na 60 °C. Vyberiete si rozmer 40×40 cm alebo 60×40 cm.",
-  "suvisiace": ["zastera-do-pasa-cierna", "zastera-do-pasa-biela", "zastera-na-krk-biela-kratka"]
+  "suvisiace": [
+   "zastera-do-pasa-cierna",
+   "zastera-do-pasa-biela",
+   "zastera-na-krk-biela-kratka"
+  ]
  },
  "desman": {
   "title": "Monterky do pása URBAN+, strečové, s Cordurou | DAMI",
   "desc": "Pevné monterky do pása URBAN+ zo strečového kanvasu (270 g/m²), kolená s Cordurou a vreckom na nákolenníky. Veľkosti 46 – 68. Predajňa v Piešťanoch.",
   "uvod": "Monterky do pása URBAN+ sú z pevného kanvasu s prímesou strečového vlákna, takže sa v nich dobre kľačí aj chodí po rebríku. Kolená sú zdvojené Cordurou a majú vrecko na nákolenníky, namáhané švy sú trojito prešité. Oproti staršej kolekcii URBAN majú vetracie otvory na zips a vodoodpudivú úpravu. Strih je na výšku 176 až 182 cm.",
-  "suvisiace": ["luxy-robin-monterky-na-traky", "canis-1030-016", "maskacove-nohavice-camo"]
+  "suvisiace": [
+   "luxy-robin-monterky-na-traky",
+   "canis-1030-016",
+   "maskacove-nohavice-camo"
+  ]
  },
  "kucharske-nohavice-pruzok": {
   "title": "Kuchárske nohavice pepito na gumu, 100 % bavlna | DAMI",
   "desc": "Prúžkované kuchárske nohavice pepito na gumu, ľahká bavlna 170 g/m², pranie na 60 °C. Skrátenie v cene, predajňa v Piešťanoch.",
   "uvod": "Klasické kuchárske nohavice s jemným čierno-bielym vzorom pepito, na ktorom nie sú škvrny tak vidno ako na bielej. Majú gumu v páse, zapínanie na gombík a sú z ľahkej bavlny ZEBRA (170 g/m²), v ktorej sa pri sporáku menej potíte. Skrátime ich v rámci ceny.",
-  "suvisiace": ["kucharske-nohavice-predlzene-pruzok", "kucharske-pruzkovane-nohavice-ivan-giblors", "pracovne-kucharske-nohavice-cierne", "zastera-do-pasa-pepito-siroka"]
+  "suvisiace": [
+   "kucharske-nohavice-predlzene-pruzok",
+   "kucharske-pruzkovane-nohavice-ivan-giblors",
+   "pracovne-kucharske-nohavice-cierne",
+   "zastera-do-pasa-pepito-siroka"
+  ]
  },
  "pracovne-kucharske-nohavice-cierne": {
   "title": "Čierne kuchárske nohavice na gumu, 100 % bavlna | DAMI",
   "desc": "Čierne pánske kuchárske nohavice na gumu, bavlna 200 g/m², pranie na 60 °C, veľkosti 44 – 64. Skrátenie v cene, predajňa v Piešťanoch.",
   "uvod": "Čierne kuchárske nohavice na gumu s pútkami na opasok a zapínaním na gombík. Materiál Zephyr (100 % bavlna, 200 g/m²) je ľahký a vzdušný a znesie pranie na 60 °C. Sú na výšku okolo 180 cm, pre vyšších máme predĺženú verziu.",
-  "suvisiace": ["kucharske-nohavice-predlzene-cierne", "kucharske-nohavice-pruzok", "zastera-do-pasa-cierna", "d"]
+  "suvisiace": [
+   "kucharske-nohavice-predlzene-cierne",
+   "kucharske-nohavice-pruzok",
+   "zastera-do-pasa-cierna",
+   "d"
+  ]
  },
  "zastera-na-krk-biela-kratka": {
   "title": "Biela zástera na krk, bavlna, 75×70 cm | DAMI",
   "desc": "Biela bavlnená zástera na krk, 75×70 cm, Triton 245 g/m², pranie na 60 °C. Pre kuchárov aj domácu kuchyňu. Predajňa v Piešťanoch.",
   "uvod": "Biela zástera na krk s rozmermi 75×70 cm, ktorá zakryje hruď aj stehná. Je z pevnej bavlny Triton (245 g/m²) a perie sa na 60 °C, takže zvládne kuchyňu, mäsiarstvo aj domáce varenie. Ak chcete dlhšiu, vyberte si dlhú verziu.",
-  "suvisiace": ["zastera-na-krk-biela-dlha", "zastera-do-pasa-biela", "zastera-na-krk-pepito-kratka", "prirucnik"]
+  "suvisiace": [
+   "zastera-na-krk-biela-dlha",
+   "zastera-do-pasa-biela",
+   "zastera-na-krk-pepito-kratka",
+   "prirucnik"
+  ]
  },
  "klobucik-classic-304": {
   "title": "Klobúčik CLASSIC, bavlna, 5 farieb, za 4,90 € | DAMI",
   "desc": "Bavlnený klobúčik CLASSIC s vetracími otvormi a potiacou páskou, obvod 61 cm, 5 farieb. Na leto do záhrady aj do práce. Predajňa v Piešťanoch.",
   "uvod": "Ľahký klobúčik z brúseného kepru (100 % bavlna) s obšitými vetracími otvormi a potiacou páskou vo vnútri. Má obvod 61 cm a je v čiernej, bielej, žltej, zelenej a červenej farbe. Chráni pred slnkom pri práci vonku aj na záhrade.",
-  "suvisiace": ["canis-1820-002", "canis-1610-001", "canis-1820-133"]
+  "suvisiace": [
+   "canis-1820-002",
+   "canis-1610-001",
+   "canis-1820-133"
+  ]
  },
  "damske-slapky-zenna-carnival": {
   "title": "Batz Zenna – dámske letné papuče s kvetmi | DAMI",
   "desc": "Dámske letné papuče Batz Zenna s kvetinovým vzorom, ohybnou podrážkou a anatomickou stielkou. Veľkosti 36 – 41. Batz papuče v predajni v Piešťanoch.",
   "uvod": "Batz Zenna sú letné dámske papuče s kvetinovým vzorom a dvoma nastaviteľnými remienkami so striebornými prackami. Ľahká ohybná podrážka a anatomická stielka sa hodia na celý deň na nohách. Batz papuče si môžete vyskúšať v predajni v Piešťanoch, aby ste trafili veľkosť aj šírku.",
-  "suvisiace": ["festivalove-damske-papuce-batz-zamira", "damske-slapky-zenna-black", "damske-slapky-zorka-white", "batz-zeno-panske-papuce-cierne"]
+  "suvisiace": [
+   "festivalove-damske-papuce-batz-zamira",
+   "damske-slapky-zenna-black",
+   "damske-slapky-zorka-white",
+   "batz-zeno-panske-papuce-cierne"
+  ]
  },
  "canis-1030-016": {
   "title": "Tenké monterky na traky CXS PHOENIX CRONOS | DAMI",
   "desc": "Tenké monterky na traky CXS PHOENIX CRONOS, 190 g/m², na leto. Veľkosti 46 – 68, 4 farby, za 17,92 €. Predajňa v Piešťanoch.",
   "uvod": "Ľahké monterky na traky CXS PHOENIX CRONOS z materiálu s gramážou 190 g/m², v ktorom nie je v lete také teplo ako v hrubých monterkách. Sú zo zmesi polyesteru a bavlny (65/35) a nohavice sa dajú predĺžiť (EASY-PROLONG). Vyberiete si zo štyroch farebných kombinácií so sivou.",
-  "suvisiace": ["luxy-robin-monterky-na-traky", "desman", "canis-1450-049"]
+  "suvisiace": [
+   "luxy-robin-monterky-na-traky",
+   "desman",
+   "canis-1450-049"
+  ]
  },
  "luxy-robin-monterky-na-traky": {
   "title": "Monterky na traky LUXY ROBIN, 100 % bavlna | DAMI",
   "desc": "Bavlnené monterky na traky CXS LUXY ROBIN so zdvojenými kolenami, 260 g/m², 7 farieb, veľkosti 46 – 68. Za 19,90 €, predajňa v Piešťanoch.",
   "uvod": "Monterky na traky LUXY ROBIN sú zo 100 % bavlneného kepru (260 g/m²), ktorý dýcha a nedráždi pokožku. Majú zdvojené kolená, náprsné vrecko na zips, bočné vrecko na meter aj mobil a gumu v zadnej časti pása. Sú v siedmich farebných kombináciách.",
-  "suvisiace": ["canis-1030-016", "desman", "maskacove-nohavice-camo"]
+  "suvisiace": [
+   "canis-1030-016",
+   "desman",
+   "maskacove-nohavice-camo"
+  ]
  },
  "kucharske-nohavice-alan-giblors": {
   "title": "Kuchárske nohavice ALAN Giblors, unisex, slim fit | DAMI",
   "desc": "Kuchárske nohavice Giblors ALAN s elastickým pásom a šnúrkou, slim fit, 200 g/m². Veľkosti S – 5XL. Giblors v predajni v Piešťanoch.",
   "uvod": "Kuchárske nohavice ALAN od talianskej značky Giblors majú vysoký elastický pás so šnúrkou a užší strih (slim fit). Sú unisex, majú dve bočné a jedno zadné vrecko. Materiál je zmes polyesteru a bavlny (200 g/m²), ktorá sa menej krčí.",
-  "suvisiace": ["kucharske-pruzkovane-nohavice-ivan-giblors", "kucharske-nohavice-plutone-giblors", "elegantne-nohavice-giorgia-giblors"]
+  "suvisiace": [
+   "kucharske-pruzkovane-nohavice-ivan-giblors",
+   "kucharske-nohavice-plutone-giblors",
+   "elegantne-nohavice-giorgia-giblors"
+  ]
  },
  "kucharske-nohavice-predlzene-cierne": {
   "title": "Predĺžené čierne kuchárske nohavice na gumu | DAMI",
   "desc": "Čierne kuchárske nohavice na gumu predĺžené na výšku okolo 192 cm, 100 % bavlna, pranie na 60 °C. Predajňa v Piešťanoch.",
   "uvod": "Predĺžená verzia čiernych kuchárskych nohavíc na gumu pre vyšších, strih je na výšku okolo 192 cm. Ostatné je rovnaké ako pri bežnej dĺžke: bavlna Zephyr (200 g/m²), guma vzadu, zapínanie na gombík a pranie na 60 °C.",
-  "suvisiace": ["pracovne-kucharske-nohavice-cierne", "kucharske-nohavice-predlzene-pruzok", "zastera-do-pasa-cierna-siroka"]
+  "suvisiace": [
+   "pracovne-kucharske-nohavice-cierne",
+   "kucharske-nohavice-predlzene-pruzok",
+   "zastera-do-pasa-cierna-siroka"
+  ]
  },
  "canis-1450-049": {
   "title": "Teplákové kraťasy CXS MORIS, pánske | DAMI",
   "desc": "Pánske teplákové kraťasy CXS MORIS, 80 % bavlna, pohodlný strih, veľkosti S – 3XL, 3 farby. Za 14,91 €, predajňa v Piešťanoch.",
   "uvod": "Pánske teplákové kraťasy CXS MORIS z mäkkého materiálu s prevahou bavlny (80 % bavlna, 20 % polyester). Majú voľnejší strih Comfort, hodia sa na ľahšiu prácu aj na voľný čas. Sú v tmavomodrej, sivej a čiernej farbe.",
-  "suvisiace": ["canis-1610-001", "canis-1030-016"]
+  "suvisiace": [
+   "canis-1610-001",
+   "canis-1030-016"
+  ]
  },
  "canis-1310-018": {
   "title": "Dámska zimná vesta CXS OMAK, zateplená | DAMI",
   "desc": "Dámska zateplená vesta CXS OMAK s výplňou z polyesteru, veľkosti XS – 3XL, čierno-ružová. Za 18,40 €, predajňa v Piešťanoch.",
   "uvod": "Zateplená dámska vesta CXS OMAK na zimu, do skladu či na trh. Vrchný materiál je nylon, výplň a podšívka sú z polyestru, takže hreje a pritom je ľahká. Je v čierno-ružovej farbe vo veľkostiach XS až 3XL.",
-  "suvisiace": ["canis-1310-003", "cerva-03030003", "malfini-528"]
+  "suvisiace": [
+   "canis-1310-003",
+   "cerva-03030003",
+   "malfini-528"
+  ]
  },
  "canis-1310-003": {
   "title": "Zimná pracovná vesta CXS OHIO, pánska | DAMI",
   "desc": "Pánska zimná vesta CXS OHIO so zateplením, 65 % polyester a 35 % bavlna, veľkosti S – 3XL, 3 farby. Predajňa v Piešťanoch.",
   "uvod": "Pánska zimná pracovná vesta CXS OHIO s výplňou a podšívkou z polyestru. Vrchný materiál je odolná zmes polyesteru a bavlny. Je v čiernej, modrej a zelenej farbe.",
-  "suvisiace": ["cerva-03030003", "canis-1310-018", "canis-1210-128"]
+  "suvisiace": [
+   "cerva-03030003",
+   "canis-1310-018",
+   "canis-1210-128"
+  ]
  },
  "kucharsky-rondon-cierny-c733-kratky-rukav-a-cvoky": {
   "title": "Čierny rondon C733, krátky rukáv, cvoky | DAMI",
   "desc": "Čierny kuchársky rondon C733 s krátkym rukávom, cvokmi a vreckom na rukáve. Nezráža sa, veľkosti XS – 4XL. Predajňa v Piešťanoch.",
   "uvod": "Čierny kuchársky rondon s krátkym rukávom, stojačikom a zapínaním na cvoky, ktoré sa rýchlo rozopnú. Keprová tkanina (65 % polyester, 35 % bavlna) drží farbu a tvar aj po mnohých praniach. Na rukáve má vrecko na teplomer či pero.",
-  "suvisiace": ["d", "kucharsky-rondon-biely-c733-kratky-rukav-a-cvoky", "pracovne-kucharske-nohavice-cierne", "zastera-do-pasa-cierna"]
+  "suvisiace": [
+   "d",
+   "kucharsky-rondon-biely-c733-kratky-rukav-a-cvoky",
+   "pracovne-kucharske-nohavice-cierne",
+   "zastera-do-pasa-cierna"
+  ]
  },
  "canis-1610-001": {
   "title": "Tričko CXS DANIEL až do 7XL, 100 % bavlna | DAMI",
   "desc": "Pánske tričko CXS DANIEL s krátkym rukávom vo veľkostiach XS až 7XL, 100 % bavlna, 13 farieb, od 3,36 €. Predajňa v Piešťanoch.",
   "uvod": "Bavlnené tričko CXS DANIEL vyrábajú aj v nadmerných veľkostiach 6XL a 7XL, ktoré sa inde hľadajú ťažko. Je zo 100 % bavlny (160 g/m²) a je v 13 farbách. Ako lacné pracovné tričko sa hodí pre celý tím, firmám naň dáme logo.",
-  "suvisiace": ["malfini-120", "canis-1450-049", "klobucik-classic-304"]
+  "suvisiace": [
+   "malfini-120",
+   "canis-1450-049",
+   "klobucik-classic-304"
+  ]
  },
  "cerva-0501038499999": {
   "title": "Číre ochranné okuliare cez dioptrické okuliare 3M | DAMI",
   "desc": "Číre ochranné okuliare 3M VISITOR, ktoré sa nasadia cez dioptrické okuliare. Polykarbonát, UV ochrana, 39 g. Za 5,39 €, predajňa v Piešťanoch.",
   "uvod": "Číre ochranné okuliare 3M VISITOR sa nasadzujú cez dioptrické okuliare, nosiť sa dajú aj samostatne. Zorník je z ľahkého polykarbonátu s UV ochranou, chránia aj z boku a nad obočím. Vážia len 39 g.",
-  "suvisiace": ["cerva-05010581", "cerva-05010422"]
+  "suvisiace": [
+   "cerva-05010581",
+   "cerva-05010422"
+  ]
  },
  "canis-1210-128": {
   "title": "Bunda CXS MESA, zimná, s kožušinou | DAMI",
   "desc": "Pánska zimná bunda CXS MESA s podšívkou z umelej kožušiny a reflexnými prvkami, veľkosti S – 4XL. Za 33,51 €, predajňa v Piešťanoch.",
   "uvod": "Zimná pánska bunda CXS MESA s teplou podšívkou z umelej kožušiny (250 g/m²). Vrchný materiál je pevný polyester s pružnými doplnkami a bunda má reflexné prvky. Je v čiernej farbe vo veľkostiach S až 4XL.",
-  "suvisiace": ["pilot-bunda-emerton", "desman-bunda", "canis-1310-003"]
+  "suvisiace": [
+   "pilot-bunda-emerton",
+   "desman-bunda",
+   "canis-1310-003"
+  ]
  },
  "pilot-bunda-emerton": {
   "title": "Zimná bunda PILOT EMERTON | DAMI",
   "desc": "Zimná pracovná bunda PILOT od EMERTON, 80 % polyester a 20 % bavlna, s podšívkou. Veľkosti S – 3XL. Predajňa v Piešťanoch.",
   "uvod": "Zimná pracovná bunda PILOT od značky EMERTON. Vrchný materiál je zmes polyesteru a bavlny (80/20), podšívka je zo 100 % polyestru. Veľkosti S až 3XL si môžete vyskúšať v predajni.",
-  "suvisiace": ["canis-1210-128", "desman-bunda", "cerva-03030003"]
+  "suvisiace": [
+   "canis-1210-128",
+   "desman-bunda",
+   "cerva-03030003"
+  ]
  },
  "malfini-414": {
   "title": "Dámska mikina cez hlavu Cape 414, s kapucňou | DAMI",
   "desc": "Dámska mikina cez hlavu MALFINI Cape s kapucňou a klokankou, počesaná, 320 g/m². 23 farieb, veľkosti XS – 2XL. Predajňa v Piešťanoch.",
   "uvod": "Dámska mikina cez hlavu Cape od MALFINI s kapucňou a vreckom v štýle klokanky. Je hrubšia (320 g/m²), vnútri počesaná a s prevahou bavlny. Je v 23 farbách a firmám na ňu vyšijeme logo.",
-  "suvisiace": ["malfini-528", "malfini-120"]
+  "suvisiace": [
+   "malfini-528",
+   "malfini-120"
+  ]
  },
  "malfini-528": {
   "title": "Dámska fleecová mikina Frosty 528 na zips | DAMI",
   "desc": "Dámska fleecová mikina MALFINI Frosty na zips, 220 g/m², antipilingová úprava, 9 farieb, veľkosti XS – 3XL. Predajňa v Piešťanoch.",
   "uvod": "Tenká dámska fleecová mikina Frosty od MALFINI na celý zips. Fleece s gramážou 220 g/m² hreje a je ľahký, z vonkajšej strany má úpravu proti žmolkovaniu. Vrecká sú na zips a dolný lem sa dá stiahnuť šnúrkou.",
-  "suvisiace": ["malfini-414", "canis-1310-018", "malfini-120"]
+  "suvisiace": [
+   "malfini-414",
+   "canis-1310-018",
+   "malfini-120"
+  ]
  },
  "batz-zeno-panske-papuce-cierne": {
   "title": "Batz Zeno – pánske kožené papuče, čierne | DAMI",
   "desc": "Pánske kožené papuče Batz Zeno s anatomickou stielkou a nastaviteľným zvrškom, veľkosti 41 – 46. Za 49,90 €, predajňa v Piešťanoch.",
   "uvod": "Pánske papuče Batz Zeno z pravej kože s anatomicky tvarovanou stielkou a nastaviteľným zvrškom. Podpätok má 2 cm. Hodia sa do práce aj na voľno, v predajni si vyskúšate správnu veľkosť.",
-  "suvisiace": ["damske-slapky-zenna-carnival", "damske-slapky-zorka-white"]
+  "suvisiace": [
+   "damske-slapky-zenna-carnival",
+   "damske-slapky-zorka-white"
+  ]
  },
  "damske-slapky-zorka-white": {
   "title": "Batz 3BCS – dámske biele kožené papuče | DAMI",
   "desc": "Dámske biele papuče Batz 3BCS z pravej kože s tromi remienkami a podšívkou nanosilver. Veľkosti 36 – 41, do ambulancie aj na voľno.",
   "uvod": "Batz 3BCS patria medzi najobľúbenejšie dámske papuče od Batz. Zvršok je z pravej kože, podšívka z materiálu nanosilver a tri remienky s prackou sa prispôsobia nohe. Biela farba sa hodí aj do ambulancie či lekárne.",
-  "suvisiace": ["damske-slapky-zenna-carnival", "festivalove-damske-papuce-batz-zamira", "batz-zeno-panske-papuce-cierne"]
+  "suvisiace": [
+   "damske-slapky-zenna-carnival",
+   "festivalove-damske-papuce-batz-zamira",
+   "batz-zeno-panske-papuce-cierne"
+  ]
  },
  "maskacove-nohavice-camo": {
   "title": "Maskáčové nohavice CAMO s hydrofóbnou úpravou | DAMI",
   "desc": "Pánske maskáčové nohavice CXS CAMO s hydrofóbnou úpravou a bočnými vreckami, 240 g/m², veľkosti 46 – 64. Predajňa v Piešťanoch.",
   "uvod": "Pánske maskáčové nohavice CAMO s úpravou, ktorá odpudzuje vodu. Majú pružný pás s pútkami, bočné vrecká a skryté vrecko na zips. Hodia sa do lesa, na poľovačku aj do práce.",
-  "suvisiace": ["desman", "luxy-robin-monterky-na-traky"]
+  "suvisiace": [
+   "desman",
+   "luxy-robin-monterky-na-traky"
+  ]
  },
  "canis-1820-133": {
   "title": "Zimná šatka na krk CXS TOBY, fleece | DAMI",
   "desc": "Zimná multifunkčná šatka CXS TOBY z fleecu, 26×48 cm, unisex. Na krk aj ako čiapka. Za 5,39 €, predajňa v Piešťanoch.",
   "uvod": "Zimná multifunkčná šatka CXS TOBY z fleecu (26×48 cm), ktorá zahreje krk v zime pri práci vonku. Je unisex, v čierno-bielej farbe.",
-  "suvisiace": ["canis-1820-002", "canis-1210-128"]
+  "suvisiace": [
+   "canis-1820-002",
+   "canis-1210-128"
+  ]
+ },
+ "elegantne-nohavice-giorgia-giblors": {
+  "title": "Elegantné nohavice GIORGIA Giblors, slim fit, strečové | DAMI",
+  "desc": "Dámske elegantné nohavice Giblors GIORGIA s elastanom do reštaurácie, hotela či recepcie. Slim fit, veľkosti XS – 2XL. Giblors v predajni v Piešťanoch.",
+  "uvod": "Elegantné nohavice GIORGIA od talianskej značky Giblors sú určené na obsluhu v reštaurácii, na recepciu hotela alebo do kúpeľov. Látka z polyesteru so 4 % elastanu je pohodlná a znesie pranie pri vysokej teplote. Strih je užší (slim fit), so skrytým zapínaním a dvoma bočnými vreckami.",
+  "suvisiace": [
+   "damske-kimono-ilaria-giblors",
+   "kucharske-nohavice-alan-giblors",
+   "zastera-do-pasa-cierna-kratka-s-vreckom"
+  ]
+ },
+ "kucharske-pruzkovane-nohavice-ivan-giblors": {
+  "title": "Prúžkované kuchárske nohavice IVAN Giblors, so sieťovinou",
+  "desc": "Kuchárske prúžkované nohavice Giblors IVAN s vetracou sieťovinou, 100 % bavlna, elastický pás so šnúrkou. Veľkosti XS – 4XL, predajňa v Piešťanoch.",
+  "uvod": "Prúžkované kuchárske nohavice IVAN od Giblors majú po bokoch, pri členkoch a vpredu na páse vloženú sieťovinu, cez ktorú lepšie prúdi vzduch. Hlavná látka je bavlnený gabardén (200 g/m²). Majú elastický pás so šnúrkou, dve predné a jedno zadné vrecko a dva držiaky na perá.",
+  "suvisiace": [
+   "kucharske-pruzkovane-nohavice-enrico-giblors",
+   "kucharske-nohavice-pruzok",
+   "kucharske-nohavice-alan-giblors"
+  ]
+ },
+ "zastera-do-pasa-biela": {
+  "title": "Biela zástera do pása, bavlna, 50 cm | DAMI",
+  "desc": "Biela bavlnená zástera do pása, dĺžka 50 cm, Triton 245 g/m², pranie na 60 °C. Do kuchyne, zdravotníctva aj potravinárstva, za 4,50 €.",
+  "uvod": "Biela zástera do pása s dĺžkou 50 cm a dlhým pásikom na zaviazanie (spolu 200 cm). Je z pevnej bavlny Triton (245 g/m²), ktorá sa perie na 60 °C. Používa sa v kuchyni, v potravinárstve aj v zdravotníctve.",
+  "suvisiace": [
+   "zastera-do-pasa-biela-siroka",
+   "zastera-na-krk-biela-kratka",
+   "damske-nohavice-na-gumu",
+   "prirucnik"
+  ]
+ },
+ "araukan-940-6060-o1-fo": {
+  "title": "Pracovná obuv ARAUKAN 940 O2, bez oceľovej špice | DAMI",
+  "desc": "Pracovné poltopánky ARAUKAN 940 6060 O2 FO SRC bez oceľovej špice, s protišmykovou podošvou odolnou olejom. Veľkosti 35 – 48, predajňa v Piešťanoch.",
+  "uvod": "ARAUKAN 940 sú ľahké pracovné poltopánky bez ochrannej špice pre prácu, kde netreba bezpečnostnú obuv, ale noha potrebuje oporu a pevnú podošvu. Zvršok je vegánsky, podšívka odvádza pot a podošva je protišmyková a odolná olejom (O2 FO SRC). Vyrábajú sa vo veľkostiach 35 až 48, teda aj dámskych.",
+  "suvisiace": [
+   "vm-2880-o1",
+   "pracovna-obuv-nottingham-6570-o2",
+   "bezpecnostna-obuv-armen-9003-6660-s1-pl"
+  ]
+ },
+ "damske-kimono-ilaria-giblors": {
+  "title": "Dámske kimono ILARIA Giblors do wellness a salónu | DAMI",
+  "desc": "Dámske pracovné kimono Giblors ILARIA so šnúrkou v páse, krátke rukávy, 65 % polyester a 35 % bavlna. Pre masérky, kozmetičky a wellness. Veľkosti XS – 2XL.",
+  "uvod": "Dámske kimono ILARIA od Giblors je pracovná blúzka pre wellness, masáže a kozmetické salóny. Zapína sa prekrížením so šnúrkou na zaviazanie v páse, má krátke rukávy s rozparkami a veľké vrecko vpredu. Ľahký materiál (140 g/m²) je zmes polyesteru a bavlny.",
+  "suvisiace": [
+   "elegantne-nohavice-giorgia-giblors",
+   "damske-slapky-zorka-white"
+  ]
+ },
+ "cerva-03030003": {
+  "title": "Zateplená pracovná vesta EMERTON, oranžová | DAMI",
+  "desc": "Pracovná vesta EMERTON od Australian Line s vystuženými miestami a mnohými vreckami, oranžová. Do náročných podmienok, predajňa v Piešťanoch.",
+  "uvod": "Odolná pracovná vesta EMERTON od Australian Line do náročných podmienok. Namáhané miesta sú vystužené pevným polyesterom 600D, vrchný materiál je zmes polyesteru a bavlny (270 g/m²). Má viacero praktických vreciek a je výrazne oranžová.",
+  "suvisiace": [
+   "canis-1310-003",
+   "canis-1310-018",
+   "pilot-bunda-emerton"
+  ]
+ },
+ "festivalove-damske-papuce-batz-zamira": {
+  "title": "Batz Zamira – farebné dámske papuče | DAMI",
+  "desc": "Dámske letné papuče Batz Zamira s farebným vzorom, nastaviteľnými prackami a anatomickou stielkou. Veľkosti 36 – 41, vyskúšanie v predajni v Piešťanoch.",
+  "uvod": "Batz Zamira sú farebné letné dámske papuče s ružovou, fialovou, žltou a modrou. Ľahká ohybná podrážka a anatomická stielka sú pohodlné na celý deň a pracky sa nastavia aj na širšiu nohu. Vyskúšať si ich môžete v predajni v Piešťanoch.",
+  "suvisiace": [
+   "damske-slapky-zenna-black",
+   "damske-slapky-zenna-carnival",
+   "damske-slapky-zorka-white"
+  ]
+ },
+ "pracovna-obuv-nottingham-6570-o2": {
+  "title": "Vysoká pracovná obuv NOTTINGHAM 6570 O2 s membránou | DAMI",
+  "desc": "Vysoká pracovná obuv NOTTINGHAM 6570 s membránou FREE-TEX do chladu a vlhka, bez oceľovej špice, podošva odolná olejom. Predajňa v Piešťanoch.",
+  "uvod": "Vysoká pracovná obuv NOTTINGHAM do chladného a vlhkého prostredia, nosí sa aj vo voľnom čase. Membrána FREE-TEX zadrží vodu a pritom prepustí paru, podošva je protišmyková, antistatická a odolná olejom. Topánky pevne držia členok a lepšie sadnú na užšie až stredne široké chodidlo.",
+  "suvisiace": [
+   "zimna-pracovna-obuv-sheffield-2890-o2w",
+   "araukan-940-6060-o1-fo",
+   "canis-2461-028"
+  ]
+ },
+ "zimna-pracovna-obuv-sheffield-2890-o2w": {
+  "title": "Zimná pracovná obuv SHEFFIELD 2890 O2W, vysoká, koža | DAMI",
+  "desc": "Vysoká zimná pracovná obuv SHEFFIELD 2890 z hladkej hovädzej kože, zateplená plyšom, bez oceľovej špice. Veľkosti 41 – 46 za 49,96 €.",
+  "uvod": "Vysoká zimná pracovná obuv SHEFFIELD z hladkej hovädzej kože, ktorá sa ľahko čistí. Vnútri je zateplená plyšom, podošva je protišmyková a odolná olejom. Nemá oceľovú špicu (O2W). Koža vydrží dlhšie, keď ju občas natriete krémom na obuv.",
+  "suvisiace": [
+   "pracovna-obuv-nottingham-6570-o2",
+   "canis-2461-028",
+   "krem-cierny-hydrofobny"
+  ]
+ },
+ "force-softshell": {
+  "title": "Softshellová obuv FORCE ARDON, outdoorová | DAMI",
+  "desc": "Outdoorová softshellová obuv ARDON FORCE s vodeodolným zvrškom a protišmykovou podošvou. Veľkosti 36 – 46 za 44,90 €, predajňa v Piešťanoch.",
+  "uvod": "Softshellové poltopánky FORCE z kolekcie ARDON Trek do terénu aj na každý deň. Zvršok z vodeodolného softshellu, špica a päta sú zosilnené proti okopaniu. Podošva z phylonu a kaučuku s hlbokým vzorom dobre drží aj na mokrom.",
+  "suvisiace": [
+   "bloom-damska-poltopanka",
+   "araukan-940-6060-o1-fo"
+  ]
+ },
+ "zastera-na-krk-biela-dlha": {
+  "title": "Biela zástera na krk, dlhá, 85×70 cm | DAMI",
+  "desc": "Dlhá biela bavlnená zástera na krk, 85×70 cm, Triton 245 g/m², pranie na 60 °C. Pre kuchárov, mäsiarov aj domácu kuchyňu.",
+  "uvod": "Dlhšia verzia bielej zástery na krk: 85 cm na dĺžku a 70 cm na šírku. Je z pevnej bavlny Triton (245 g/m²) a perie sa na 60 °C. Pre vyšších alebo tam, kde treba zakryť aj kolená.",
+  "suvisiace": [
+   "zastera-na-krk-biela-kratka",
+   "zastera-na-krk-cierna-dlha",
+   "zastera-do-pasa-biela"
+  ]
+ },
+ "bloom-damska-poltopanka": {
+  "title": "Dámska softshellová obuv BLOOM, ľahká | DAMI",
+  "desc": "Dámske softshellové poltopánky BLOOM, ľahké (370 g), navy-ružové, veľkosti 35 – 42. Za 37,90 €, predajňa v Piešťanoch.",
+  "uvod": "Ľahké dámske softshellové poltopánky BLOOM v tmavomodrej farbe s ružovými prvkami. Polpár vo veľkosti 42 váži len 370 g, podošva je z phylonu a TPR. Hodia sa na chôdzu, do práce aj na výlet.",
+  "suvisiace": [
+   "force-softshell",
+   "damske-slapky-zorka-white"
+  ]
+ },
+ "buddy-rukavice-tenke": {
+  "title": "Tenké bavlnené rukavice Kitte, za 0,40 € | DAMI",
+  "desc": "Tenké bavlnené rukavice Kitte z jemného bieleného úpletu, bez manžety, veľkosti 6 – 13. Za 0,40 €, predajňa v Piešťanoch.",
+  "uvod": "Tenké biele rukavice Kitte z jemného bavlneného úpletu, bez manžety. Hodia sa na ľahkú prácu, manipuláciu s tovarom alebo pod iné rukavice. Vyrábajú sa vo veľkostiach 6 až 13.",
+  "suvisiace": []
+ },
+ "canis-1110-051": {
+  "title": "Výstražná zimná bunda CXS LUTON, reflexná | DAMI",
+  "desc": "Zimná výstražná bunda CXS LUTON podľa EN ISO 20471 a EN 343, žlto-modrá alebo oranžovo-modrá, veľkosti XS – 5XL. Predajňa v Piešťanoch.",
+  "uvod": "Výstražná zimná bunda CXS LUTON s reflexnými pásmi podľa normy EN ISO 20471, takže vás vidno na ceste aj na stavbe. Spĺňa aj normu EN 343 na ochranu pred dažďom. Je v žlto-modrej a oranžovo-modrej farbe vo veľkostiach XS až 5XL.",
+  "suvisiace": [
+   "canis-1210-128",
+   "cerva-03030003"
+  ]
+ },
+ "damske-slapky-zenna-black": {
+  "title": "Batz Zamira black – čierne dámske papuče | DAMI",
+  "desc": "Čierne dámske papuče Batz Zamira black s nastaviteľnými prackami, ohybnou podrážkou a anatomickou stielkou. Veľkosti 36 – 41, predajňa v Piešťanoch.",
+  "uvod": "Batz Zamira black sú čierne dámske papuče, ktoré sa hodia ku všetkému. Nastaviteľné pracky sa prispôsobia aj širšej nohe, ľahká ohybná podrážka a anatomická stielka sú pohodlné aj na celý deň. Podpätok má 3 cm.",
+  "suvisiace": [
+   "festivalove-damske-papuce-batz-zamira",
+   "damske-slapky-zenna-carnival",
+   "damske-slapky-zorka-white"
+  ]
+ },
+ "cerva-05010581": {
+  "title": "Ochranné okuliare MONDION s tesnením, proti zahmleniu | DAMI",
+  "desc": "Ochranné okuliare CERVA MONDION s odnímateľným tesnením, číry zorník proti zahmleniu a poškriabaniu, UV ochrana, EN 166. Za 15,11 €.",
+  "uvod": "Ochranné okuliare MONDION majú odnímateľné tesnenie, ktoré vyplní medzeru medzi okuliarmi a tvárou, takže sa k očiam nedostanú odletujúce čiastočky. Číry polykarbonátový zorník sa nezahmlieva, odoláva poškriabaniu a chráni pred UV žiarením. Vážia 34 g.",
+  "suvisiace": [
+   "cerva-0501038499999",
+   "cerva-05010422"
+  ]
+ },
+ "kucharske-pruzkovane-nohavice-enrico-giblors": {
+  "title": "Prúžkované kuchárske nohavice ENRICO Giblors, tenké | DAMI",
+  "desc": "Tenké prúžkované kuchárske nohavice Giblors ENRICO, 70 % bavlna, elastický pás so šnúrkou. Veľkosti S – 5XL za 26,90 €.",
+  "uvod": "Prúžkované nohavice ENRICO od Giblors sú z tenkej látky (145 g/m²) so 70 % bavlny, preto sú príjemné aj pri horúcom sporáku. Majú elastický pás so šnúrkou, zapínanie na zips, dve bočné a jedno zadné vrecko.",
+  "suvisiace": [
+   "kucharske-pruzkovane-nohavice-ivan-giblors",
+   "kucharske-nohavice-pruzok",
+   "kucharske-nohavice-alan-giblors"
+  ]
+ },
+ "zastera-do-pasa-cierna-kratka-s-vreckom": {
+  "title": "Čierna krátka zástera do pása s vreckom | DAMI",
+  "desc": "Krátka čierna čašnícka zástera do pása s vreckom, dĺžka 40 cm, 100 % bavlna. Na telefón, pero aj bloček, za 5,50 €.",
+  "uvod": "Krátka čierna zástera do pása s vreckom, ktorú nosia čašníci a barmani. Do vrecka sa zmestí telefón, pero aj bloček. Má dĺžku 40 cm, pásik na zaviazanie (spolu 220 cm) a je zo 100 % bavlny.",
+  "suvisiace": [
+   "zastera-do-pasa-cierna",
+   "prirucnik",
+   "zastera-do-pasa-cierna-siroka"
+  ]
+ },
+ "zastera-na-krk-pepito-kratka": {
+  "title": "Zástera pepito na krk, prúžkovaná, 75×70 cm | DAMI",
+  "desc": "Prúžkovaná kuchárska zástera pepito na krk, 75×70 cm, 100 % bavlna, pranie na 60 °C. Za 6,50 €, predajňa v Piešťanoch.",
+  "uvod": "Kuchárska zástera na krk s čierno-bielym vzorom pepito, 75 cm dlhá a 70 cm široká. Je zo 100 % bavlny (200 g/m²) a perie sa na 60 °C. Ladí s prúžkovanými kuchárskymi nohavicami.",
+  "suvisiace": [
+   "zastera-na-krk-pepito-dlha",
+   "kucharske-nohavice-pruzok",
+   "zastera-do-pasa-pepito-siroka"
+  ]
+ },
+ "vm-2880-o1": {
+  "title": "Pracovná členková obuv BRUSEL 2880 O1, koža | DAMI",
+  "desc": "Kožená pracovná členková obuv VM BRUSEL 2880 O1 bez oceľovej špice, protišmyková podošva odolná olejom. Veľkosti 36 – 48 za 37,65 €.",
+  "uvod": "BRUSEL 2880 od VM Footwear je kožená členková pracovná obuv bez ochrannej špice. Zvršok je z hovädzej kože, podšívka priedušná a stielka anatomická. Podošva je protišmyková, antistatická a odolná olejom, s tlmením v päte. Vyrába sa vo veľkostiach 36 až 48.",
+  "suvisiace": [
+   "araukan-940-6060-o1-fo",
+   "zimna-pracovna-obuv-sheffield-2890-o2w",
+   "krem-cierny-hydrofobny"
+  ]
+ },
+ "canis-2461-028": {
+  "title": "Zimné gumáky CXS FROSTA, zateplené kožušinou | DAMI",
+  "desc": "Zimné gumáky CXS FROSTA zateplené umelou kožušinou, protišmyková podošva, bez kovových častí. Veľkosti 38 – 46 za 24,02 €.",
+  "uvod": "Zimné gumáky CXS FROSTA sú vnútri zateplené umelou kožušinou (300 g/m²) a podošva izoluje od studenej zeme. Sú protišmykové a nemajú kovové časti. Vyrábajú sa vo veľkostiach 38 až 46, teda pre ženy aj mužov.",
+  "suvisiace": [
+   "zimna-pracovna-obuv-sheffield-2890-o2w",
+   "pracovna-obuv-nottingham-6570-o2"
+  ]
+ },
+ "zastera-nakrk-cierna-kratka": {
+  "title": "Čierna zástera na krk, bavlna, 75×70 cm | DAMI",
+  "desc": "Čierna bavlnená zástera na krk, 75×70 cm, Zephyr 200 g/m². Do kuchyne, reštaurácie aj kaviarne, za 6,50 €.",
+  "uvod": "Čierna zástera na krk, 75 cm dlhá a 70 cm široká, do kuchyne, reštaurácie aj kaviarne. Je zo 100 % bavlny Zephyr (200 g/m²), na čiernej nie sú škvrny tak vidno.",
+  "suvisiace": [
+   "zastera-na-krk-cierna-dlha",
+   "zastera-do-pasa-cierna",
+   "pracovne-kucharske-nohavice-cierne"
+  ]
+ },
+ "bezpecnostna-obuv-armen-9003-6660-s1-pl": {
+  "title": "Bezpečnostná obuv ARMEN 9003 S1 PL, kompozitná špica | DAMI",
+  "desc": "Bezpečnostné poltopánky ARMEN 9003 6660 S1 PL s kompozitnou špicou a planžetou proti prepichnutiu, podošva odolná olejom. Veľkosti 42 – 46.",
+  "uvod": "ARMEN 9003 sú bezpečnostné poltopánky s kompozitnou ochrannou špicou namiesto oceľovej, ktorá je ľahšia a nevedie chlad. Planžeta v podošve chráni pred prepichnutím (S1 PL). Podošva je odolná olejom a protišmyková.",
+  "suvisiace": [
+   "araukan-940-6060-o1-fo",
+   "vm-2880-o1"
+  ]
+ },
+ "zastera-do-pasa-cierna": {
+  "title": "Čierna zástera do pása, bavlna, 55 cm | DAMI",
+  "desc": "Čierna bavlnená zástera do pása, dĺžka 55 cm, 200 g/m², pranie na 60 °C. Pre čašníkov a kuchárov, za 4,50 €.",
+  "uvod": "Čierna zástera do pása s dĺžkou 55 cm a dlhým pásikom (spolu 200 cm). Je zo 100 % bavlny, ľahká a priedušná, perie sa na 60 °C. Nosia ju čašníci, kuchári aj predavači.",
+  "suvisiace": [
+   "zastera-do-pasa-cierna-kratka-s-vreckom",
+   "zastera-do-pasa-cierna-siroka",
+   "prirucnik",
+   "pracovne-kucharske-nohavice-cierne"
+  ]
  }
 }

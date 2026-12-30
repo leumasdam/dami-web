@@ -39,7 +39,8 @@ const FIXED = {
   "/cart/": ["kosik/", "stránka"], "/gastro-odevy/": ["kucharske-odevy/", "kategória"], "/muzi/": ["muzi/", "rovnaká"], "/zeny/": ["zeny/", "rovnaká"],
 };
 /* ručne overené náprotivky, kde podobnosť názvu nestačí */
-const MANUAL = { "pracovne-kucharske-nohavicve": "p/pracovne-kucharske-nohavice-cierne/", "bern-2885-sn-s1-esd": "p/vm-2885-s1/", "ponozky": "doplnky-k-obuvi/", "kucharske-nohavice-pepito": "p/kucharske-nohavice-pruzok/",
+const MANUAL = { "road-grand-winter": "p/canis-2310-004/", "universe-meteor-s3-s-tvrdenim-plastom-a-kevlarom": "p/canis-2118-131/", "stone-marble-s2-obuv-s-hladkou-kozou": "p/canis-2117-001/", "ponozky-otatara": "p/cerva-03160039/",
+  "pracovne-kucharske-nohavicve": "p/pracovne-kucharske-nohavice-cierne/", "bern-2885-sn-s1-esd": "p/vm-2885-s1/", "ponozky": "doplnky-k-obuvi/", "kucharske-nohavice-pepito": "p/kucharske-nohavice-pruzok/",
   /* vypredané papuče Batz: na stránku značky, nie na všetky dámske produkty (hľadajú „batz papuče“) */
   "amske-slapky-rea-white-mix": "znacka/batz/", "batz-bori-damske-papuce-v-zlatej-mix-farbe": "znacka/batz/", "damske-papuce-elena-black": "znacka/batz/", "damske-slapky-evelin-mix-gray": "znacka/batz/", "damske-slapky-fc02t-white": "znacka/batz/", "damske-slapky-fc04-white": "znacka/batz/", "damske-slapky-fc06-white": "znacka/batz/", "damske-slapky-fc10-white": "znacka/batz/", "damske-slapky-nlk-white-rainbow": "znacka/batz/", "damske-slapky-olga-white": "znacka/batz/" };
 /* obuv sa nesmie presmerovať na odev a naopak */
