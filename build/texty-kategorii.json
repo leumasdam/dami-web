@@ -89,7 +89,68 @@
   "text": [
    "Bezpečnostná obuv (triedy S1 až S7) má ochrannú špicu, ktorá vydrží náraz 200 J. Pracovná obuv (O1, O2) ochrannú špicu nemá a hodí sa tam, kde nehrozí pád ťažkého predmetu, napríklad do kuchyne, skladu alebo nemocnice. Máme poltopánky, členkovú a poloholeňovú obuv, sandále, gumáky aj voľnočasovú obuv od značiek {znacky}.",
    "Obuv si môžete vyskúšať v našej predajni v Piešťanoch."
-  ]
+  ],
+  "tab": {
+   "head": [
+    "Trieda",
+    "Ochranná špica",
+    "Odolná proti prepichnutiu",
+    "Zvršok odolný vode",
+    "Podošva s dezénom"
+   ],
+   "rows": [
+    [
+     "S1",
+     "áno",
+     "–",
+     "–",
+     "–"
+    ],
+    [
+     "S1P",
+     "áno",
+     "áno",
+     "–",
+     "–"
+    ],
+    [
+     "S2",
+     "áno",
+     "–",
+     "áno",
+     "–"
+    ],
+    [
+     "S3",
+     "áno",
+     "áno",
+     "áno",
+     "áno"
+    ],
+    [
+     "S7",
+     "áno",
+     "áno",
+     "celá obuv",
+     "áno"
+    ],
+    [
+     "O1",
+     "–",
+     "–",
+     "–",
+     "–"
+    ],
+    [
+     "O2",
+     "–",
+     "–",
+     "áno",
+     "–"
+    ]
+   ],
+   "pozn": "Triedy S podľa normy EN ISO 20345, triedy O podľa EN ISO 20347. Všetky majú uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte."
+  }
  },
  "s1-s1p-s3-ocelovou-vystuzou": {
   "title": "Bezpečnostná obuv S1, S1P, S2, S3 – poltopánky, členková | DAMI",
@@ -99,7 +160,68 @@
    "Všetka bezpečnostná obuv má ochrannú špicu do 200 J, uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte. Ďalej sa triedy líšia podľa toho, čo ešte obuv zvláda:",
    "S1 je základ pre suché prostredie. S1P má navyše podrážku odolnú proti prepichnutiu, napríklad klincom. S2 nepresakuje vodu cez zvršok. S3 spája S2 s ochranou proti prepichnutiu a má hlbší dezén podrážky, preto je najčastejšou voľbou na stavbu. ESD pri názve znamená, že obuv bezpečne odvádza statickú elektrinu, čo vyžadujú napríklad prevádzky s elektronikou.",
    "Ponúkame značky {znacky}. Ak si nie ste istí triedou alebo veľkosťou, poradíme vám v predajni v Piešťanoch."
-  ]
+  ],
+  "tab": {
+   "head": [
+    "Trieda",
+    "Ochranná špica",
+    "Odolná proti prepichnutiu",
+    "Zvršok odolný vode",
+    "Podošva s dezénom"
+   ],
+   "rows": [
+    [
+     "S1",
+     "áno",
+     "–",
+     "–",
+     "–"
+    ],
+    [
+     "S1P",
+     "áno",
+     "áno",
+     "–",
+     "–"
+    ],
+    [
+     "S2",
+     "áno",
+     "–",
+     "áno",
+     "–"
+    ],
+    [
+     "S3",
+     "áno",
+     "áno",
+     "áno",
+     "áno"
+    ],
+    [
+     "S7",
+     "áno",
+     "áno",
+     "celá obuv",
+     "áno"
+    ],
+    [
+     "O1",
+     "–",
+     "–",
+     "–",
+     "–"
+    ],
+    [
+     "O2",
+     "–",
+     "–",
+     "áno",
+     "–"
+    ]
+   ],
+   "pozn": "Triedy S podľa normy EN ISO 20345, triedy O podľa EN ISO 20347. Všetky majú uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte. Obuv bez špice nájdete v [pracovnej obuvi O1 a O2](o1-o2-bez-ocelovej-spice/)."
+  }
  },
  "tricka-kosele-polokosele": {
   "title": "Pracovné polokošele, tričká a košele | DAMI Piešťany",

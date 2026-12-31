@@ -361,7 +361,7 @@ function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
     head: heroPreload(key, sec, filt ? p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p)) : null) + SSR_CSS + ld(crumbsLd(cr)) + (key === "all" && !vyber ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
-      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${mdLink(esc(fill(p)))}</p>`).join("")}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}</section>$1` : "$1"),
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${mdLink(esc(fill(p)))}</p>`).join("")}${T.tab ? `<table class="ktab"><thead><tr>${T.tab.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.tab.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>${T.tab.pozn ? `<p class="ktab__n">${mdLink(esc(T.tab.pozn))}</p>` : ""}` : ""}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}</section>$1` : "$1"),
   });
 }
 
