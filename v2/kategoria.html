@@ -119,13 +119,17 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   /* VELKE = podstránka /nadmerne-velkosti/: odevy, ktoré sa vyrábajú aj v 4XL a viac alebo vo veľkosti 64 a viac */
   const VELKE = window.DAMI_VELKE, VELKA = s => /^(3XL\/)?[4-8]XL\b/i.test(s) || /^XXXXX?L$/i.test(s) || (+s >= 64 && +s <= 80);
   if (VELKE) { title = "Pracovné odevy v nadmerných veľkostiach"; tail = "– 4XL až 7XL a veľkosti od 64"; }
+  /* VY = vstupná stránka s výberom produktov z generátora (napr. /biele-nohavice/): názov, podnadpis a zoznam id */
+  const VY = window.DAMI_VYBER;
+  if (VY) { title = VY.n; tail = VY.t; }
   if (sec) crumbs.push([sec === "zdravotnictvo" ? "zdravotnictvo.html" : catUrl(sec), D.sections[sec].name]);
-  if (!isSec && D.cats[c]) crumbs.push([TR ? catUrl(c) : "", D.cats[c].name]);
-  if (TR || VELKE) crumbs.push(["", title]);
+  if (!isSec && D.cats[c]) crumbs.push([TR || VY ? catUrl(c) : "", D.cats[c].name]);
+  if (TR || VELKE || VY) crumbs.push(["", title]);
   if (q) base = search(q).filter(p => base.includes(p));
   if (TR) base = base.filter(p => trHas(p, TR));
   if (VELKE) base = base.filter(p => p.sizes.some(VELKA));
-  if (c === "all") crumbs.push(["", BR || (q ? "Vyhľadávanie" : "Všetky produkty")]);
+  if (VY) { const ids = new Set(VY.ids); base = base.filter(p => ids.has(p.id)); }
+  if (c === "all" && !VY) crumbs.push(["", BR || (q ? "Vyhľadávanie" : "Všetky produkty")]);
   if (c === "oblubene") crumbs.push(["", "Obľúbené"]);
   if (!window.DAMI_CAT) document.title = `${title} | DAMI pracovné odevy`;
 
@@ -210,7 +214,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     };
     const DEF = { gastro: "c", pracovne: "b", obuv: "c", doplnky: "c", zdravotnictvo: "c" };
     let HV = (qp("hero") || "").toLowerCase(), v;
-    const FILT = TR || VELKE; /* podstránka s filtrom (trieda, veľké veľkosti): hlavný produkt aj rad len z vyfiltrovaných */
+    const FILT = TR || VELKE || VY; /* podstránka s filtrom (trieda, veľké veľkosti): hlavný produkt aj rad len z vyfiltrovaných */
     if (isSec && !FILT && V[sec] && P[V[sec].id]) { v = V[sec]; if (!["a", "b", "c"].includes(HV)) HV = DEF[sec]; }
     else {
       /* podkategória: najlacnejší produkt s čistou fotkou ako hlavný produkt */

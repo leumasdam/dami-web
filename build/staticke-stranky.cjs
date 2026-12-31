@@ -241,10 +241,26 @@ function catList(key) {
 /* nadmerné veľkosti odevov: 4XL a viac, číselné 64 – 80 (detské 110 – 170 cm sa nepočítajú) */
 const VELKA = s => /^(3XL\/)?[4-8]XL\b/i.test(s) || /^XXXXX?L$/i.test(s) || (+s >= 64 && +s <= 80);
 const VELKE_KAT = new Set(["pracovne", "pracovne-odevy", "nohavice", "do-pasa", "na-traky", "bundy", "zimne-bundy", "sotshellove-bundy", "tricka-kosele-polokosele", "mikiny", "kratasy", "bluzy", "vesty", "reflexne-odevy"]);
-const velkeOdkaz = (key, velke) => velke || !VELKE_KAT.has(key) ? "" : `<p class="ktext__tr">Aj vo veľkých veľkostiach: <a href="nadmerne-velkosti/">pracovné odevy 4XL až 7XL a od veľkosti 64</a></p>`;
+/* výbery: vstupné stránky na hľadania, ktoré nepokrýva jedna kategória (dáta zo Search Console); produkty vyberá podmienka nižšie */
+const VYBERY = [
+  ["damske-pracovne-odevy", "pracovne", "Dámske pracovné odevy", "– nohavice, montérky, bundy, tričká a mikiny v dámskom strihu",
+    p => /dámsk|damsk|\bwomen|\blady|\bladies/i.test(p.name)],
+  ["biele-nohavice", "all", "Biele nohavice", "– kuchárske, zdravotnícke aj pracovné",
+    p => p.cats.some(k => /nohavice|do-pasa|na-traky/.test(k)) && !/sukň|legín|tepl|blúz|bluz|rondon|tričk|polo/i.test(p.name) && (/biel/i.test(p.name) || /^(biela|biely|white)$/i.test(p.colors?.[0]?.n || ""))],
+  ["polokosele-s-dlhym-rukavom", "tricka-kosele-polokosele", "Polokošele s dlhým rukávom", "– pánske, dámske aj výstražné",
+    p => /polo/i.test(p.name) && /dlh|dl\.\s?r|\bLS\b/i.test(p.name)],
+];
+const SUVIS = { "kucharske-nohavice": ["biele-nohavice"], "zdrav-nohavice": ["biele-nohavice"], nohavice: ["biele-nohavice"],
+  "tricka-kosele-polokosele": ["polokosele-s-dlhym-rukavom"], "tricka-polokosele": ["polokosele-s-dlhym-rukavom"] };
+const velkeOdkaz = (key, filt) => {
+  if (filt) return "";
+  const l = [...(VELKE_KAT.has(key) ? [["nadmerne-velkosti", "Nadmerné veľkosti 4XL až 7XL"], ["damske-pracovne-odevy", "Dámske pracovné odevy"]] : []),
+    ...(SUVIS[key] || []).map(o => [o, VYBERY.find(v => v[0] === o)[2]])];
+  return l.length ? `<p class="ktext__tr">Pozrite aj: ${l.map(([o, t]) => `<a href="${o}/">${esc(t)}</a>`).join(", ")}</p>` : "";
+};
 
-function catPage(key, out, { name, robots, trieda, velke } = {}) {
-  const list = catList(key).filter(p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA))), priced = list.filter(p => p.price);
+function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
+  const list = catList(key).filter(p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p))), priced = list.filter(p => p.price);
   const nm = name || (trieda && trNazov(trieda)) || SEC_NAME[key] || D.cats[key]?.name || key;
   const min = priced.length ? Math.min(...priced.map(p => p.price)) : 0;
   const bc = new Map(); list.forEach(p => p.brand && bc.set(p.brand, (bc.get(p.brand) || 0) + 1));
@@ -254,7 +270,8 @@ function catPage(key, out, { name, robots, trieda, velke } = {}) {
   const desc = T ? cut(fill(T.desc), 160) : cut(`${nm}: ${list.length} produktov${min ? " od " + eur(min) : ""}${brands.length ? ", značky " + brands.join(", ") : ""}. Vyskúšanie v predajni v Piešťanoch, doprava 3,90 €.`, 158);
   const sec = D.sections[key] ? key : sectionOf(key);
   const cr = [["Domov", ""]]; if (sec && sec !== key) cr.push([D.sections[sec].name, catPath(sec)]);
-  if (trieda && sec !== key) cr.push([D.cats[key].name, key + "/"]); if ((trieda || velke) && sec === key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
+  const filt = trieda || velke || vyber;
+  if (filt && sec && sec !== key) cr.push([D.cats[key].name, key + "/"]); if (filt && sec === key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
   const top = list.slice(0, 48);
   const itemLd = { "@context": "https://schema.org", "@type": "ItemList", numberOfItems: list.length, itemListElement: top.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) };
   const hero = `<div class="ssr"><h1>${esc(nm)}</h1><p>${list.length} produktov${min ? " od " + esc(eur(min)) : ""}</p></div>`;
@@ -265,11 +282,11 @@ function catPage(key, out, { name, robots, trieda, velke } = {}) {
     : D.sections[key] ? [...new Set([...top, ...list.filter(p => !p.cats.some(maStranku))])] : list;
   const grid = vsetky.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n");
   return page("kategoria", {
-    title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}), ...(velke ? { DAMI_VELKE: 1 } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
+    title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}), ...(velke ? { DAMI_VELKE: 1 } : {}), ...(vyber ? { DAMI_VYBER: { n: nm, t: vyber.tail, ids: list.map(p => p.id) } } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
     head: SSR_CSS + ld(crumbsLd(cr)) + (key === "all" ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
-      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}${trOdkazy(key, trieda)}${velkeOdkaz(key, velke)}</section>$1` : "$1"),
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}</section>$1` : "$1"),
   });
 }
 
@@ -327,6 +344,7 @@ for (const k of Object.keys(D.cats)) if (!k.startsWith("zdrav-") && !ROOT_SEC[k]
 for (const [k, out] of catKeys) { write(out + "index.html", catPage(k, out)); add(out, D.sections[k] ? "0.9" : "0.8"); }
 for (const [o, k, t] of TRIEDY_STR) { write(o + "/index.html", catPage(k, o + "/", { trieda: t })); add(o + "/", "0.8"); }
 write("nadmerne-velkosti/index.html", catPage("pracovne", "nadmerne-velkosti/", { velke: true, name: "Pracovné odevy v nadmerných veľkostiach" })); add("nadmerne-velkosti/", "0.8");
+for (const [o, k, name, tail, pred] of VYBERY) { write(o + "/index.html", catPage(k, o + "/", { name, vyber: { pred, tail } })); add(o + "/", "0.7"); }
 write("produkty/index.html", catPage("all", "produkty/", { name: "Všetky produkty", robots: "noindex,follow" }));
 write("oblubene/index.html", catPage("oblubene", "oblubene/", { name: "Obľúbené", robots: "noindex,follow" }));
 
