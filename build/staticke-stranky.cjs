@@ -175,11 +175,25 @@ const TYP = { /* len kategórie, kde názvy dodávateľov často nemajú typ (k�
 const OBUV_SLOVO = /obuv|topán|poltop|členk|sandál|šľap|šlap|papuč|čižm|mokasín/i;
 const TYP_SLOVO = new RegExp(OBUV_SLOVO.source + "|rukav|rukávn|gumák|nohav|teplák|šortk|kraťas|montérk|monterk|overal|kombin|bund|pilotk|parka|blúz|plášť|vest|mikin|trič|triko|košeľ|tielk|spodk|trenír|boxer|ponož|čiap|šilt|šatk|klob|kukl|prilb|okuliar|štít|zorník|mask|respir|filt|slúch|sluch|zátk|postroj|lano|lanyard|karabín|zácht|zástera|pončo|nákoleník|chránič|traky|opasok|vložk|návlek", "i");
 const SKRATKY = [[/\bresp\.\s*(?=FFP)/gi, "respirátor "], [/\bokul\.\s*/gi, "okuliare "], [/\bruk\.\s*/gi, "rukavice "], [/\brukavcie\b/gi, "rukavice"], [/\bpoltop\.(?=\s|$)/gi, "poltopánka"], [/\bholeň\.\s*obuv/gi, "holeňová obuv"],
-  [/\bslúch\.(?=\s|$)/gi, "slúchadlá"], [/\bokular\.\s*/gi, "okuliare "], [/\bnáprs\.\s*nohavice/gi, "nohavice s náprsenkou"], [/\bvložky do top\./gi, "vložky do topánok"]];
+  [/\bslúch\.(?=\s|$)/gi, "slúchadlá"], [/\bokular\.\s*/gi, "okuliare "], [/\bnáprs\.\s*nohavice/gi, "nohavice s náprsenkou"], [/\bvložky do top\.\s*/gi, "vložky do topánok "],
+  /* ďalšie skratky z názvov dodávateľa (Cerva): len do titulku, zobrazovaný názov ostáva */
+  ...[["náprs\\.\\s*noh\\.", "nohavice s náprsenkou "], ["nohavice\\s+náprs\\.", "nohavice s náprsenkou "], ["s\\s+náprs\\.", "s náprsenkou "],
+    ["nohav\\.", "nohavice "], ["noh\\.(?=\\s|$|,)", "nohavice"], ["respir\\.", "respirátor "], ["resp\\.", "respirátor "],
+    ["bez\\s+ven(?:til|t)?\\.", "bez ventilu "], ["s\\s+ventil\\.", "s ventilom "], ["(?<=FFP\\dD?\\s?)vent\\.", "s ventilom "],
+    ["skl\\.", "skladací "], ["tvar\\.", "tvarovaný "], ["poloholeň\\.", "poloholeňová "], ["sluch\\.", "chrániče sluchu "],
+    ["protiřez\\.", "protiporezové "], ["protiporez\\.", "protiporezové "], ["dl\\.\\s*r\\.", "dlhý rukáv"], ["dl\\.(?=\\s*rukáv)", "dlhý"],
+    ["nepudr\\.", "nepúdrované "], ["nepud\\.", "nepúdrované "], ["pudr\\.", "púdrované "], ["nitril\\.", "nitrilové "],
+    ["jednoraz\\.", "jednorazové "], ["jednor\\.", "jednorazové "], ["celomáč\\.", "celomáčané "], ["polomáč\\.", "polomáčané "], ["máč\\.", "máčané "],
+    ["celokož\\.", "celokožené "], ["samonav\\.", "samonavíjací "], ["zachyt\\.", "zachytávač "], ["dielektr\\.", "dielektrické "],
+    ["(?:úplet|úpet)\\.\\s*manž\\.?", "úpletová manžeta"], ["bez\\s+manž\\.", "bez manžety"], ["manž\\.", "manžeta"], ["rukav\\.", "rukavice "], ["zdrav\\.", "zdravotnícka "],
+    ["vent\\.", "s ventilom "], ["polom\\.(?=\\s)", "polomáčané"], ["oboustr\\.", "obojstranná "], ["neprem(?:ok)?\\.", "nepremokavé "],
+    ["pán\\.", "pánsky "], ["bezp\\.$", "bezpečnostná"], ["zvar\\.", "zváračská "], ["dioptr\\.", "dioptrické "], ["ošet\\.", "ošetrujúci "], ["náhr\\.\\s*filtr\\b", "náhradný filter"]]
+    .map(([a, b]) => [new RegExp("(?<!\\p{L})" + a, "giu"), b])];
 function autoTitle(p) {
   let n = p.name.replace(/\s+/g, " ").trim();
   for (const [re, to] of SKRATKY) n = n.replace(re, to);
   n = n.replace(/\s+/g, " ").trim();
+  n = n[0].toUpperCase() + n.slice(1);
   const c = prodCat(p), T = TYP[c], parts = [n];
   const obuvKat = c === "s1-s1p-s3-ocelovou-vystuzou" || c === "o1-o2-bez-ocelovej-spice";
   if (T && !T[0].test(n) && (!TYP_SLOVO.test(n) || (obuvKat && OBUV_SLOVO.test(n)))) parts.push(T[1]);
