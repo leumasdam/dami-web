@@ -305,11 +305,13 @@ const VYBERY = [
     p => /polo/i.test(p.name) && /dlh|dl\.\s?r|\bLS\b/i.test(p.name)],
   ["akcie", "all", "Akcie a zľavy", "– oblečenie a obuv so zníženou cenou",
     p => p.price > 0 && p.was > p.price],
+  ["zateplene-vesty", "vesty", "Zateplené a zimné vesty", "– pánske aj dámske, prešívané, softshellové a fleecové",
+    p => /zateplen|zimn|prešív|presiv|hybrid|softshell|fleece|podšit|kožuš/i.test(p.name + " " + (p.desc || "").slice(0, 300))],
   ["polokosele", "tricka-kosele-polokosele", "Polokošele", "– pánske, dámske, detské aj výstražné",
     p => /polokoše|polo tričko/i.test(p.name) && !/mikin/i.test(p.name)],
 ];
 const SUVIS = { "kucharske-nohavice": ["nohavice-na-gumu", "biele-nohavice"], "zdrav-nohavice": ["nohavice-na-gumu", "biele-nohavice"], nohavice: ["biele-nohavice"],
-  "tricka-polokosele": ["polokosele", "polokosele-s-dlhym-rukavom"] };
+  "tricka-polokosele": ["polokosele", "polokosele-s-dlhym-rukavom"], vesty: ["zateplene-vesty"] };
 const velkeOdkaz = (key, filt) => {
   if (filt) return "";
   const l = [...(VELKE_KAT.has(key) ? [["nadmerne-velkosti", "Nadmerné veľkosti 4XL až 7XL"], ["damske-pracovne-odevy", "Dámske pracovné odevy"]] : []),
