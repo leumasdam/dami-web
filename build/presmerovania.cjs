@@ -37,6 +37,8 @@ const FIXED = {
   "/reklamacia-tovaru/": ["obchodne-podmienky/#reklamacie", "stránka"], "/kopia-reklamacia-tovaru-1/": ["obchodne-podmienky/#vratenie", "stránka"],
   "/pravidla-ochrany-sukromia/": ["obchodne-podmienky/#udaje", "stránka"], "/velkostne-tabulky/": ["obchodne-podmienky/", "stránka – zatiaľ, kým nebude vlastná stránka veľkostí"],
   "/cart/": ["kosik/", "stránka"], "/gastro-odevy/": ["kucharske-odevy/", "kategória"], "/muzi/": ["muzi/", "rovnaká"], "/zeny/": ["zeny/", "rovnaká"],
+  /* stránka 1 starého výpisu gastro mala v Search Console hlavne dopyty „dámske biele nohavice“ */
+  "/kucharske-odevy/p-1mdgxote/1/": ["biele-nohavice/", "výber podľa dopytov"],
 };
 /* ručne overené náprotivky, kde podobnosť názvu nestačí */
 const MANUAL = { "road-grand-winter": "p/canis-2310-004/", "universe-meteor-s3-s-tvrdenim-plastom-a-kevlarom": "p/canis-2118-131/", "stone-marble-s2-obuv-s-hladkou-kozou": "p/canis-2117-001/", "ponozky-otatara": "p/cerva-03160039/",
