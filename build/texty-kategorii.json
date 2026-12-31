@@ -591,5 +591,14 @@
    "Na stavbu a k ceste sú výstražné polokošele s reflexnými pruhmi. Ak chcete dlhý rukáv, pozrite si polokošele s dlhým rukávom.",
    "Na polokošele vám vyšijeme alebo potlačíme logo firmy. V predajni v Piešťanoch si vyskúšate veľkosť a pozriete farby naživo."
   ]
+ },
+ "akcie": {
+  "title": "Akcie a zľavy na pracovné a gastro oblečenie | DAMI",
+  "desc": "Pracovné a gastro oblečenie so zníženou cenou: {n} produktov od {od}, značky {znacky}. Pri každom vidíte pôvodnú aj akciovú cenu.",
+  "h2": "Akcie a zľavy",
+  "text": [
+   "Na tejto stránke sú produkty, ktoré máme práve so zníženou cenou. Pri každom vidíte pôvodnú cenu aj cenu po zľave. Zoznam sa mení spolu s cenami v e-shope.",
+   "Akciový tovar si môžete pozrieť a vyskúšať aj v predajni v Piešťanoch."
+  ]
  }
 }

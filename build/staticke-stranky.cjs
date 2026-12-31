@@ -258,6 +258,8 @@ const VYBERY = [
       && (/gum/i.test(p.name) || /gum[ao]u? v páse|na gumu|elastick[ýé]m? pás|pás (je )?(na|s) gum|gumou v páse|do gumy|v páse guma|guma v (zadnej časti|páse)/i.test(popisTxt(p)))],
   ["polokosele-s-dlhym-rukavom", "tricka-kosele-polokosele", "Polokošele s dlhým rukávom", "– pánske, dámske aj výstražné",
     p => /polo/i.test(p.name) && /dlh|dl\.\s?r|\bLS\b/i.test(p.name)],
+  ["akcie", "all", "Akcie a zľavy", "– oblečenie a obuv so zníženou cenou",
+    p => p.price > 0 && p.was > p.price],
   ["polokosele", "tricka-kosele-polokosele", "Polokošele", "– pánske, dámske, detské aj výstražné",
     p => /polokoše|polo tričko/i.test(p.name) && !/mikin/i.test(p.name)],
 ];
@@ -376,7 +378,7 @@ for (const k of Object.keys(D.cats)) if (!k.startsWith("zdrav-") && !ROOT_SEC[k]
 for (const [k, out] of catKeys) { write(out + "index.html", catPage(k, out)); add(out, D.sections[k] ? "0.9" : "0.8"); }
 for (const [o, k, t] of TRIEDY_STR) { write(o + "/index.html", catPage(k, o + "/", { trieda: t })); add(o + "/", "0.8"); }
 write("nadmerne-velkosti/index.html", catPage("pracovne", "nadmerne-velkosti/", { velke: true, name: "Pracovné odevy v nadmerných veľkostiach" })); add("nadmerne-velkosti/", "0.8");
-for (const [o, k, name, tail, pred] of VYBERY) { write(o + "/index.html", catPage(k, o + "/", { name, vyber: { pred, tail } })); add(o + "/", "0.7"); }
+for (const [o, k, name, tail, pred] of VYBERY) { if (!catList(k).some(pred)) { console.log("výber bez produktov, stránka sa nevytvorí:", o); continue; } write(o + "/index.html", catPage(k, o + "/", { name, vyber: { pred, tail } })); add(o + "/", "0.7"); }
 write("produkty/index.html", catPage("all", "produkty/", { name: "Všetky produkty", robots: "noindex,follow" }));
 write("oblubene/index.html", catPage("oblubene", "oblubene/", { name: "Obľúbené", robots: "noindex,follow" }));
 
