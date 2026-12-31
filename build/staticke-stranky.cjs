@@ -238,8 +238,13 @@ function catList(key) {
   if (key === "all") return D.products;
   return (D.cats[key]?.products || []).map(id => P[id]).filter(Boolean);
 }
-function catPage(key, out, { name, robots, trieda } = {}) {
-  const list = catList(key).filter(p => !trieda || trMa(p, trieda)), priced = list.filter(p => p.price);
+/* nadmerné veľkosti odevov: 4XL a viac, číselné 64 – 80 (detské 110 – 170 cm sa nepočítajú) */
+const VELKA = s => /^(3XL\/)?[4-8]XL\b/i.test(s) || /^XXXXX?L$/i.test(s) || (+s >= 64 && +s <= 80);
+const VELKE_KAT = new Set(["pracovne", "pracovne-odevy", "nohavice", "do-pasa", "na-traky", "bundy", "zimne-bundy", "sotshellove-bundy", "tricka-kosele-polokosele", "mikiny", "kratasy", "bluzy", "vesty", "reflexne-odevy"]);
+const velkeOdkaz = (key, velke) => velke || !VELKE_KAT.has(key) ? "" : `<p class="ktext__tr">Aj vo veľkých veľkostiach: <a href="nadmerne-velkosti/">pracovné odevy 4XL až 7XL a od veľkosti 64</a></p>`;
+
+function catPage(key, out, { name, robots, trieda, velke } = {}) {
+  const list = catList(key).filter(p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA))), priced = list.filter(p => p.price);
   const nm = name || (trieda && trNazov(trieda)) || SEC_NAME[key] || D.cats[key]?.name || key;
   const min = priced.length ? Math.min(...priced.map(p => p.price)) : 0;
   const bc = new Map(); list.forEach(p => p.brand && bc.set(p.brand, (bc.get(p.brand) || 0) + 1));
@@ -249,7 +254,7 @@ function catPage(key, out, { name, robots, trieda } = {}) {
   const desc = T ? cut(fill(T.desc), 160) : cut(`${nm}: ${list.length} produktov${min ? " od " + eur(min) : ""}${brands.length ? ", značky " + brands.join(", ") : ""}. Vyskúšanie v predajni v Piešťanoch, doprava 3,90 €.`, 158);
   const sec = D.sections[key] ? key : sectionOf(key);
   const cr = [["Domov", ""]]; if (sec && sec !== key) cr.push([D.sections[sec].name, catPath(sec)]);
-  if (trieda && sec !== key) cr.push([D.cats[key].name, key + "/"]); if (trieda && sec === key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
+  if (trieda && sec !== key) cr.push([D.cats[key].name, key + "/"]); if ((trieda || velke) && sec === key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
   const top = list.slice(0, 48);
   const itemLd = { "@context": "https://schema.org", "@type": "ItemList", numberOfItems: list.length, itemListElement: top.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) };
   const hero = `<div class="ssr"><h1>${esc(nm)}</h1><p>${list.length} produktov${min ? " od " + esc(eur(min)) : ""}</p></div>`;
@@ -260,11 +265,11 @@ function catPage(key, out, { name, robots, trieda } = {}) {
     : D.sections[key] ? [...new Set([...top, ...list.filter(p => !p.cats.some(maStranku))])] : list;
   const grid = vsetky.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n");
   return page("kategoria", {
-    title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
+    title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}), ...(velke ? { DAMI_VELKE: 1 } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
     head: SSR_CSS + ld(crumbsLd(cr)) + (key === "all" ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
-      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}${trOdkazy(key, trieda)}</section>$1` : "$1"),
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}${trOdkazy(key, trieda)}${velkeOdkaz(key, velke)}</section>$1` : "$1"),
   });
 }
 
@@ -321,6 +326,7 @@ for (const [k, s] of Object.entries(D.sections)) if (k !== "zdravotnictvo") catK
 for (const k of Object.keys(D.cats)) if (!k.startsWith("zdrav-") && !ROOT_SEC[k] && D.cats[k].products.length) catKeys.push([k, k + "/"]);
 for (const [k, out] of catKeys) { write(out + "index.html", catPage(k, out)); add(out, D.sections[k] ? "0.9" : "0.8"); }
 for (const [o, k, t] of TRIEDY_STR) { write(o + "/index.html", catPage(k, o + "/", { trieda: t })); add(o + "/", "0.8"); }
+write("nadmerne-velkosti/index.html", catPage("pracovne", "nadmerne-velkosti/", { velke: true, name: "Pracovné odevy v nadmerných veľkostiach" })); add("nadmerne-velkosti/", "0.8");
 write("produkty/index.html", catPage("all", "produkty/", { name: "Všetky produkty", robots: "noindex,follow" }));
 write("oblubene/index.html", catPage("oblubene", "oblubene/", { name: "Obľúbené", robots: "noindex,follow" }));
 
