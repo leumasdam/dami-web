@@ -403,7 +403,12 @@
   "title": "Tenké bavlnené rukavice Kitte, za 0,40 € | DAMI",
   "desc": "Tenké bavlnené rukavice Kitte z jemného bieleného úpletu, bez manžety, veľkosti 6 – 13. Za 0,40 €, predajňa v Piešťanoch.",
   "uvod": "Tenké biele rukavice Kitte z jemného bavlneného úpletu, bez manžety. Hodia sa na ľahkú prácu, manipuláciu s tovarom alebo pod iné rukavice. Vyrábajú sa vo veľkostiach 6 až 13.",
-  "suvisiace": []
+  "suvisiace": [
+   "vm-1020r",
+   "malfini-w55",
+   "klobucik-classic-304",
+   "pracovne-nohavice-vision-tarmac-na-traky"
+  ]
  },
  "canis-1110-051": {
   "title": "Výstražná zimná bunda CXS LUTON, reflexná | DAMI",
@@ -515,101 +520,397 @@
  "canis-2310-004": {
   "title": "CXS ROAD GRAND WINTER – zimná členková obuv O1 | DAMI",
   "desc": "Zimná členková pracovná obuv CXS ROAD GRAND WINTER, izolácia proti chladu, protišmyková podošva odolná olejom. Veľkosti 37 – 48. Predajňa v Piešťanoch.",
-  "uvod": "Zateplená členková obuv na prácu vonku v zime aj na bežné nosenie. Podošva izoluje proti chladu, nešmýka sa a je odolná voči olejom. Obuv spĺňa normu EN ISO 20347 (pracovná obuv bez ochrannej špice) s označením OB E FO CI SRA. Vyrába sa vo veľkostiach 37 až 48."
+  "uvod": "Zateplená členková obuv na prácu vonku v zime aj na bežné nosenie. Podošva izoluje proti chladu, nešmýka sa a je odolná voči olejom. Obuv spĺňa normu EN ISO 20347 (pracovná obuv bez ochrannej špice) s označením OB E FO CI SRA. Vyrába sa vo veľkostiach 37 až 48.",
+  "suvisiace": [
+   "vlozka-do-obuvi-zateplena-s-hlinikovou-foliou-strihacia-vel-36-46",
+   "vm-3700",
+   "venator-ii-nohavice-s-elastanom",
+   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10"
+  ]
  },
  "rondon-s-dlhym-rukavom-somerset-chefs": {
   "title": "Kuchársky rondon s dlhým rukávom, biely aj čierny | DAMI",
   "desc": "Unisex kuchársky rondon s dlhým rukávom, odnímateľné gombíky, vetracie otvory, 65 % polyester a 35 % bavlna. Biely aj čierny, S – XXXL.",
-  "uvod": "Klasický kuchársky rondon s dlhým rukávom a vysokým golierom v unisex strihu. Je obojstranný a gombíky sa dajú vybrať a vymeniť. Má vrecko na rukáve, vetracie otvory na manžetách a látku 65 % polyester a 35 % bavlna (190 g/m²), ktorá sa nezráža a drží farbu aj po mnohých praniach. Biely aj čierny, veľkosti S až XXXL."
+  "uvod": "Klasický kuchársky rondon s dlhým rukávom a vysokým golierom v unisex strihu. Je obojstranný a gombíky sa dajú vybrať a vymeniť. Má vrecko na rukáve, vetracie otvory na manžetách a látku 65 % polyester a 35 % bavlna (190 g/m²), ktorá sa nezráža a drží farbu aj po mnohých praniach. Biely aj čierny, veľkosti S až XXXL.",
+  "suvisiace": [
+   "kucharske-pruzkovane-nohavice-enrico-giblors",
+   "ponco-zastera-zefiro-giblors",
+   "cerva-03140006",
+   "kucharska-obuv-900-6660-o1"
+  ]
  },
  "gumaky-troncheto": {
   "title": "Nízke gumáky TRONCHETTO – zelené, čierne, biele | DAMI",
   "desc": "Nízke PVC gumáky TRONCHETTO OB SRA s protišmykovou podošvou, do záhrady aj na farmu. Zelené, čierne a biele, veľkosti 36 – 47.",
-  "uvod": "Nízke gumáky z PVC, ktoré sa rýchlo obujú a ľahko umyjú, ideálne do záhrady a na farmu. Spĺňajú normu EN ISO 20347 s označením OB SRA (protišmyková podošva). Máme ich v zelenej, čiernej a bielej farbe vo veľkostiach 36 až 47."
+  "uvod": "Nízke gumáky z PVC, ktoré sa rýchlo obujú a ľahko umyjú, ideálne do záhrady a na farmu. Spĺňajú normu EN ISO 20347 s označením OB SRA (protišmyková podošva). Máme ich v zelenej, čiernej a bielej farbe vo veľkostiach 36 až 47.",
+  "suvisiace": [
+   "cerva-03010466",
+   "buddy-rukavice-tenke",
+   "cool-trend-nohavice-do-pasa-sivo-oranzove",
+   "snurky-ploche-90-125-155cm"
+  ]
  },
  "kucharske-nohavice-plutone-giblors": {
   "title": "Kuchárske nohavice PLUTONE Giblors, guma so šnúrkou | DAMI",
   "desc": "Kuchárske nohavice Giblors PLUTONE s elastickým pásom a šnúrkou, bočné aj zadné vrecko, slim fit. Veľkosti S – 5XL.",
-  "uvod": "Talianske kuchárske nohavice s elastickým pásom a šnúrkou, takže sa ľahko obliekajú a nepotrebujú opasok. Majú dve bočné vrecká, jedno zadné a užší strih slim fit. Biele sú zo 100 % bavlneného gabardénu, čierne zo zmesi 65 % polyester a 35 % bavlna. Vyrábajú sa vo veľkostiach S až 5XL."
+  "uvod": "Talianske kuchárske nohavice s elastickým pásom a šnúrkou, takže sa ľahko obliekajú a nepotrebujú opasok. Majú dve bočné vrecká, jedno zadné a užší strih slim fit. Biele sú zo 100 % bavlneného gabardénu, čierne zo zmesi 65 % polyester a 35 % bavlna. Vyrábajú sa vo veľkostiach S až 5XL.",
+  "suvisiace": [
+   "kucharsky-rondon-cierny-c733-kratky-rukav-a-cvoky",
+   "zastera-do-pasa-cierna-kratka-s-vreckom",
+   "cerva-03140005",
+   "slapky-ardon-rjuno-white"
+  ]
  },
  "canis-1170-005": {
   "title": "Gumená zástera GUSTAV s náprsenkou, 90 × 120 cm | DAMI",
   "desc": "Nepremokavá zástera CXS GUSTAV s náprsenkou z PVC, 90 × 120 cm, zelená, biela a čierna. Na umývanie, do mäsiarne aj na farmu.",
-  "uvod": "Nepremokavá zástera s náprsenkou z materiálu 64 % PVC a 36 % polyester. Chráni oblečenie pred vodou a nečistotou pri umývaní, v mäsiarni, na farme aj pri upratovaní. Rozmer 90 × 120 cm, v zelenej, bielej a čiernej farbe."
+  "uvod": "Nepremokavá zástera s náprsenkou z materiálu 64 % PVC a 36 % polyester. Chráni oblečenie pred vodou a nečistotou pri umývaní, v mäsiarni, na farme aj pri upratovaní. Rozmer 90 × 120 cm, v zelenej, bielej a čiernej farbe.",
+  "suvisiace": [
+   "kucharsky-rondon-cierny-c733-kratky-rukav-a-cvoky",
+   "kucharske-nohavice-hruby-pruzok",
+   "cerva-03140053",
+   "slapky-ardon-rjuno-white"
+  ]
  },
  "canis-1820-002": {
   "title": "Čiapka so šiltom CXS PHIL, 100 % bavlna | DAMI",
   "desc": "Bavlnená šiltovka CXS PHIL, univerzálna veľkosť, biela, svetlomodrá, tmavomodrá a čierna. Aj s vyšitým logom.",
-  "uvod": "Jednoduchá šiltovka zo 100 % bavlny (160 g/m²) v univerzálnej veľkosti. Hodí sa do práce vonku, do skladu aj ako súčasť jednotného oblečenia, biela aj do potravinárskej prevádzky. Farby biela, svetlomodrá, tmavomodrá a čierna. Na šiltovku vám vyšijeme logo."
+  "uvod": "Jednoduchá šiltovka zo 100 % bavlny (160 g/m²) v univerzálnej veľkosti. Hodí sa do práce vonku, do skladu aj ako súčasť jednotného oblečenia, biela aj do potravinárskej prevádzky. Farby biela, svetlomodrá, tmavomodrá a čierna. Na šiltovku vám vyšijeme logo.",
+  "suvisiace": [
+   "malfini-110",
+   "indianapolis-mikina-panska",
+   "pilot-bunda-emerton",
+   "rukavice-cxs-industry-roxy-winter-zimni-macene-v-latexu"
+  ]
  },
  "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10": {
   "title": "Zimné rukavice ROXY WINTER máčané v latexe | DAMI",
   "desc": "Zimné pracovné rukavice ROXY WINTER s dlaňou máčanou v latexe, protišmykové, EN 511 a EN 388. Do mrazu, vlhka aj na stavbu.",
-  "uvod": "Zateplené pracovné rukavice z česaného akrylového úpletu, dlaň a prsty sú potiahnuté latexom, ktorý dobre drží aj vo vlhku a pri oleji. Sú určené na prácu v chlade, na stavbu a do ľahkého priemyslu. Spĺňajú normy EN 511 (ochrana proti chladu) a EN 388 (mechanické riziká)."
+  "uvod": "Zateplené pracovné rukavice z česaného akrylového úpletu, dlaň a prsty sú potiahnuté latexom, ktorý dobre drží aj vo vlhku a pri oleji. Sú určené na prácu v chlade, na stavbu a do ľahkého priemyslu. Spĺňajú normy EN 511 (ochrana proti chladu) a EN 388 (mechanické riziká).",
+  "suvisiace": [
+   "cerva-01010005",
+   "crambe-softshellova-bunda",
+   "malfini-306",
+   "cool-trend-nohavice-na-traky"
+  ]
  },
  "cerva-03020205": {
   "title": "CHENA – pánske bavlnené nohavice na voľný čas | DAMI",
   "desc": "Pánske voľnočasové nohavice CHENA zo 100 % bavlny, 220 g/m², moderný strih s originálnymi vreckami. Béžová, čierna, olivová a sivá, S – XXL.",
-  "uvod": "Pohodlné pánske nohavice na voľný čas aj ľahšiu prácu, zo 100 % bavlny s gramážou 220 g/m². Majú moderný strih a prepracované vrecká. Perú sa na 40 °C. Farby béžová, čierna, olivová a sivá, veľkosti S až XXL."
+  "uvod": "Pohodlné pánske nohavice na voľný čas aj ľahšiu prácu, zo 100 % bavlny s gramážou 220 g/m². Majú moderný strih a prepracované vrecká. Perú sa na 40 °C. Farby béžová, čierna, olivová a sivá, veľkosti S až XXL.",
+  "suvisiace": [
+   "malfini-109",
+   "malfini-417",
+   "cerva-01010004",
+   "malfini-b07"
+  ]
  },
  "desman-bunda": {
   "title": "Bunda CXS FLINT, pánska zimná s kapucňou | DAMI",
   "desc": "Pánska zimná bunda CXS FLINT, fleecová podšívka, kapucňa, reflexné doplnky, čierno-sivá. Veľkosti S – 3XL. Predajňa v Piešťanoch.",
-  "uvod": "Pánska zimná bunda z kombinovaných materiálov so zateplením vpredu aj vzadu a fleecovou podšívkou. Má pevnú kapucňu, dve spodné vrecká a náprsné vrecko na zips, vnútorné vrecko a pružné manžety na rukávoch aj v páse. Reflexné doplnky zlepšujú viditeľnosť za šera. Čierno-sivá, veľkosti S až 3XL."
+  "uvod": "Pánska zimná bunda z kombinovaných materiálov so zateplením vpredu aj vzadu a fleecovou podšívkou. Má pevnú kapucňu, dve spodné vrecká a náprsné vrecko na zips, vnútorné vrecko a pružné manžety na rukávoch aj v páse. Reflexné doplnky zlepšujú viditeľnosť za šera. Čierno-sivá, veľkosti S až 3XL.",
+  "suvisiace": [
+   "luxy-josef-nohavice-do-pasa",
+   "viva-mikina",
+   "paton-zvaracske-rukavice",
+   "malfini-306"
+  ]
  },
  "damske-nohavice-s-elastanom-erin": {
   "title": "Dámske biele nohavice s elastánom ERIN | DAMI",
   "desc": "Dámske biele nohavice ERIN s elastánom, čiastočne elastický pás, do ambulancie, kúpeľov aj gastra. Veľkosti 36 – 60.",
-  "uvod": "Biele dámske nohavice so 3 % elastánu, ktoré sa pri pohybe prispôsobia. Pás je čiastočne elastický s pútkami na opasok, majú dve predné vrecká, zadné vrecko a bočné rozparky dole. Hodia sa do ambulancie, lekárne, kúpeľov, sociálnych zariadení aj do gastra. Veľkosti 36 až 60."
+  "uvod": "Biele dámske nohavice so 3 % elastánu, ktoré sa pri pohybe prispôsobia. Pás je čiastočne elastický s pútkami na opasok, majú dve predné vrecká, zadné vrecko a bočné rozparky dole. Hodia sa do ambulancie, lekárne, kúpeľov, sociálnych zariadení aj do gastra. Veľkosti 36 až 60.",
+  "suvisiace": [
+   "kucharsky-rondon-adriano-s-dlhym-rukavom-giblors",
+   "zastera-do-pasa-biela",
+   "cerva-03140006",
+   "festivalove-damske-papuce-batz-zamira"
+  ]
  },
  "cerva-03020167": {
   "title": "FF CARL nohavice do pása s vreckami na nákolenníky | DAMI",
   "desc": "Pracovné nohavice FF CARL BE-01-003 do pása, zosilnené kolená s vreckami na nákolenníky, 80 % polyester. Šesť farieb, veľkosti 46 – 64.",
-  "uvod": "Pracovné nohavice do pása s množstvom vreciek a zosilnenými kolenami, do ktorých sa dajú vložiť nákolenníky. Materiál 80 % polyester a 20 % bavlna (235 g/m²) je odolný a pere sa na 40 °C. Vyrábajú sa v šiestich farebných kombináciách vrátane bielo-sivej pre maliarov, veľkosti 46 až 64."
+  "uvod": "Pracovné nohavice do pása s množstvom vreciek a zosilnenými kolenami, do ktorých sa dajú vložiť nákolenníky. Materiál 80 % polyester a 20 % bavlna (235 g/m²) je odolný a pere sa na 40 °C. Vyrábajú sa v šiestich farebných kombináciách vrátane bielo-sivej pre maliarov, veľkosti 46 až 64.",
+  "suvisiace": [
+   "tim-flanelova-kosela",
+   "malfini-410",
+   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10",
+   "bezpecnostna-obuv-nebraska-4760-s1p"
+  ]
  },
  "canis-2250-023-109": {
   "title": "Nazúvaky CXS TREND unisex z EVA, biele aj čierne | DAMI",
   "desc": "Ľahké nazúvaky CXS TREND z EVA, perforované, s pätovým pásikom a protišmykovou podošvou. Unisex, veľkosti 36 – 48.",
-  "uvod": "Ľahké nazúvaky z materiálu EVA na celodenné nosenie v kuchyni, ambulancii aj doma. Perforácia vpredu ich vetrá, pätový pásik drží nohu pri chôdzi a podošva sa nešmýka na suchom ani mokrom povrchu. Ľahko sa umývajú. Bielo-sivé alebo čierne, veľkosti 36 až 48."
+  "uvod": "Ľahké nazúvaky z materiálu EVA na celodenné nosenie v kuchyni, ambulancii aj doma. Perforácia vpredu ich vetrá, pätový pásik drží nohu pri chôdzi a podošva sa nešmýka na suchom ani mokrom povrchu. Ľahko sa umývajú. Bielo-sivé alebo čierne, veľkosti 36 až 48.",
+  "suvisiace": [
+   "elegantne-nohavice-giorgia-giblors",
+   "bambino-zdravotnicka-bluza-srdiecka",
+   "ponco-zastera-zefiro-giblors",
+   "cerva-03140006"
+  ]
  },
  "overland-zateplena-vesta-panska": {
   "title": "OVERLAND – pánska zateplená vesta s kapucňou | DAMI",
   "desc": "Pánska zateplená vesta CXS OVERLAND s kapucňou, reflexnými doplnkami a vreckami na zips. Veľkosti XS – 4XL.",
-  "uvod": "Zateplená pánska vesta, ktorá udrží teplo v tele a nechá voľnosť rukám. Má kapucňu napevno so šnúrkou, reflexné doplnky okolo zipsu a vreciek a pružný úplet na spodnom okraji. Dve spodné vrecká sa zapínajú na zips. Veľkosti XS až 4XL."
+  "uvod": "Zateplená pánska vesta, ktorá udrží teplo v tele a nechá voľnosť rukám. Má kapucňu napevno so šnúrkou, reflexné doplnky okolo zipsu a vreciek a pružný úplet na spodnom okraji. Dve spodné vrecká sa zapínajú na zips. Veľkosti XS až 4XL.",
+  "suvisiace": [
+   "cool-trend-nohavice-na-traky",
+   "malfini-410",
+   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10",
+   "malfini-304"
+  ]
  },
  "volnocasova-obuv-barbados": {
   "title": "Textilné poltopánky BARBADOS na voľný čas | DAMI",
   "desc": "Ľahké priedušné poltopánky CXS BARBADOS s textilným zvrškom a podošvou z phylonu a gumy. Čierne a smotanové, 36 – 48.",
-  "uvod": "Ľahká textilná poltopánka na voľný čas a celodenné nosenie. Zvršok z textilu a TPU dobre vetrá, podošva z phylonu a gumy je pružná a mäkká. Čierna alebo smotanová, veľkosti 36 až 48."
+  "uvod": "Ľahká textilná poltopánka na voľný čas a celodenné nosenie. Zvršok z textilu a TPU dobre vetrá, podošva z phylonu a gumy je pružná a mäkká. Čierna alebo smotanová, veľkosti 36 až 48.",
+  "suvisiace": [
+   "snurky-ploche-strong-90-125-155cm",
+   "krem-cierny-hydrofobny",
+   "luxy-josef-nohavice-do-pasa",
+   "rukavice-cxs-industry-roxy-winter-zimni-macene-v-latexu"
+  ]
  },
  "malfini-122": {
   "title": "Dámske tričko MALFINI Pure 122, 30 farieb, aj s potlačou | DAMI",
   "desc": "Dámske bavlnené tričko MALFINI Pure 122, 150 g/m², zľahka vypasované, 30 farieb, XS – 3XL. Aj s potlačou alebo logom.",
-  "uvod": "Zľahka vypasované dámske tričko zo 100 % bavlny s gramážou 150 g/m² a silikónovou úpravou, vďaka ktorej je na dotyk mäkké. Má bočné švy a spevnené ramená. Vyrába sa v 30 farbách vo veľkostiach XS až 3XL a dá sa potlačiť sieťotlačou aj digitálne. Firme naň dáme logo celého tímu."
+  "uvod": "Zľahka vypasované dámske tričko zo 100 % bavlny s gramážou 150 g/m² a silikónovou úpravou, vďaka ktorej je na dotyk mäkké. Má bočné švy a spevnené ramená. Vyrába sa v 30 farbách vo veľkostiach XS až 3XL a dá sa potlačiť sieťotlačou aj digitálne. Firme naň dáme logo celého tímu.",
+  "suvisiace": [
+   "pracovne-nohavice-vision-tarmac-na-traky",
+   "mikina-crambe-hoodie",
+   "malfini-306",
+   "paton-zvaracske-rukavice"
+  ]
  },
  "tunika-eros-giblors": {
   "title": "Pánska tunika EROS Giblors do ambulancie a wellness | DAMI",
   "desc": "Pánska tunika Giblors EROS z priedušnej piketovej pleteniny, rýchloschnúca, slim fit, 3 vrecká. Do salónu, kúpeľov aj zubnej ambulancie.",
-  "uvod": "Športovo strihaná pánska tunika z priedušnej piketovej pleteniny (100 % polyester), ktorá rýchlo schne a drží tvar aj farbu pri praní na vysoké teploty. Má krátke rukávy, výstrih do V, vrecko na perá a dve vrecká. Hodí sa do salónov, kúpeľov, masáží aj zubných ambulancií. Veľkosti S až 4XL."
+  "uvod": "Športovo strihaná pánska tunika z priedušnej piketovej pleteniny (100 % polyester), ktorá rýchlo schne a drží tvar aj farbu pri praní na vysoké teploty. Má krátke rukávy, výstrih do V, vrecko na perá a dve vrecká. Hodí sa do salónov, kúpeľov, masáží aj zubných ambulancií. Veľkosti S až 4XL.",
+  "suvisiace": [
+   "kucharske-nohavice-pruzok",
+   "zastera-do-pasa-cierna",
+   "kucharska-obuv-900-6660-o1",
+   "cerva-03140053"
+  ]
  },
  "kucharsky-rondon-thiago-s-kratkym-rukavom-giblors": {
   "title": "Rondon THIAGO Giblors, krátky rukáv, sieťovina na chrbte | DAMI",
   "desc": "Kuchársky rondon Giblors THIAGO s krátkym rukávom, skryté patentky, priedušná sieťovina na chrbte, slim fit. Veľkosti S – 5XL.",
-  "uvod": "Obľúbený rondon talianskej značky Giblors s krátkym rukávom a mandarínkovým golierom. Celý chrbát je z priedušnej čiernej sieťoviny, takže sa v ňom pri sporáku menej potíte. Zapína sa na skryté patentky, má náprsné vrecko a látku 65 % polyester a 35 % bavlna, ktorá znesie pranie na vysoké teploty. Veľkosti S až 5XL."
+  "uvod": "Obľúbený rondon talianskej značky Giblors s krátkym rukávom a mandarínkovým golierom. Celý chrbát je z priedušnej čiernej sieťoviny, takže sa v ňom pri sporáku menej potíte. Zapína sa na skryté patentky, má náprsné vrecko a látku 65 % polyester a 35 % bavlna, ktorá znesie pranie na vysoké teploty. Veľkosti S až 5XL.",
+  "suvisiace": [
+   "kucharske-pruzkovane-nohavice-ivan-giblors",
+   "zastera-do-pasa-pepito-siroka",
+   "cerva-03140006",
+   "a91-112-10-b"
+  ]
  },
  "canis-1210-126": {
   "title": "Bunda CXS 4ENVI PORTLAND, zimná z recyklovaných fliaš | DAMI",
   "desc": "Pánska zimná bunda CXS 4ENVI PORTLAND z recyklovaného polyesteru, reflexné doplnky, 5 vreciek. Štyri farby, S – 5XL.",
-  "uvod": "Pánska zateplená bunda z recyklovaného polyesteru vyrobeného z plastových fliaš, na prácu aj voľný čas. Má náprsné a bočné vrecká na zips, vnútorné vrecko, jemné pružné manžety a lem a reflexné doplnky. Tmavomodrá, khaki, tmavosivá alebo čierna, veľkosti S až 5XL."
+  "uvod": "Pánska zateplená bunda z recyklovaného polyesteru vyrobeného z plastových fliaš, na prácu aj voľný čas. Má náprsné a bočné vrecká na zips, vnútorné vrecko, jemné pružné manžety a lem a reflexné doplnky. Tmavomodrá, khaki, tmavosivá alebo čierna, veľkosti S až 5XL.",
+  "suvisiace": [
+   "luxy-josef-nohavice-do-pasa",
+   "viva-mikina",
+   "paton-zvaracske-rukavice",
+   "malfini-306"
+  ]
  },
  "canis-1220-013": {
   "title": "Bunda CXS VEGAS, zimná softshell s membránou | DAMI",
   "desc": "Pánska zimná softshellová bunda CXS VEGAS, membrána TPU, vodný stĺpec 10 000 mm, fleecová podšívka. Štyri farby, XS – 6XL.",
-  "uvod": "Zimná softshellová bunda s TPU membránou, ktorá odolá vode (vodný stĺpec 10 000 mm) a zároveň odvádza pot (paropriepustnosť 3 000 g/m² za 24 hodín). Má zateplenie 150 g/m², fleecovú podšívku a reflexné doplnky. Žlto-čierna, červeno-čierna, modro-čierna alebo čierna, veľkosti XS až 6XL."
+  "uvod": "Zimná softshellová bunda s TPU membránou, ktorá odolá vode (vodný stĺpec 10 000 mm) a zároveň odvádza pot (paropriepustnosť 3 000 g/m² za 24 hodín). Má zateplenie 150 g/m², fleecovú podšívku a reflexné doplnky. Žlto-čierna, červeno-čierna, modro-čierna alebo čierna, veľkosti XS až 6XL.",
+  "suvisiace": [
+   "cool-trend-nohavice-do-pasa-sivo-oranzove",
+   "malfini-415",
+   "vm-2140",
+   "malfini-301"
+  ]
  },
  "canis-1210-098": {
   "title": "Bunda CXS IRVINE, dámska zimná s reflexnými doplnkami | DAMI",
   "desc": "Dámska zimná bunda CXS IRVINE, sivo-čierna, reflexné doplnky, norma EN 14058 (ochrana v chladnom prostredí). Veľkosti XS – 3XL.",
-  "uvod": "Dámska zateplená bunda na prácu vonku v zime. Spĺňa normu EN 14058 pre odevy do chladného prostredia, reflexné doplnky zlepšujú viditeľnosť za šera. Sivo-čierna, veľkosti XS až 3XL. Máme aj pánsky model IRVINE."
+  "uvod": "Dámska zateplená bunda na prácu vonku v zime. Spĺňa normu EN 14058 pre odevy do chladného prostredia, reflexné doplnky zlepšujú viditeľnosť za šera. Sivo-čierna, veľkosti XS až 3XL. Máme aj pánsky model IRVINE.",
+  "suvisiace": [
+   "orion-teodor-pevne-nohavice-do-pasa",
+   "cape-prechodna-bunda-damska",
+   "atg-r-macane-rukavice-maxifoam-r-lite-34-900",
+   "ciapka-s-plastovu-vystuhu-cxs-callum-zlta-oranzova"
+  ]
+ },
+ "krem-cierny-hydrofobny": {
+  "title": "Čierny hydrofóbny krém na obuv, 250 g | DAMI",
+  "desc": "Čierny hydrofóbny krém na pracovnú obuv, 250 g. Chráni kožu proti vode a nečistotám a oživuje jej vzhľad.",
+  "uvod": "Ošetrujúci krém na čiernu koženú obuv v balení 250 g. Vytvára na povrchu ochrannú vrstvu proti vode a znečisteniu a oživuje vzhľad materiálu. Pravidelné ošetrenie predĺži životnosť pracovnej obuvi.",
+  "suvisiace": [
+   "snurky-ploche-strong-90-125-155cm",
+   "impregnacia-water-stop-300ml",
+   "zimna-pracovna-obuv-sheffield-2890-o2w",
+   "bezpecnostna-obuv-ardon-rsoftex-high-s1p"
+  ]
+ },
+ "archa-942-2460-o1-fo": {
+  "title": "Pracovná obuv ARCHA O2 FO, vegánsky zvršok | DAMI",
+  "desc": "Ľahká pracovná obuv ARCHA bez oceľovej špice, vegánsky zvršok, mäkká stielka, EN ISO 20347 O2 FO SRC. Veľkosti 35 – 48.",
+  "uvod": "Pracovná poltopánka bez ochrannej špice do skladu, obchodu či dielne. Vegánsky zvršok s materiálom CORDURA odvádza pot a rýchlo schne, podšívka je vzdušná a stielka mäkká. Obuv bez ochrannej špice podľa normy EN ISO 20347 s označením O2 FO SRC: uzavretá päta, antistatická úprava, odolnosť proti vode a podošva odolná olejom a pošmyknutiu. Veľkosti 35 až 48.",
+  "suvisiace": [
+   "vm-3600",
+   "snurky-ploche-90-125-155cm",
+   "cool-trend-nohavice-na-traky",
+   "buddy-rukavice-tenke"
+  ]
+ },
+ "arles-947-4660-o2-fo": {
+  "title": "Pracovná obuv ARLES O2 FO, bez oceľovej špice | DAMI",
+  "desc": "Pracovná obuv ARLES bez ochrannej špice, priedušný vegánsky zvršok, mäkká stielka, EN ISO 20347 O2 FO SRC. Veľkosti 36 – 48.",
+  "uvod": "Ľahká pracovná obuv bez ochrannej špice s priedušným vegánskym zvrškom, vzdušnou podšívkou a mäkkou stielkou. Obuv bez ochrannej špice podľa normy EN ISO 20347 s označením O2 FO SRC: uzavretá päta, antistatická úprava, odolnosť proti vode a podošva odolná olejom a pošmyknutiu. Veľkosti 36 až 48.",
+  "suvisiace": [
+   "krem-cierny-hydrofobny",
+   "vkladacia-stielka-z-pamatovej-peny-s-oporou-klenby-3009",
+   "orion-teodor-pevne-nohavice-do-pasa",
+   "cerva-01010004"
+  ]
+ },
+ "arminius-946-6160-o2-fo": {
+  "title": "Pracovná členková obuv O2 FO, bez oceľovej špice | DAMI",
+  "desc": "Členková pracovná obuv bez oceľovej špice, odolný vegánsky zvršok s CORDUROU, EN ISO 20347 O2 FO SRC. Veľkosti 36 – 48.",
+  "uvod": "Členková pracovná obuv bez ochrannej špice s odolným vegánskym zvrškom a materiálom CORDURA, vzdušnou podšívkou a mäkkou stielkou. Obuv bez ochrannej špice podľa normy EN ISO 20347 s označením O2 FO SRC: uzavretá päta, antistatická úprava, odolnosť proti vode a podošva odolná olejom a pošmyknutiu. Veľkosti 36 až 48.",
+  "suvisiace": [
+   "elasticke-snurky-3105",
+   "impregnacia-water-stop-300ml",
+   "pracovne-nohavice-vision-tarmac-na-traky",
+   "atg-r-macane-rukavice-maxifoam-r-lite-34-900"
+  ]
+ },
+ "cape-prechodna-bunda-damska": {
+  "title": "CAPE – dámska prechodná bunda s kapucňou | DAMI",
+  "desc": "Dámska predĺžená prechodná bunda CXS CAPE z pleteniny, kapucňa, zips, 2 bočné vrecká. Veľkosti XS – 3XL.",
+  "uvod": "Predĺžená dámska bunda z pleteniny na jar a jeseň, do práce aj na voľný čas. Má pevnú kapucňu, zapínanie na zips, rukávy s gumičkou a dve bočné vrecká. Materiál 100 % polyester s gramážou 280 g/m², veľkosti XS až 3XL.",
+  "suvisiace": [
+   "cool-trend-nohavice-do-pasa-sivo-oranzove",
+   "malfini-418",
+   "vm-2140",
+   "malfini-301"
+  ]
+ },
+ "cool-trend-nohavice-na-traky": {
+  "title": "COOL TREND montérky na traky, 100 % bavlna | DAMI",
+  "desc": "Montérky na traky CXS COOL TREND zo 100 % bavlny, zosilnené kolená, vrecká na náradie, reflexné doplnky. Štyri farby, 46 – 66.",
+  "uvod": "Klasické montérky s náprsenkou a pružnými trakmi v športovom strihu. Majú zosilnené kolená, bočné vrecká na náradie, vrecko na náprsenke a gumu v páse. Bavlna 260 g/m² je príjemná na nosenie, reflexné doplnky zlepšujú viditeľnosť. Sivé, čierne, modré alebo biele, veľkosti 46 až 66.",
+  "suvisiace": [
+   "tim-flanelova-kosela",
+   "malfini-410",
+   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10",
+   "bezpecnostna-obuv-nebraska-4760-s1p"
+  ]
+ },
+ "pracovne-kratasy-na-traky-luxy-denis": {
+  "title": "Pracovné kraťasy na traky LUXY DENIS | DAMI",
+  "desc": "Letné montérkové kraťasy s náprsenkou CXS LUXY DENIS, 100 % bavlna, vrecko na meter aj mobil. Veľkosti 46 – 64.",
+  "uvod": "Letné montérky s náprsenkou v krátkej verzii na stavbu, do dielne, skladu aj záhrady. Majú náprsné vrecko na zips, bočné vrecko na skladací meter, vrecko na mobil a traky s gumou vzadu. Bavlnený keper 260 g/m², modro-čierne, veľkosti 46 až 64.",
+  "suvisiace": [
+   "malfini-102",
+   "malfini-415",
+   "vm-2140",
+   "bezpecnostna-obuv-armen-9003-6660-s1-pl"
+  ]
+ },
+ "damske-papuce-batz-trudi-v-bezovej-farbe": {
+  "title": "Batz Trudi – dámske béžové papuče, aj pri vbočenom palci | DAMI",
+  "desc": "Dámske papuče Batz Trudi v béžovej farbe, suchý zips, elastická vložka pri vbočenom palci, vyberateľná stielka. Veľkosti 36 – 41.",
+  "uvod": "Pohodlné dámske papuče Batz do práce na nohách celý deň. Remienok na suchý zips sa prispôsobí nohe a elastická vložka na vnútornej strane uľaví pri vbočenom palci (hallux valgus). Stielka je vyberateľná, takže ju môžete nahradiť vlastnou na mieru. Podpätok 3,5 cm, veľkosti 36 až 41.",
+  "suvisiace": [
+   "kucharske-nohavice-pruzok",
+   "justina-zdravotnicka-bluza",
+   "zastera-do-pasa-cierna-kratka-s-vreckom",
+   "cerva-03140053"
+  ]
+ },
+ "stretch-pracovne-kratasy-s-elastanom": {
+  "title": "STRETCH pracovné kraťasy s elastánom | DAMI",
+  "desc": "Pánske pracovné kraťasy CXS STRETCH, 98 % bavlna a 2 % elastán, multifunkčné vrecká, reflexné doplnky. Veľkosti 46 – 68.",
+  "uvod": "Letné montérkové kraťasy zo strečovej tkaniny, ktorá nebráni v pohybe pri drepoch ani na rebríku. Majú pútka na opasok, vrecko na zips, multifunkčné vrecká na oboch stranách a reflexné doplnky. Materiál 98 % bavlna a 2 % elastán s certifikátom OEKO-TEX, veľkosti 46 až 68.",
+  "suvisiace": [
+   "tim-flanelova-kosela",
+   "buddy-rukavice-tenke",
+   "arles-947-4660-o2-fo",
+   "malfini-304"
+  ]
+ },
+ "canis-2118-131": {
+  "title": "CXS UNIVERSE METEOR S3S – členková bezpečnostná obuv | DAMI",
+  "desc": "Členková bezpečnostná obuv CXS UNIVERSE METEOR v triede S3S, pre mužov aj ženy. Veľkosti 35 – 50.",
+  "uvod": "Členková bezpečnostná obuv v triede S3S, teda s ochrannou špicou, odolnosťou proti prepichnutiu a vode. Vyrába sa vo veľkostiach 35 až 50, takže ju nájdu ženy aj muži s veľkou nohou. V predajni v Piešťanoch si ju môžete vyskúšať.",
+  "suvisiace": [
+   "vm-3600",
+   "snurky-ploche-90-125-155cm",
+   "cool-trend-nohavice-na-traky",
+   "buddy-rukavice-tenke"
+  ]
+ },
+ "venator-ii-nohavice-s-elastanom": {
+  "title": "VENATOR odopínacie nohavice s elastánom | DAMI",
+  "desc": "Pánske nohavice CXS VENATOR s elastánom, odopínacie na kraťasy, bočné vrecká, reflexné doplnky. Čierne a khaki, 46 – 64.",
+  "uvod": "Pánske nohavice na prácu aj voľný čas, ktoré sa dajú odopnúť na kraťasy. Zipsy nohavíc sú farebne odlíšené, takže hneď viete, ktorá je pravá a ktorá ľavá. Majú pružný pás s pútkami, bočné vrecká s chlopňou, vrecko na zips a reflexné doplnky. Materiál 98 % bavlna a 2 % elastán, čierne alebo khaki, veľkosti 46 až 64.",
+  "suvisiace": [
+   "malfini-110",
+   "indianapolis-mikina-panska",
+   "atg-r-macane-rukavice-maxifoam-r-lite-34-900",
+   "bezpecnostna-obuv-ardon-rsoftex-high-s1p"
+  ]
+ },
+ "indianapolis-mikina-panska": {
+  "title": "INDIANAPOLIS – pánska mikina s kapucňou na zips | DAMI",
+  "desc": "Pánska mikina CXS INDIANAPOLIS s kapucňou, oranžové doplnky, reflexné prvky, vrecká na zips. Veľkosti S – 3XL.",
+  "uvod": "Pánska mikina na zips z pleteniny s pevnou kapucňou a doplnkami v kontrastnej oranžovej farbe. Má náprsné vrecko a dve spodné vrecká na zips, sťahovanie v dolnom okraji a reflexné prvky. Materiál 100 % polyester, 280 g/m², veľkosti S až 3XL.",
+  "suvisiace": [
+   "pracovne-nohavice-vision-tarmac-na-traky",
+   "malfini-119",
+   "libra-2v1-bunda-vesta",
+   "malfini-307"
+  ]
+ },
+ "zastera-do-pasa-pepito-siroka": {
+  "title": "Široká zástera do pása pepito, 100 % bavlna | DAMI",
+  "desc": "Široká kuchárska zástera do pása so vzorom pepito, 100 % bavlna, dĺžka 55 cm, pranie na 60 °C.",
+  "uvod": "Kuchárska zástera do pása s klasickým vzorom pepito zo 100 % bavlny s certifikátom OEKO-TEX. Je dlhá 55 cm a s pásikom široká 270 cm, takže sa dá pohodlne uviazať. Perie sa na 60 °C. Ku kuchárskym nohaviciam pepito tvorí jednotný komplet.",
+  "suvisiace": [
+   "kucharsky-rondon-thiago-s-kratkym-rukavom-giblors",
+   "kucharske-nohavice-alan-giblors",
+   "cerva-03140053",
+   "bea-sandal"
+  ]
+ },
+ "canis-1150-026": {
+  "title": "Čiapka NELA, dámska biela do kuchyne | DAMI",
+  "desc": "Biela dámska čiapka CXS NELA do kuchyne, cukrárne a potravinárskej výroby, univerzálna veľkosť.",
+  "uvod": "Biela dámska čiapka do kuchyne, cukrárne a potravinárskej výroby. Udrží vlasy pod kontrolou a má univerzálnu veľkosť.",
+  "suvisiace": [
+   "chefline-rondon-kratky-rukav-cierny-cvoky",
+   "pracovne-kucharske-nohavice-cierne",
+   "zastera-do-pasa-cierna-kratka-s-vreckom",
+   "taruca"
+  ]
+ },
+ "kucharsky-rondon-adriano-s-dlhym-rukavom-giblors": {
+  "title": "Rondon ADRIANO Giblors, dlhý rukáv, odnímateľné gombíky | DAMI",
+  "desc": "Kuchársky rondon Giblors ADRIANO s dlhým rukávom, dvojradové zapínanie, odnímateľné gombíky, slim fit. Veľkosti S – 5XL.",
+  "uvod": "Klasický dvojradový rondon talianskej značky Giblors s dlhým rukávom, zaobleným golierom a vreckom na pero na rukáve. Gombíky sa dajú vybrať pri praní. Biely je zo 100 % bavlny, čierny zo zmesi 65 % polyester a 35 % bavlna. Strih slim fit, veľkosti S až 5XL.",
+  "suvisiace": [
+   "kucharske-nohavice-hruby-pruzok",
+   "zastera-do-pasa-cierna-siroka",
+   "cerva-03140006",
+   "sport-softshellova-poltopanka"
+  ]
+ },
+ "ponco-zastera-zefiro-giblors": {
+  "title": "Pončo zástera ZEFIRO Giblors, 3 vrecká | DAMI",
+  "desc": "Zástera pončo Giblors ZEFIRO s tromi vreckami, zaväzovanie na bokoch, univerzálna veľkosť. Pre kaviarne, cukrárne aj obchody.",
+  "uvod": "Zástera v tvare pončo, ktorá chráni oblečenie vpredu aj vzadu. Na bokoch sa zaväzuje šnúrkami, má tri vrecká a okraje lemované bielym prúžkom. Materiál 60 % bavlna a 40 % polyester, univerzálna veľkosť.",
+  "suvisiace": [
+   "chefline-rondon-kratky-rukav-cierny-cvoky",
+   "pracovne-kucharske-nohavice-cierne",
+   "cerva-03140053",
+   "a900-1010-o1"
+  ]
  }
 }
