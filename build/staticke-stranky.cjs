@@ -397,7 +397,8 @@ for (const [name, out] of Object.entries(STATIC)) {
   if (name === "index") html = html.replace("</head>", ld({ "@context": "https://schema.org", "@type": "Organization", name: "DAMI pracovné odevy", legalName: "Adriána Piknová – DAMI",
     url: abs(""), logo: abs("img/logo-dami-512.png"), image: abs("img/predajna-ext-wide.webp"), telephone: "+421902482244", email: "damiobchod@gmail.com", vatID: undefined, taxID: "40749797",
     address: { "@type": "PostalAddress", streetAddress: "Gaštanová 6396", postalCode: "921 01", addressLocality: "Piešťany", addressCountry: "SK" },
-    sameAs: ["https://www.google.com/maps/place/DAMI+Pracovn%C3%A9+odevy/@48.5862924,17.8173406,17z/data=!4m6!3m5!1s0x476b548abc574b81:0x52fc9a7877705c2c"] })
+    sameAs: ["https://www.google.com/maps/place/DAMI+Pracovn%C3%A9+odevy/@48.5862924,17.8173406,17z/data=!4m6!3m5!1s0x476b548abc574b81:0x52fc9a7877705c2c"],
+    hasMerchantReturnPolicy: RETURNS /* podmienky vrátenia aj na úrovni firmy (Google ich berie pre celý e-shop) */ })
     + `<meta property="og:image" content="${abs("img/predajna-ext-wide.webp")}">\n</head>`);
   /* tabuľky veľkostí: vložiť už do HTML (Google ich vidí bez skriptu), dáta z v2/js/velkosti.js */
   if (name === "velkosti") {
