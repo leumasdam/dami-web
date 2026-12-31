@@ -277,3 +277,13 @@
 @media (max-width: 560px) { .ktab { font-size: 13px; } .ktab th, .ktab td { padding: 8px 4px; } .ktab thead th { font-size: 11.5px; } }
 .ktext a { color: var(--ink, #111); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ktext a:hover { color: var(--red); }
+
+/* časté otázky pod textom kategórie */
+.kfaq { margin-top: 32px; }
+.kfaq h2 { margin-bottom: 8px; }
+.kfaq details { border-bottom: 1px solid rgba(0,0,0,.09); }
+.kfaq summary { cursor: pointer; list-style: none; padding: 14px 32px 14px 0; font-weight: 700; font-size: 16px; position: relative; }
+.kfaq summary::-webkit-details-marker { display: none; }
+.kfaq summary::after { content: "+"; position: absolute; right: 4px; top: 10px; font-size: 22px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+.kfaq details[open] summary::after { transform: rotate(45deg); }
+.kfaq details p { margin: 0 0 14px; }

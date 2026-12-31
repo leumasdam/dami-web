@@ -348,6 +348,10 @@ const VYBERY = [
 ];
 const SUVIS = { "kucharske-nohavice": ["nohavice-na-gumu", "biele-nohavice", "pruzkovane-nohavice"], "zdrav-nohavice": ["nohavice-na-gumu", "biele-nohavice"], nohavice: ["biele-nohavice"],
   "tricka-polokosele": ["polokosele", "damske-polokosele", "polokosele-s-dlhym-rukavom"], vesty: ["zateplene-vesty"] };
+/* časté otázky pod textom kategórie (texty-kategorii.json → faq: [[otázka, odpoveď]]); posledná otázka o doprave a vrátení je spoločná,
+   fakty z obchodných podmienok (osobný odber zadarmo, Packeta 3,90 €, na adresu 6,90 €, nad 60 € zadarmo, vrátenie do 14 dní) */
+const FAQ_DOPRAVA = ["Koľko stojí doprava a dá sa tovar vrátiť?", "Osobný odber v predajni v Piešťanoch je zadarmo. Packeta na výdajné miesto alebo do Z-BOXu stojí 3,90 €, na adresu 6,90 €, pri nákupe nad 60 € je doprava zadarmo. Tovar kúpený cez e-shop môžete vrátiť do 14 dní bez udania dôvodu, podrobnosti sú v [obchodných podmienkach](obchodne-podmienky/)."];
+const faqHtml = (T, fill) => !T?.faq?.length ? "" : `<div class="kfaq"><h2>Časté otázky</h2>${[...T.faq, FAQ_DOPRAVA].map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${mdLink(esc(fill(a)))}</p></details>`).join("")}</div>`;
 const velkeOdkaz = (key, filt) => {
   if (filt) return "";
   const l = [...(VELKE_KAT.has(key) ? [["nadmerne-velkosti", "Nadmerné veľkosti 4XL až 7XL"], ["damske-pracovne-odevy", "Dámske pracovné odevy"]] : []),
@@ -399,7 +403,7 @@ function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
     head: heroPreload(key, sec, filt ? p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p)) : null) + SSR_CSS + ld(crumbsLd(cr)) + (key === "all" && !vyber ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
-      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${mdLink(esc(fill(p)))}</p>`).join("")}${T.tab ? `<table class="ktab"><thead><tr>${T.tab.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.tab.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>${T.tab.pozn ? `<p class="ktab__n">${mdLink(esc(T.tab.pozn))}</p>` : ""}` : ""}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}</section>$1` : "$1"),
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${mdLink(esc(fill(p)))}</p>`).join("")}${T.tab ? `<table class="ktab"><thead><tr>${T.tab.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.tab.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>${T.tab.pozn ? `<p class="ktab__n">${mdLink(esc(T.tab.pozn))}</p>` : ""}` : ""}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}${faqHtml(T, fill)}</section>$1` : "$1"),
   });
 }
 

@@ -8,7 +8,17 @@
    "Kuchárske nohavice máme biele, čierne aj prúžkované (pepito), v dámskom aj pánskom strihu. Väčšina má gumu v páse, takže sedia aj pri celodennom státí a ohýbaní pri sporáku. Okrem modelov od značiek {znacky} časť kuchárskych nohavíc šijeme sami v Piešťanoch.",
    "Nohavice vám skrátime v rámci ceny. Ak si nie ste istí veľkosťou, vyskúšajte si ich v predajni na Gaštanovej 6396 v Piešťanoch."
   ],
-  "h1": "Kuchárske nohavice"
+  "h1": "Kuchárske nohavice",
+  "faq": [
+   [
+    "Na gumu alebo do pása?",
+    "Nohavice na gumu so šnúrkou sa rýchlo obliekajú a majú voľnejší strih, preto sú v kuchyni najobľúbenejšie. Nohavice do pása so zipsom a gombíkom pôsobia upravenejšie, napríklad pri obsluhe."
+   ],
+   [
+    "Šijete kuchárske nohavice sami?",
+    "Áno, časť nohavíc šijeme v Piešťanoch, napríklad biele [nohavice na gumu](nohavice-na-gumu/) a [prúžkované nohavice pepito](pruzkovane-nohavice/)."
+   ]
+  ]
  },
  "kucharske-odevy": {
   "title": "Gastro odevy a kuchárske oblečenie – rondony, nohavice | DAMI",
@@ -17,6 +27,16 @@
   "text": [
    "Oblečieme kuchára, čašníka aj celú prevádzku: kuchárske rondony a blúzy, [nohavice na gumu](nohavice-na-gumu/) aj [biele nohavice](biele-nohavice/), zástery do pása aj na krk, čiapky a obuv do kuchyne. Ponúkame značky {znacky}, kuchárske nohavice a zástery šijeme aj sami v Piešťanoch.",
    "Na rondony, tričká a zástery vám vyšijeme alebo potlačíme logo prevádzky. Pre reštaurácie a hotely pripravíme ponuku pre celý tím."
+  ],
+  "faq": [
+   [
+    "Čo potrebuje kuchár do práce?",
+    "Rondon alebo kuchársku blúzu, nohavice, zásteru, čiapku a protišmykovú obuv. Všetko nájdete v tejto sekcii, nohavice aj zástery šijeme aj sami v Piešťanoch."
+   ],
+   [
+    "Oblečiete celý tím reštaurácie?",
+    "Áno, pripravíme ponuku pre celý tím v jednotných farbách a na rondony, tričká a zástery vyšijeme logo prevádzky. Viac na stránke [pre firmy](pre-firmy/)."
+   ]
   ]
  },
  "kucharska-obuv": {
@@ -28,7 +48,17 @@
    "Obuv je najlepšie vyskúšať. V predajni v Piešťanoch máme veľkosti na vyskúšanie, kúpiť ju môžete aj tu cez e-shop.",
    "Pri obuvi do kuchyne sledujte najmä protišmykovú podošvu (označenie napríklad SRA alebo SRC) a to, či sa dá umývať. Uzavretá päta drží nohu istejšie ako otvorená šľapka. Ak stojíte celý deň, oplatí sa obuv s anatomickou stielkou, ku ktorej nájdete aj [vložky do topánok](doplnky-k-obuvi/). Celú gastro výbavu nájdete v [kuchárskom oblečení](kucharske-odevy/)."
   ],
-  "h1": "Kuchárska a biela obuv"
+  "h1": "Kuchárska a biela obuv",
+  "faq": [
+   [
+    "Aká obuv je vhodná do kuchyne?",
+    "Pevná obuv s protišmykovou podrážkou, ktorá drží nohu aj pri rýchlej chôdzi, ideálne uzavretá alebo s remienkom cez pätu. Mala by sa dať ľahko umyť."
+   ],
+   [
+    "Čo znamená SRC na kuchárskej obuvi?",
+    "Podrážka prešla skúškami protišmykovosti na keramickej dlažbe aj na oceli, teda na povrchoch, aké bývajú v kuchyni."
+   ]
+  ]
  },
  "pracovne-odevy": {
   "title": "Pracovné odevy a oblečenie Piešťany – montérky, bundy | DAMI",
@@ -37,6 +67,20 @@
   "text": [
    "V ponuke máme montérky do pása aj na traky, kraťasy, pracovné bundy a blúzy, softshellové a zimné bundy, vesty, mikiny, tričká a reflexné odevy. Vyberáme od overených značiek {znacky}.",
    "Pre firmy oblečieme celý tím a na odevy vyšijeme alebo potlačíme logo. Pracovné odevy si môžete vyskúšať v našej predajni v Piešťanoch."
+  ],
+  "faq": [
+   [
+    "Ako vyberiem správnu veľkosť?",
+    "Nohavice sa označujú číslami (napríklad 46 až 64), bundy, mikiny a tričká písmenami od S po 3XL a vyššie. Pri každom produkte je tabuľka veľkostí v centimetroch od výrobcu, prehľad nájdete vo [veľkostných tabuľkách](velkostne-tabulky/). Istota je vyskúšať si veľkosť v predajni v Piešťanoch."
+   ],
+   [
+    "Máte aj veľké veľkosti?",
+    "Áno, vybrané montérky, bundy, mikiny a tričká vedieme vo veľkostiach 4XL až 7XL. Všetky nájdete na stránke [nadmerné veľkosti](nadmerne-velkosti/)."
+   ],
+   [
+    "Vyšijete na pracovné oblečenie logo firmy?",
+    "Áno, logo vyšijeme alebo potlačíme. Ponuku pre firmu pripravíme podľa počtu kusov, viac na stránke [pre firmy](pre-firmy/)."
+   ]
   ]
  },
  "na-traky": {
@@ -48,7 +92,21 @@
    "K mnohým modelom nájdete v ponuke aj blúzu alebo bundu z rovnakej série, takže si poskladáte celý komplet.",
    "Montérky na traky sa väčšinou značia konfekčnými číslami (napríklad 50, 52, 54). Ktoré číslo zodpovedá vašim mieram, nájdete v [tabuľkách veľkostí](velkostne-tabulky/). Ak chcete nohavice bez náprsenky, pozrite si [montérky do pása](do-pasa/)."
   ],
-  "h1": "Pracovné nohavice na traky"
+  "h1": "Pracovné nohavice na traky",
+  "faq": [
+   [
+    "Prečo montérky na traky?",
+    "Náprsenka chráni pred špinou aj brucho a hrudník, nohavice pri zohýbaní nevykĺznu a pás netlačí. Preto ich radi nosia murári, maliari, záhradníci aj autoservisy."
+   ],
+   [
+    "Aké veľkosti majú nohavice na traky?",
+    "Väčšina modelov sa vyrába v číslach od 44 alebo 46 do 64, časť aj do 68. Presné rozmery v centimetroch sú v tabuľke veľkostí pri každom produkte."
+   ],
+   [
+    "Máte aj montérky na traky do zimy?",
+    "Áno, niektoré modely sú zateplené. K letným montérkam si na zimu môžete prikúpiť zateplenú bundu alebo vestu, pozrite si [zateplené vesty](zateplene-vesty/)."
+   ]
+  ]
  },
  "do-pasa": {
   "title": "Pracovné nohavice do pása – montérky do pása | DAMI Piešťany",
@@ -59,7 +117,21 @@
    "Ak potrebujete nohavice kratšie, ozvite sa nám alebo sa zastavte v predajni v Piešťanoch.",
    "Pracovné nohavice sa väčšinou značia konfekčnými číslami (napríklad 50, 52, 54), niektoré značky písmenami S až 3XL. Ktoré číslo zodpovedá vašim mieram a ako sa správne zmerať, nájdete v [tabuľkách veľkostí](velkostne-tabulky/)."
   ],
-  "h1": "Pracovné nohavice do pása"
+  "h1": "Pracovné nohavice do pása",
+  "faq": [
+   [
+    "Do pása alebo na traky?",
+    "Montérky do pása sú pohodlnejšie v teple a pri práci, pri ktorej sa často prezliekate. Nohavice na traky chránia aj brucho a chrbát a pri zohýbaní nevykĺznu, preto sú obľúbené na stavbe a v dielni. Porovnať ich môžete v [nohaviciach na traky](na-traky/)."
+   ],
+   [
+    "Aké veľkosti majú montérky do pása?",
+    "Väčšina modelov sa vyrába v číslach od 44 alebo 46 do 64, mnohé aj do 68. Číslo zodpovedá tabuľke veľkostí výrobcu, ktorú nájdete pri každom produkte."
+   ],
+   [
+    "Máte montérky s vreckami na nákolenníky?",
+    "Áno, niektoré modely majú na kolenách vrecká, do ktorých vložíte [gélové nákolenníky](p/gelove-nakolenniky/). Hodia sa pri obkladaní, podlahách a montážach v kľaku."
+   ]
+  ]
  },
  "reflexne-odevy": {
   "title": "Reflexné pracovné odevy – výstražné bundy, vesty, nohavice | DAMI",
@@ -99,7 +171,21 @@
     ]
    ],
    "pozn": "Triedu udáva výrobca na etikete odevu. Kombináciou dvoch odevov (napríklad bunda a nohavice) môžete dosiahnuť vyššiu triedu, ak to výrobca na etikete uvádza."
-  }
+  },
+  "faq": [
+   [
+    "Akú triedu výstražného odevu potrebujem?",
+    "Pri práci na ceste alebo v jej blízkosti sa zvyčajne vyžaduje trieda 2 alebo 3. Konkrétnu triedu určuje zamestnávateľ podľa posúdenia rizík na pracovisku. Trieda je uvedená na etikete odevu."
+   ],
+   [
+    "Koľko praní vydrží reflexný odev?",
+    "Výrobca uvádza na etikete najvyšší počet praní, po ktorom odev ešte spĺňa normu EN ISO 20471. Perte ho podľa symbolov na etikete, inak fluorescenčná farba a reflexné pásky rýchlejšie strácajú účinnosť."
+   ],
+   [
+    "Dá sa na výstražný odev dať logo?",
+    "Áno, vyšijeme alebo potlačíme ho tak, aby neprekrylo reflexné pásky. Viac na stránke [pre firmy](pre-firmy/)."
+   ]
+  ]
  },
  "zastery-a-plaste": {
   "title": "Pracovné zástery do kuchyne – do pása, na krk, biele | DAMI",
@@ -250,7 +336,21 @@
     ]
    ],
    "pozn": "Triedy S podľa normy EN ISO 20345, triedy O podľa EN ISO 20347. Všetky majú uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte. Obuv bez špice nájdete v [pracovnej obuvi O1 a O2](o1-o2-bez-ocelovej-spice/)."
-  }
+  },
+  "faq": [
+   [
+    "Oceľová alebo kompozitná špica?",
+    "Obe chránia prsty pred nárazom 200 J. Kompozitná špica je ľahšia, nevedie chlad ani teplo a nespustí detektor kovov. Oceľová býva lacnejšia a tenšia, takže topánka je vpredu menšia."
+   ],
+   [
+    "Ako vybrať veľkosť bezpečnostnej obuvi?",
+    "Skúšajte ju s ponožkami, ktoré nosíte do práce, a radšej popoludní, keď je noha väčšia. Prsty sa nesmú dotýkať ochrannej špice ani pri chôdzi."
+   ],
+   [
+    "Čo znamená SRC na podošve?",
+    "Podošva prešla skúškami protišmykovosti na keramickej dlažbe aj na oceli. Novšia norma EN ISO 20345:2022 označuje protišmykovosť inak (základná skúška je povinná, SR je doplnková skúška)."
+   ]
+  ]
  },
  "tricka-kosele-polokosele": {
   "title": "Pracovné polokošele, tričká a košele | DAMI Piešťany",
@@ -280,7 +380,17 @@
    "Šiltovka proti slnku, pletená čiapka s fleecom na zimu, reflexná čiapka na cestu alebo šiltovka s plastovou výstuhou, ktorá ochráni hlavu pri drobných nárazoch tam, kde nie je povinná prilba.",
    "Do kuchyne máme kuchárske čiapky, klobúčiky, lodičky a jednorazové čiapky po 100 kusov."
   ],
-  "h1": "Pracovné čiapky a šiltovky"
+  "h1": "Pracovné čiapky a šiltovky",
+  "faq": [
+   [
+    "Nahradí šiltovka s výstuhou prilbu?",
+    "Nie. Šiltovka s výstuhou podľa normy EN 812 chráni hlavu pred narazením, napríklad o trubky alebo hrany, ale nie pred padajúcimi predmetmi. Tam je potrebná [ochranná prilba](ochrana-hlavy/)."
+   ],
+   [
+    "Máte aj kuchárske čiapky?",
+    "Áno, biele aj prúžkované kuchárske čiapky a klobúčiky do kuchyne nájdete v tejto kategórii."
+   ]
+  ]
  },
  "zimne-bundy": {
   "title": "Zimné pracovné bundy, pilotky a parky | DAMI Piešťany",
