@@ -309,7 +309,7 @@ const VYBERY = [
     p => /polokoše|polo tričko/i.test(p.name) && !/mikin/i.test(p.name)],
 ];
 const SUVIS = { "kucharske-nohavice": ["nohavice-na-gumu", "biele-nohavice"], "zdrav-nohavice": ["nohavice-na-gumu", "biele-nohavice"], nohavice: ["biele-nohavice"],
-  "tricka-kosele-polokosele": ["polokosele", "polokosele-s-dlhym-rukavom"], "tricka-polokosele": ["polokosele", "polokosele-s-dlhym-rukavom"] };
+  "tricka-polokosele": ["polokosele", "polokosele-s-dlhym-rukavom"] };
 const velkeOdkaz = (key, filt) => {
   if (filt) return "";
   const l = [...(VELKE_KAT.has(key) ? [["nadmerne-velkosti", "Nadmerné veľkosti 4XL až 7XL"], ["damske-pracovne-odevy", "Dámske pracovné odevy"]] : []),
@@ -331,6 +331,8 @@ function heroPreload(key, sec, pred) {
   return `<link rel="preload" as="image" href="${esc(imgPath(cleanOf(pr) || pr.img[0]))}" fetchpriority="high">`;
 }
 
+/* v textoch kategórií odkaz zápisom [text](adresa/) – len interné adresy z malých písmen, číslic a pomlčiek */
+const mdLink = h => h.replace(/\[([^\]]+)\]\(([a-z0-9][a-z0-9\-\/]*)\)/g, (m, t, u) => `<a href="${u}">${t}</a>`);
 function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
   const list = catList(key).filter(p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p))), priced = list.filter(p => p.price);
   const nm = name || (trieda && trNazov(trieda)) || SEC_NAME[key] || D.cats[key]?.name || key;
@@ -359,7 +361,7 @@ function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
     head: heroPreload(key, sec, filt ? p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p)) : null) + SSR_CSS + ld(crumbsLd(cr)) + (key === "all" && !vyber ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
-      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}</section>$1` : "$1"),
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${mdLink(esc(fill(p)))}</p>`).join("")}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}</section>$1` : "$1"),
   });
 }
 
