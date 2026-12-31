@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
 <link rel="stylesheet" href="css/dami2.css?v=1229o">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
+<!-- prvý slajd je LCP: fotka sa začne sťahovať hneď, nie až po načítaní katalógu (musí sedieť so srcset v art()) -->
+<link rel="preload" as="image" href="img/hero/sl-chef.webp" imagesrcset="img/hero/sl-chef-m.webp 640w, img/hero/sl-chef.webp 1300w" imagesizes="(max-width: 760px) 230px, 380px" fetchpriority="high">
 <link rel="stylesheet" href="css/home.css?v=1231a">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
@@ -41,7 +43,7 @@
       <a class="promo promo--dark pat--dark" href="kategoria.html?c=gastro&b=Giblors">
         <h2>Giblors</h2><span class="tg tg-sale promo__sale">až −14&nbsp;%</span>
         <span class="link">Pozrieť akcie <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-        <img src="img/trousers.webp" srcset="img/trousers-m.webp 640w, img/trousers.webp 700w" sizes="(max-width: 760px) 110px, 200px" alt="Kuchárske nohavice PLUTONE Giblors" width="700" height="1055" loading="lazy" decoding="async">
+        <img src="img/trousers.webp" srcset="img/trousers-s.webp 400w, img/trousers-m.webp 640w, img/trousers.webp 700w" sizes="(max-width: 760px) 110px, 200px" alt="Kuchárske nohavice PLUTONE Giblors" width="700" height="1055" loading="lazy" decoding="async">
       </a>
       <div class="promo promo--ticket" data-flip>
         <a class="tk" href="predajna.html">
