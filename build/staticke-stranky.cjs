@@ -273,7 +273,7 @@ write("data/katalog.js", katalogJs);
 for (const [id, x] of Object.entries(extras)) write(`data/p/${id}.json`, JSON.stringify(x));
 
 const sitemap = [];
-const add = (u, pr) => sitemap.push([u, pr]);
+const add = (u, pr, imgs) => sitemap.push([u, pr, imgs]);
 
 /* statické stránky */
 for (const [name, out] of Object.entries(STATIC)) {
@@ -340,7 +340,7 @@ for (const [b, list] of brandList) {
 
 /* produkty */
 const prods = LIMIT ? D.products.slice(0, LIMIT) : D.products;
-for (const p of prods) { write(prodPath(p.id) + "index.html", productPage(p)); add(prodPath(p.id), "0.7"); }
+for (const p of prods) { write(prodPath(p.id) + "index.html", productPage(p)); add(prodPath(p.id), "0.7", p.img.slice(0, 3).map(imgAbs)); }
 
 /* staré adresy prototypu (produkt.html?p=, kategoria.html?c=) presmerujeme na nové */
 const fallback = (code) => `<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Presmerovanie | DAMI</title>
@@ -353,7 +353,15 @@ write("kategoria.html", fallback(`const S=${SEC_JS},c=q.get("c")||"all";q.delete
 write("404.html", page("produkt", { title: "Stránku sme nenašli | DAMI pracovné odevy", desc: "Táto adresa neexistuje alebo sa zmenila.", url: null, robots: "noindex,follow", flags: { DAMI_PID: "-" } }));
 
 /* sitemap + robots */
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(([u, pr]) => `<url><loc>${esc(abs(u))}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
+/* lastmod len pri skutočnej zmene obsahu: odtlačok stránky (bez verzií skriptov) sa porovná s posledným zostavením
+   v tools/raw/seo/sitemap-lastmod.json (súkromné, mimo repa); Google dátum „vždy dnes“ ignoruje */
+const LM_F = path.join(ROOT, "tools/raw/seo/sitemap-lastmod.json");
+const LM = (() => { try { return JSON.parse(fs.readFileSync(LM_F, "utf8")); } catch { return {}; } })();
+const otlacok = u => { try { return require("crypto").createHash("md5").update(fs.readFileSync(path.join(OUT, u, "index.html"), "utf8").replace(/\?v=[0-9a-z]+/g, "")).digest("hex").slice(0, 12); } catch { return ""; } };
+const lmNew = {};
+for (const [u] of sitemap) { const h = otlacok(u), old = LM[u]; lmNew[u] = old && old[0] === h ? old : [h, TODAY]; }
+if (!LIMIT) { fs.mkdirSync(path.dirname(LM_F), { recursive: true }); fs.writeFileSync(LM_F, JSON.stringify(lmNew)); }
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemap.map(([u, pr, imgs]) => `<url><loc>${esc(abs(u))}</loc><lastmod>${lmNew[u][1]}</lastmod><priority>${pr}</priority>${(imgs || []).filter(Boolean).map(i => `<image:image><image:loc>${esc(i)}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", NOINDEX ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /kosik/\nDisallow: /oblubene/\nDisallow: /produkt.html\nDisallow: /kategoria.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 /* presmerovania: staré adresy webu (build/presmerovania.json) + adresy prototypu */
