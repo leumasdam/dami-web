@@ -20,7 +20,7 @@
   ]
  },
  "kucharska-obuv": {
-  "title": "Kuchárska obuv a šľapky do kuchyne – Batz, ARDON, CXS | DAMI",
+  "title": "Kuchárska a gastro obuv, šľapky do kuchyne – Batz, ARDON | DAMI",
   "desc": "Kuchárska a gastro obuv: šľapky, papuče a pracovná obuv do kuchyne. {n} modelov od {od}, značky {znacky}. Vyskúšanie v predajni v Piešťanoch.",
   "h2": "Obuv do kuchyne a gastro prevádzky",
   "text": [
@@ -31,7 +31,7 @@
   "h1": "Kuchárska a biela obuv"
  },
  "pracovne-odevy": {
-  "title": "Pracovné odevy a oblečenie – montérky, bundy, reflexné odevy | DAMI",
+  "title": "Pracovné odevy a oblečenie Piešťany – montérky, bundy | DAMI",
   "desc": "Pracovné odevy: montérky do pása aj na traky, bundy, softshelly, reflexné a zimné odevy. {n} produktov od {od}, značky {znacky}. Predajňa Piešťany.",
   "h2": "Pracovné oblečenie na stavbu, do dielne aj skladu",
   "text": [
@@ -102,7 +102,7 @@
   }
  },
  "zastery-a-plaste": {
-  "title": "Zástery do kuchyne – do pása, na krk, biele aj čierne | DAMI",
+  "title": "Pracovné zástery do kuchyne – do pása, na krk, biele | DAMI",
   "desc": "Kuchárske a čašnícke zástery do pása aj na krk, biele, čierne aj pepito. {n} produktov od {od}. Vlastné šitie v Piešťanoch, aj s logom.",
   "h2": "Zástery do pása aj na krk",
   "text": [
@@ -273,7 +273,7 @@
   ]
  },
  "capice-siltovky": {
-  "title": "Pracovné čiapky, šiltovky a kuchárske čiapky | DAMI",
+  "title": "Pracovné čiapky, čapice, šiltovky a kuchárske čiapky | DAMI",
   "desc": "Čiapky a šiltovky do práce: zimné, reflexné, s výstuhou proti nárazu, kuchárske čiapky a klobúčiky. {n} produktov od {od}. Predajňa Piešťany.",
   "h2": "Čiapky a šiltovky do práce",
   "text": [
@@ -322,7 +322,7 @@
   ]
  },
  "maskacove-odevy": {
-  "title": "Maskáčové pracovné odevy: nohavice, bundy, mikiny | DAMI",
+  "title": "Maskáčové oblečenie a pracovné odevy: nohavice, bundy | DAMI",
   "desc": "Maskáčové nohavice, bundy, mikiny, tričká a kraťasy do práce, na chatu aj do lesa. {n} produktov od {od}. Predajňa v Piešťanoch.",
   "h2": "Maskáčové oblečenie do práce aj do prírody",
   "text": [
@@ -805,6 +805,15 @@
   "text": [
    "Zateplená vesta udrží teplo na trupe a ruky nechá voľné, preto ju radi nosia skladníci, vodiči, predavači na trhu aj remeselníci. Máme prešívané vesty s výplňou, softshellové vesty, ktoré odolajú vetru, aj ľahké fleecové vesty na nosenie pod bundu.",
    "Pánske aj dámske modely sú v rôznych farbách a veľkostiach, na vestu vám vyšijeme logo firmy. Výstražné vesty na cestu nájdete medzi [reflexnými odevmi](reflexne-odevy/)."
+  ]
+ },
+ "damske-polokosele": {
+  "title": "Dámske polokošele do práce, aj s logom firmy | DAMI",
+  "desc": "Dámske polokošele v užšom strihu s krátkym aj dlhým rukávom: {n} modelov od {od}, značky {znacky}. Vyšijeme alebo potlačíme logo.",
+  "h2": "Dámske polokošele pre obchod, kanceláriu aj prevádzku",
+  "text": [
+   "Dámska polokošeľa má užší strih v páse ako unisex model, takže lepšie sedí. Máme modely z bavlneného piké, z jemného úpletu single jersey aj z odolnejších zmesových materiálov, väčšinu v mnohých farbách.",
+   "Ak obliekate celý tím, k dámskym modelom nájdete pánske v rovnakej farbe medzi všetkými [polokošeľami](polokosele/). Logo firmy vám vyšijeme alebo potlačíme."
   ]
  }
 }
