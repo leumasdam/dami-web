@@ -187,13 +187,21 @@ function autoTitle(p) {
   return withBrand + ((withBrand + " | DAMI pracovné odevy").length <= 62 ? " | DAMI pracovné odevy" : " | DAMI");
 }
 
+/* rovnaký automatický titulok pri viacerých produktoch (rôzne farby či veľkosti balenia) → doplniť kód produktu */
+let TIT_N = null;
+function autoTitleU(p) {
+  if (!TIT_N) { TIT_N = {}; for (const q of D.products) if (!TEXTY_P[q.id]) { const t = autoTitle(q); TIT_N[t] = (TIT_N[t] || 0) + 1; } }
+  const t = autoTitle(p);
+  return TIT_N[t] > 1 && p.code ? t.replace(/ \| DAMI/, ` (${p.code}) | DAMI`) : t;
+}
+
 function productPage(p) {
   const url = prodPath(p.id), t = bullets(p), cr = crumbsOf(p), cols = colorsOf(p);
   const vrs = p.colors.flatMap(c => Object.values(c.vr || {}));
   const stock = !vrs.length || vrs.some(v => v[1]);
   const priceT = p.price ? (p.priceMax > p.price ? "od " : "") + eur(p.price) : "";
   const TP = TEXTY_P[p.id];
-  const title = TP?.title || autoTitle(p);
+  const title = TP?.title || autoTitleU(p);
   const lead = t.slice(0, 2).join(", ").replace(/\.$/, "");
   const desc = TP?.desc ? cut(TP.desc, 160) : cut([p.name + (priceT ? ` za ${priceT}` : "") + ".", lead ? lead + "." : "", p.sizes.length > 1 ? `Veľkosti ${sizesTxt(p)}.` : "", "Predajňa v Piešťanoch, doprava 3,90 €."].filter(Boolean).join(" "), 158);
   const imgs = p.img.slice(0, 5).map(imgAbs);
