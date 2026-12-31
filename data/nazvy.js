@@ -84,7 +84,29 @@
   /* české slová v názvoch z feedu dodávateľa (Červa): všeobecné opravy, modelové „PRO“ veľkými ostáva */
   var CZ = [[/Sluchátka/g, "Chrániče sluchu"], [/sluchátka/g, "chrániče sluchu"], [/JEDNORÁZOV/g, "JEDNORAZOV"], [/jednorázov/g, "jednorazov"],
     [/([A-Za-z0-9áäčďéíĺľňóôŕšťúýž.]) pro /g, "$1 pre "], [/Síťový/g, "Sieťový"], [/síťový/g, "sieťový"], [/pásek/g, "pás"]];
+  /* české riadky v popisoch (staré texty a feed Malfini): celé riadky + všeobecné slová */
+  var DL = {
+    "ochranná ocelová kaple": "ochranná oceľová špica",
+    "protipropichová ocelová stélka": "oceľová stielka proti prepichnutiu",
+    "protipropichová ocelová stielka": "oceľová stielka proti prepichnutiu",
+    "protiprepichová ocelová stielka": "oceľová stielka proti prepichnutiu",
+    "ocelová špica a ocelová stielka proti prepichu": "oceľová špica a oceľová stielka proti prepichnutiu",
+    "E - absorpce energie v oblasti paty": "E – tlmenie nárazov v päte",
+    "SRA - protiskluzová podešev - duální PU": "SRA – protišmyková podošva, dvojzložkový PU",
+    "CI, HI - izolující chlad i teplo": "CI, HI – izolácia proti chladu aj teplu",
+    "FO - odolná palivovému oleji": "FO – odolná voči palivovému oleju",
+    "ESD - odvádí elektrostatický náboj": "ESD – odvádza elektrostatický náboj",
+    "Materiálové zloženie Svrchní materiál - broušená voděodolná kůže (nubuk), síťovina, podšívka - Cool Comfort®": "Materiálové zloženie Vrchný materiál – brúsená vodoodolná koža (nubuk), sieťovina, podšívka – Cool Comfort®",
+    "zvršok z textílie a hovězinové usně NUBUK": "zvršok z textílie a hovädzej usne NUBUK",
+    "vkládací stélka anatomicky tvarovaná, potiahnutá vlasovým plyšom DELTA, antistatická": "vkladacia stielka anatomicky tvarovaná, potiahnutá vlasovým plyšom DELTA, antistatická",
+    "Určené do špeciálne antibakteriálne ponožky určené pre čisté prostredie a zdravotníctvo": "Špeciálne antibakteriálne ponožky pre čisté prostredie a zdravotníctvo",
+    "Materiálové zloženie 100 % polyesterová síťovina, 150 g/m²": "Materiálové zloženie 100 % polyesterová sieťovina, 150 g/m²"
+  };
+  var DZ = [[/bezpečnostní obuv/g, "bezpečnostná obuv"], [/ocelov/g, "oceľov"], [/šedá/g, "sivá"], [/šedé/g, "sivé"], [/černá/g, "čierna"], [/podešev/g, "podošva"],
+    [/protisložkový/g, "dvojzložkový"], [/stélka/g, "stielka"]];
+  var opravRiadok = function (l) { if (DL[l]) return DL[l]; for (var i = 0; i < DZ.length; i++) l = l.replace(DZ[i][0], DZ[i][1]); return l; };
   D.products.forEach(function (p) {
+    if (Array.isArray(p.desc)) p.desc = p.desc.map(function (d) { return typeof d === "string" ? d.split("\n").map(opravRiadok).join("\n") : d; });
     if (N[p.id]) { p.name = N[p.id]; return; }
     for (var i = 0; i < CZ.length; i++) p.name = p.name.replace(CZ[i][0], CZ[i][1]);
   });
