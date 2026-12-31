@@ -126,7 +126,7 @@
   <section class="wrap pd">
     <div class="gal">
       <div class="stage" data-stage>
-        <div class="stage__track" data-gal>${imgs.map((s, i) => `<div class="stage__slide"><img src="${s}" alt="${i ? "" : esc(p.name)}" ${i ? 'loading="lazy"' : `data-main fetchpriority="high" ${vt ? 'style="view-transition-name:pimg"' : ""}`}></div>`).join("")}</div>
+        <div class="stage__track" data-gal>${imgs.map((s, i) => `<div class="stage__slide"><img src="${s}" alt="${esc(p.name)}${i ? `, foto ${i + 1}` : ""}" ${i ? 'loading="lazy"' : `data-main fetchpriority="high" ${vt ? 'style="view-transition-name:pimg"' : ""}`}></div>`).join("")}</div>
         <button class="stage__fav ${isFav(p.id) ? "is-on" : ""}" data-pfav aria-label="Pridať k obľúbeným" aria-pressed="${isFav(p.id)}">${ico("heart")}</button>
         <button class="stage__zoom" data-zoom aria-label="Zväčšiť fotografiu">${ico("zoomin")}</button>
         ${imgs.length > 1 || p.detail ? `<div class="stage__dots">${imgs.map((_, i) => `<button class="${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"></button>`).join("")}</div>` : ""}
@@ -227,7 +227,8 @@
   const qtyIn = $("[data-qty]");
   function setImgs(list) {
     imgs = list; cur = 0;
-    gal.innerHTML = imgs.map((s, i) => `<div class="stage__slide"><img src="${s}" alt="${i ? "" : esc(p.name)}" ${i ? "loading=lazy" : "data-main"}></div>`).join("");
+    const cn = p.colors.length > 1 ? p.colors[sel.color]?.n : ""; /* alt každej fotky: názov, farba, poradie – pre Obrázky Google */
+    gal.innerHTML = imgs.map((s, i) => `<div class="stage__slide"><img src="${s}" alt="${esc(p.name)}${cn ? " – " + esc(cn) : ""}${i ? `, foto ${i + 1}` : ""}" ${i ? "loading=lazy" : "data-main"}></div>`).join("");
     const dots = $(".stage__dots"), th = $(".thumbs");
     if (dots) dots.innerHTML = imgs.map((_, i) => `<button class="${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"></button>`).join("");
     if (th) th.innerHTML = imgs.map((s, i) => `<button class="thumb ${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"><img src="${s}" alt=""></button>`).join("");
