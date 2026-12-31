@@ -428,7 +428,47 @@
   "text": [
    "Kožené a kombinované rukavice sú na hrubú prácu na stavbe a pri manipulácii s materiálom. Rukavice máčané v nitrile alebo latexe dobre držia aj mastné či mokré predmety a v tenkých modeloch ostanú prsty citlivé, napríklad pri montáži. Na zimu sú zateplené rukavice, na prácu s plechom a sklom protiporezové a do kuchyne, ambulancie či na upratovanie jednorazové nitrilové.",
    "Odolnosť udáva norma EN 388. Štyri čísla za ňou hovoria o odolnosti proti oderu, prerezaniu, roztrhnutiu a prepichnutiu, čím vyššie číslo, tým odolnejšie. Písmeno za nimi (A až F) je odolnosť proti porezaniu podľa novšej skúšky. Ponúkame značky {znacky}."
-  ]
+  ],
+  "tab": {
+   "head": [
+    "Znak v kóde EN 388",
+    "Čo udáva",
+    "Hodnoty"
+   ],
+   "rows": [
+    [
+     "1. číslo",
+     "odolnosť proti oderu",
+     "0 – 4"
+    ],
+    [
+     "2. číslo",
+     "odolnosť proti prerezaniu (skúška kotúčom)",
+     "0 – 5, X = neskúšané"
+    ],
+    [
+     "3. číslo",
+     "odolnosť proti roztrhnutiu",
+     "0 – 4"
+    ],
+    [
+     "4. číslo",
+     "odolnosť proti prepichnutiu",
+     "0 – 4"
+    ],
+    [
+     "5. znak",
+     "odolnosť proti porezaniu (novšia skúška TDM)",
+     "A – F, X = neskúšané"
+    ],
+    [
+     "6. znak",
+     "ochrana pred nárazom",
+     "P, ak ju rukavice majú"
+    ]
+   ],
+   "pozn": "Príklad: rukavice s kódom 2331X majú odolnosť proti oderu 2, proti prerezaniu 3, proti roztrhnutiu 3 a proti prepichnutiu 1, skúška TDM sa nerobila. Vyššie číslo alebo písmeno znamená vyššiu odolnosť."
+  }
  },
  "bundy": {
   "title": "Pracovné bundy – zimné, softshellové, výstražné | DAMI Piešťany",
