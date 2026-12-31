@@ -275,7 +275,15 @@ for (const [name, out] of Object.entries(STATIC)) {
   const title = (s0.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "DAMI pracovné odevy";
   const desc = (s0.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   const noidx = /<meta name="robots" content="noindex/.test(s0) || name === "kosik";
-  const html = page(name, { title: title.replace(/&amp;/g, "&"), desc: desc.replace(/&amp;/g, "&").replace(/&quot;/g, '"'), url: out, robots: noidx ? "noindex,follow" : "index,follow" });
+  let html = page(name, { title: title.replace(/&amp;/g, "&"), desc: desc.replace(/&amp;/g, "&").replace(/&quot;/g, '"'), url: out, robots: noidx ? "noindex,follow" : "index,follow" });
+  /* predajňa: do schémy obchodu doplniť adresu stránky a fotku (s doménou ostrého webu) */
+  /* domov: schéma firmy (logo do výsledkov Google, prepojenie s firemným profilom) a obrázok pre zdieľanie */
+  if (name === "index") html = html.replace("</head>", ld({ "@context": "https://schema.org", "@type": "Organization", name: "DAMI pracovné odevy", legalName: "Adriána Piknová – DAMI",
+    url: abs(""), logo: abs("img/logo-dami-512.png"), image: abs("img/predajna-ext-wide.webp"), telephone: "+421902482244", email: "damiobchod@gmail.com", vatID: undefined, taxID: "40749797",
+    address: { "@type": "PostalAddress", streetAddress: "Gaštanová 6396", postalCode: "921 01", addressLocality: "Piešťany", addressCountry: "SK" },
+    sameAs: ["https://www.google.com/maps/place/DAMI+Pracovn%C3%A9+odevy/@48.5862924,17.8173406,17z/data=!4m6!3m5!1s0x476b548abc574b81:0x52fc9a7877705c2c"] })
+    + `<meta property="og:image" content="${abs("img/predajna-ext-wide.webp")}">\n</head>`);
+  if (name === "predajna") html = html.replace('"@type":"ClothingStore",', `"@type":"ClothingStore","url":"${abs(out)}","image":"${abs("img/predajna-ext-wide.webp")}",`);
   write(out + "index.html", html);
   if (!noidx) add(out, name === "index" ? "1.0" : "0.6");
 }
