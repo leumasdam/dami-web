@@ -84,7 +84,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
 
   /* ---------- konfigurácia sekcií ---------- */
   const SEC = {
-    gastro: { h: "Gastro a biele odevy", tail: "pre kuchyne, reštaurácie a cukrárne", img: "img/foto-gastro.webp", pos: "50% 42%",
+    gastro: { h: "Gastro a kuchárske oblečenie", tail: "pre kuchyne, reštaurácie a cukrárne", img: "img/foto-gastro.webp", pos: "50% 42%",
       tiles: [["rondony-a-bluze", "Rondony<br>a blúzy", "../assets/img/gastro-kuchar-ciapka.webp", "70% 30%"], ["kucharske-nohavice", "Nohavice", "../assets/img/biele-odevy.webp", "60% 50%"], ["zastery-a-plaste", "Zástery", "../assets/img/zastery.webp", "60% 40%"], ["kucharska-obuv", "Obuv", "../assets/img/gastro-obuv.webp", "60% 60%"]] },
     zdravotnictvo: { h: "Zdravotníctvo a wellness", tail: "pre ambulancie, nemocnice aj wellness", img: "img/cat-zdrav.webp", pos: "50% 24%",
       tiles: [["zdrav-bluzy", "Blúzy<br>a tuniky", "../assets/gen/zdrav-tile-bluzy.webp", "70% 30%"], ["zdrav-nohavice", "Nohavice", "../assets/gen/zdrav-tile-nohavice.webp", "70% 45%"], ["zdrav-obuv", "Obuv", "../assets/gen/zdrav-tile-obuv.webp", "70% 60%"]] },
@@ -222,7 +222,8 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     if (isSec && !FILT && V[sec] && P[V[sec].id]) { v = V[sec]; if (!["a", "b", "c"].includes(HV)) HV = DEF[sec]; }
     else {
       /* podkategória: najlacnejší produkt s čistou fotkou ako hlavný produkt */
-      const ps = base.filter(p => (isSec || p.cats.includes(c)) && p.price > 0 && own(p)).sort((x, y) => x.price - y.price);
+      const ps0 = base.filter(p => (isSec || p.cats.includes(c)) && p.price > 0 && own(p)).sort((x, y) => x.price - y.price);
+      const ps = ps0.some(skl) ? ps0.filter(skl) : ps0; /* rovnako ako „od“ cena: len tovar skladom (ak nejaký je), musí sedieť s preloadom v generátore */
       const pr = ps.find(cleanImg) || ps[0];
       if (!pr) return;
       v = { id: pr.id, name: shortName(pr), cut: null, img: cleanImg(pr) || pr.img[0], specs: prodSpecs(pr), cta: "Pozrieť produkt" };

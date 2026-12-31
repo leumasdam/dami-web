@@ -234,7 +234,7 @@ ${p.rel?.length ? `<p>Súvisiace: ${p.rel.map(r => `<a href="${prodPath(r)}">${e
 /* ---------- kategórie ---------- */
 /* názvy sekcií podľa toho, ako ich ľudia hľadajú (zhodné s nadpisom na stránke) */
 const TEXTY = JSON.parse(fs.readFileSync(path.join(__dirname, "texty-kategorii.json"), "utf8"));
-const SEC_NAME = { gastro: "Kuchárske a gastro odevy", pracovne: "Pracovné odevy", obuv: "Pracovná a bezpečnostná obuv", doplnky: "Doplnky a ochranné pomôcky" };
+const SEC_NAME = { gastro: "Gastro a kuchárske oblečenie", pracovne: "Pracovné odevy", obuv: "Pracovná a bezpečnostná obuv", doplnky: "Doplnky a ochranné pomôcky" };
 function catList(key) {
   if (D.sections[key]) return D.products.filter(p => inSec(p, key));
   if (key === "all") return D.products;
@@ -258,9 +258,11 @@ const VYBERY = [
       && (/gum/i.test(p.name) || /gum[ao]u? v páse|na gumu|elastick[ýé]m? pás|pás (je )?(na|s) gum|gumou v páse|do gumy|v páse guma|guma v (zadnej časti|páse)/i.test(popisTxt(p)))],
   ["polokosele-s-dlhym-rukavom", "tricka-kosele-polokosele", "Polokošele s dlhým rukávom", "– pánske, dámske aj výstražné",
     p => /polo/i.test(p.name) && /dlh|dl\.\s?r|\bLS\b/i.test(p.name)],
+  ["polokosele", "tricka-kosele-polokosele", "Polokošele", "– pánske, dámske, detské aj výstražné",
+    p => /polokoše|polo tričko/i.test(p.name) && !/mikin/i.test(p.name)],
 ];
 const SUVIS = { "kucharske-nohavice": ["nohavice-na-gumu", "biele-nohavice"], "zdrav-nohavice": ["nohavice-na-gumu", "biele-nohavice"], nohavice: ["biele-nohavice"],
-  "tricka-kosele-polokosele": ["polokosele-s-dlhym-rukavom"], "tricka-polokosele": ["polokosele-s-dlhym-rukavom"] };
+  "tricka-kosele-polokosele": ["polokosele", "polokosele-s-dlhym-rukavom"], "tricka-polokosele": ["polokosele", "polokosele-s-dlhym-rukavom"] };
 const velkeOdkaz = (key, filt) => {
   if (filt) return "";
   const l = [...(VELKE_KAT.has(key) ? [["nadmerne-velkosti", "Nadmerné veľkosti 4XL až 7XL"], ["damske-pracovne-odevy", "Dámske pracovné odevy"]] : []),
@@ -276,7 +278,8 @@ function heroPreload(key, sec, pred) {
   const isSec = !!D.sections[key];
   if (key === "all" || !sec || (isSec && !pred)) return "";
   const own = p => !p.id.includes("zdravotnick") || sec === "zdravotnictvo";
-  const ps = D.products.filter(p => inSec(p, sec) && (!pred || pred(p)) && (isSec || p.cats.includes(key)) && p.price > 0 && own(p)).sort((x, y) => x.price - y.price);
+  const ps0 = D.products.filter(p => inSec(p, sec) && (!pred || pred(p)) && (isSec || p.cats.includes(key)) && p.price > 0 && own(p)).sort((x, y) => x.price - y.price);
+  const ps = ps0.some(naSklade) ? ps0.filter(naSklade) : ps0;
   const pr = ps.find(cleanOf) || ps[0]; if (!pr) return "";
   return `<link rel="preload" as="image" href="${esc(imgPath(cleanOf(pr) || pr.img[0]))}" fetchpriority="high">`;
 }
