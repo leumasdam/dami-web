@@ -327,7 +327,8 @@ for (const [b, list] of brandList) {
     title, desc, url: out, flags: { DAMI_CAT: "all", DAMI_BRAND: b }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
     head: SSR_CSS + ld(crumbsLd([["Domov", ""], ["Značky", "znacky/"], [b, out]])) + ld({ "@context": "https://schema.org", "@type": "ItemList", numberOfItems: list.length, itemListElement: top.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) }),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero><div class="ssr"><h1>${esc(b)}</h1><p>${list.length} produktov</p></div></section>`)
-      .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${top.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}</a>`).join("\n")}</div>`),
+      .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${top.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}</a>`).join("\n")}</div>`)
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, TB?.text ? `\n  <section class="wrap ktext"><h2>${esc(TB.h2)}</h2>${TB.text.map(p => `<p>${esc(fillB(p))}</p>`).join("")}</section>$1` : "$1"),
   });
   write(out + "index.html", html); add(out, "0.6");
 }

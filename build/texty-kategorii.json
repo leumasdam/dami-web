@@ -193,19 +193,84 @@
  "_znacky": {
   "Batz": {
    "title": "Batz papuče a šľapky – dámske aj pánske | DAMI Piešťany",
-   "desc": "Papuče a šľapky Batz z pravej kože, dámske aj pánske. {n} modelov od {od}. Vyskúšanie v predajni v Piešťanoch, doprava 3,90 €."
+   "desc": "Papuče a šľapky Batz z pravej kože, dámske aj pánske. {n} modelov od {od}. Vyskúšanie v predajni v Piešťanoch, doprava 3,90 €.",
+   "h2": "Papuče a šľapky Batz",
+   "text": [
+    "Batz je slovinská značka papúč a šľapiek z kože. Mnohé modely majú nastaviteľný remienok na suchý zips a vymeniteľnú vložku, preto sú obľúbené u ľudí, ktorí celý deň stoja, napríklad v kuchyni, obchode alebo ambulancii.",
+    "Máme dámske aj pánske modely, jednofarebné aj vzorované. Veľkosť si môžete vyskúšať v predajni v Piešťanoch."
+   ]
   },
   "Giblors": {
    "title": "Giblors – kuchárske nohavice, rondony, tuniky | DAMI Piešťany",
-   "desc": "Talianske gastro a zdravotnícke oblečenie Giblors: kuchárske nohavice, rondony, tuniky a kimoná. {n} produktov od {od}. Predajňa v Piešťanoch."
+   "desc": "Talianske gastro a zdravotnícke oblečenie Giblors: kuchárske nohavice, rondony, tuniky a kimoná. {n} produktov od {od}. Predajňa v Piešťanoch.",
+   "h2": "Giblors: talianske gastro oblečenie",
+   "text": [
+    "Giblors je talianska značka oblečenia pre kuchárov, čašníkov a zdravotníkov. V ponuke máme kuchárske nohavice, rondony, tuniky, kimoná a zástery, pánske aj dámske.",
+    "Pri mnohých modeloch si môžete dať vyšiť logo prevádzky. Poradíme vám v predajni v Piešťanoch."
+   ]
   },
   "CXS": {
    "title": "CXS pracovné odevy a obuv – Canis | DAMI Piešťany",
-   "desc": "Pracovné odevy, obuv a rukavice CXS (Canis): bundy, nohavice, softshelly, bezpečnostná obuv. {n} produktov od {od}. Predajňa v Piešťanoch."
+   "desc": "Pracovné odevy, obuv a rukavice CXS (Canis): bundy, nohavice, softshelly, bezpečnostná obuv. {n} produktov od {od}. Predajňa v Piešťanoch.",
+   "h2": "CXS: pracovné odevy a obuv od Canis",
+   "text": [
+    "CXS je značka českého výrobcu Canis Safety. Pod ňou nájdete pracovné nohavice a montérky, bundy, softshelly, tričká, bezpečnostnú a pracovnú obuv aj rukavice. Mnohé série, napríklad LUXY, STRETCH alebo PHOENIX, majú nohavice, blúzu aj bundu v rovnakom prevedení.",
+    "Pri mnohých nohaviciach nájdete aj verzie pre vyšších alebo nižších, napríklad s dĺžkou pre postavu 170 – 176 cm."
+   ]
   },
   "ARDON": {
    "title": "ARDON pracovné odevy a obuv | DAMI Piešťany",
-   "desc": "Pracovné odevy a obuv ARDON: nohavice, bundy, softshelly, bezpečnostná obuv a šľapky. {n} produktov od {od}. Predajňa v Piešťanoch."
+   "desc": "Pracovné odevy a obuv ARDON: nohavice, bundy, softshelly, bezpečnostná obuv a šľapky. {n} produktov od {od}. Predajňa v Piešťanoch.",
+   "h2": "ARDON: pracovné odevy a obuv",
+   "text": [
+    "ARDON je česká značka pracovných odevov, obuvi a ochranných pomôcok. Ponúka montérky, softshellové bundy, funkčné prádlo, bezpečnostnú obuv aj šľapky do gastro prevádzok a zdravotníctva.",
+    "Ponúkame {n} produktov ARDON od {od}."
+   ]
+  },
+  "MALFINI": {
+   "title": "MALFINI tričká, polokošele a mikiny, aj s logom | DAMI",
+   "desc": "Tričká, polokošele, mikiny, softshelly a pracovné odevy MALFINI v mnohých farbách, aj s vyšitým alebo potlačeným logom. {n} produktov od {od}.",
+   "h2": "MALFINI: tričká a mikiny, aj s logom",
+   "text": [
+    "MALFINI je česká značka textilu, ktorá je známa tričkami, polokošeľami a mikinami v desiatkach farieb. Pre firmy sú obľúbené preto, že sa na ne dobre vyšíva aj potláča logo a jeden model sa dá objednať pre celý tím v rovnakej farbe.",
+    "Ponúkame {n} produktov MALFINI od {od}. Logo vám vyšijeme alebo potlačíme na objednávku."
+   ]
+  },
+  "CERVA": {
+   "title": "ČERVA pracovné odevy, rukavice a ochranné pomôcky | DAMI",
+   "desc": "Pracovné odevy, rukavice, bezpečnostná obuv a ochranné pomôcky ČERVA. {n} produktov od {od}. Predajňa v Piešťanoch.",
+   "h2": "ČERVA: pracovné odevy a ochranné pomôcky",
+   "text": [
+    "ČERVA je český dodávateľ pracovných odevov, obuvi a ochranných pomôcok. Najširší výber máme v pracovných rukaviciach, od celokožených po máčané a zimné, ďalej v montérkach, výstražných odevoch a bezpečnostnej obuvi.",
+    "Ponúkame {n} produktov ČERVA od {od}."
+   ]
+  },
+  "VM Footwear": {
+   "title": "VM Footwear pracovná, bezpečnostná a outdoor obuv | DAMI",
+   "desc": "Bezpečnostná a pracovná obuv VM Footwear, outdoor obuv, sandále a ponožky. {n} produktov od {od}. Predajňa v Piešťanoch.",
+   "h2": "VM Footwear: pracovná a outdoor obuv",
+   "text": [
+    "VM Footwear je česká značka obuvi. Vyrába bezpečnostnú obuv S1 až S3, pracovnú obuv bez špice, outdoorovú obuv na voľný čas aj doplnky ako ponožky a vložky. Modely nesú názvy miest, napríklad BRUSEL, NOTTINGHAM alebo SHEFFIELD.",
+    "Ponúkame {n} produktov VM Footwear od {od}."
+   ]
+  },
+  "3M": {
+   "title": "3M respirátory, chrániče sluchu Peltor a okuliare | DAMI",
+   "desc": "Ochranné pomôcky 3M: respirátory a polomasky, filtre, chrániče sluchu Peltor, ochranné okuliare a štíty. {n} produktov od {od}.",
+   "h2": "Ochranné pomôcky 3M",
+   "text": [
+    "Americká spoločnosť 3M patrí k najväčším výrobcom ochranných pomôcok. U nás nájdete jednorazové respirátory, polomasky a celotvárové masky s filtrami, chrániče sluchu Peltor vrátane slúchadiel s rádiom a komunikáciou a ochranné okuliare.",
+    "K maskám a slúchadlám ponúkame aj náhradné filtre a hygienické sady."
+   ]
+  },
+  "Ansell": {
+   "title": "Ansell pracovné rukavice HyFlex a AlphaTec | DAMI Piešťany",
+   "desc": "Pracovné rukavice Ansell: HyFlex na montáž, AlphaTec proti chemikáliám, protiporezové aj jednorazové. {n} druhov od {od}.",
+   "h2": "Pracovné rukavice Ansell",
+   "text": [
+    "Ansell je austrálsky výrobca rukavíc. Rada HyFlex sú tenké rukavice s máčanou dlaňou, v ktorých ostanú prsty citlivé pri montáži a jemnej práci, rada AlphaTec chráni pred chemikáliami a olejmi.",
+    "Ponúkame {n} druhov rukavíc Ansell od {od}."
+   ]
   }
  },
  "nohavice": {
