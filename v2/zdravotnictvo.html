@@ -153,7 +153,7 @@
   document.querySelector("[data-hero]").outerHTML = heroC({
     crumbs: [["index.html", "Domov"], ["", "Zdravotníctvo a wellness"]], eye: "Zdravotnícke oblečenie a obuv", eyeH1: true, /* h1 pre Google = kategória, akcia ostáva veľkým písmom */
     h1: "Set blúza + nohavice za&nbsp;29,80&nbsp;€",
-    n: "Zdravotnícka súprava CESARE vo veľkostiach XS–3XL. K tomu blúzy, kimoná a obuv pre ambulancie, kozmetiku a wellness.",
+    n: "Zdravotnícka súprava (scrubs) CESARE vo veľkostiach XS–3XL. K tomu blúzy, kimoná a obuv pre ambulancie, kozmetiku a wellness.",
     extra: `<div class="hv-c__sw zs-sw" role="group" aria-label="Farba setu">${SET_COLORS.map((c, i) => `<button type="button" data-set="${c.k}" aria-pressed="${i === 0}" aria-label="${c.n}" title="${c.n}" style="background:${c.h}"></button>`).join("")}<span data-set-name>${SET_COLORS[0].n}</span></div>`,
     btns: [[prodUrl(set.id), "Vybrať farbu", "red"], ["#vsetko", "Celé zdravotníctvo", "line"]],
     prod: { href: prodUrl(set.id), img: `img/hero/set-${SET_COLORS[0].k}.webp`, cut: true, name: "CESARE set blúza + nohavice", alt: `Zdravotnícka súprava CESARE – blúza a nohavice, ${SET_COLORS[0].n.toLowerCase()}`, price: eur(set.price),

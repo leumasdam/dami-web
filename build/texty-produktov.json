@@ -632,10 +632,10 @@
   "desc": "Pracovné nohavice FF CARL BE-01-003 do pása, zosilnené kolená s vreckami na nákolenníky, 80 % polyester. Šesť farieb, veľkosti 46 – 64.",
   "uvod": "Pracovné nohavice do pása s množstvom vreciek a zosilnenými kolenami, do ktorých sa dajú vložiť nákolenníky. Materiál 80 % polyester a 20 % bavlna (235 g/m²) je odolný a pere sa na 40 °C. Vyrábajú sa v šiestich farebných kombináciách vrátane bielo-sivej pre maliarov, veľkosti 46 až 64.",
   "suvisiace": [
+   "gelove-nakolenniky",
    "tim-flanelova-kosela",
    "malfini-410",
-   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10",
-   "bezpecnostna-obuv-nebraska-4760-s1p"
+   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10"
   ]
  },
  "canis-2250-023-109": {
@@ -918,10 +918,10 @@
   "desc": "Pracovné nohavice CERVA CREMORNE do pása, elastický pás, vrecká na nákolenníky, predĺžiteľná dĺžka. Päť farieb, veľkosti 40 – 64.",
   "uvod": "Pracovné nohavice z hustej bavlnenej tkaniny (60 % bavlna, 40 % polyester, 230 g/m²) v modernom strihu. Majú zosilnené kolená s vreckami na nákolenníky, elastický pás, multifunkčné vrecko na nohavici, D-krúžok a dĺžku, ktorá sa dá predĺžiť. Olivové, biele, petrolejové, tmavomodré alebo sivé, veľkosti 40 až 64.",
   "suvisiace": [
+   "gelove-nakolenniky",
    "malfini-110",
    "indianapolis-mikina-panska",
-   "atg-r-macane-rukavice-maxifoam-r-lite-34-900",
-   "bezpecnostna-obuv-ardon-rsoftex-high-s1p"
+   "atg-r-macane-rukavice-maxifoam-r-lite-34-900"
   ]
  },
  "canis-2250-023-401": {
@@ -1072,10 +1072,10 @@
   "desc": "Odolné pracovné nohavice CERVA STANMORE zo 100 % bavlny, vrecká na nákolenníky, kovové zipsy, reflexné doplnky. Veľkosti 46 – 64.",
   "uvod": "Pracovné nohavice do pása s vysokou odolnosťou zo 100 % bavlny s gramážou 275 g/m². Majú elastický pás, kovové zipsy, päť funkčných vreciek, zosilnené kolená s vreckami na nákolenníky a reflexné doplnky. Tmavohnedé, modré alebo zeleno-čierne, veľkosti 46 až 64.",
   "suvisiace": [
+   "gelove-nakolenniky",
    "malfini-119",
    "viva-mikina",
-   "paton-zvaracske-rukavice",
-   "bezpecnostna-zimna-obuv-ardon-rleaderwin-s3"
+   "paton-zvaracske-rukavice"
   ]
  },
  "canis-1150-018": {
@@ -1325,10 +1325,10 @@
   "desc": "Pánske pracovné nohavice CXS ORION TEODOR, kolená zosilnené polyestrom 600D, vrecká na náradie, reflexné doplnky. Veľkosti 44 – 68.",
   "uvod": "Odolné pánske montérky do pása s kolenami zosilnenými polyestrom 600D, do ktorých sa dajú vložiť nákolenníky. Majú pútka na náradie, multifunkčné vrecká na oboch stranách, gumu vzadu v páse a reflexné doplnky. Materiál 60 % bavlna a 40 % polyester, 280 g/m², veľkosti 44 až 68.",
   "suvisiace": [
+   "gelove-nakolenniky",
    "malfini-109",
    "malfini-417",
-   "cerva-01010004",
-   "malfini-b07"
+   "cerva-01010004"
   ]
  },
  "softsellova-obuv-sport": {
@@ -1351,6 +1351,226 @@
    "malfini-416",
    "canis-1290-174",
    "canis-1230-025"
+  ]
+ },
+ "malfini-407": {
+  "title": "MALFINI Adventure 407 – pánska mikina na zips, 300 g/m² | DAMI",
+  "desc": "Pánska mikina MALFINI Adventure 407 s kovovým zipsom a stojačikom, počesaná zvnútra, 300 g/m². Sedem farieb, S – 3XL, aj s logom.",
+  "uvod": "Hrejivá pánska mikina na celý zips s kovovým zipsom, stojačikom a vreckami v štýle klokanky. Je z pleteniny 65 % bavlna a 35 % polyester (300 g/m²), zvnútra počesanej, lemy sú z pružného rebrového úpletu. Sedem farieb, veľkosti S až 3XL. Vyšijeme na ňu logo firmy.",
+  "suvisiace": [
+   "maskacove-nohavice-camo",
+   "malfini-110",
+   "malfini-w55",
+   "klobucik-classic-304"
+  ]
+ },
+ "viva-mikina": {
+  "title": "ARDON Breeffidry – tenká funkčná mikina troyer | DAMI",
+  "desc": "Tenká funkčná mikina ARDON Breeffidry so stojačikom a zipsom pri krku, odvádza pot, počesaná zvnútra. Tmavosivá.",
+  "uvod": "Ľahký pružný troyer zo stojačikom a zipsom pri krku z materiálu ARDON Breeffidry, ktorý odvádza pot od tela. Vnútorná strana je počesaná a príjemná, vonkajšia hladká s úpravou proti tvoreniu žmolkov. Má náprsné vrecko na zips. Tmavosivý.",
+  "suvisiace": [
+   "maskacove-nohavice-camo",
+   "malfini-110",
+   "malfini-w55",
+   "klobucik-classic-304"
+  ]
+ },
+ "gelove-nakolenniky": {
+  "title": "Gélové nákolenníky CXS na prácu v kľaku | DAMI",
+  "desc": "Gélové nákolenníky CXS s pevnou vonkajšou škrupinou a nastaviteľným popruhom. Na prácu v kľaku pri obkladaní, podlahách aj v záhrade.",
+  "uvod": "Nákolenníky s gélovou výplňou, ktorá sa prispôsobí kolenu, a pevnou vonkajšou škrupinou odolnou proti nárazom. Popruh je nastaviteľný a nebráni v pohybe. Hodia sa pri obkladaní, kladení podláh, montážach aj v záhrade.",
+  "suvisiace": [
+   "orion-teodor-pevne-nohavice-do-pasa",
+   "cerva-03020167",
+   "cerva-03020402",
+   "cerva-03020004"
+  ]
+ },
+ "libra-2v1-bunda-vesta": {
+  "title": "Bunda ARDON HYBRID – pánska zimná bunda bomber | DAMI",
+  "desc": "Pánska zimná bunda ARDON HYBRID v strihu bomber, zateplená fleecovým kožúškom, stojačik, 3 vrecká na zips. Päť farieb, S – 4XL.",
+  "uvod": "Zimná pánska bunda v strihu bomber so stojačikom, zateplená fleecovým kožúškom. Má dizajnové prešívanie, náprsné a dve spodné vrecká na zips a rebrovaný úplet na rukávoch a spodnom leme. Čierna, hnedá, khaki, modrá alebo sivá, veľkosti S až 4XL.",
+  "suvisiace": [
+   "orion-teodor-pevne-nohavice-do-pasa",
+   "indianapolis-mikina-panska",
+   "atg-r-macane-rukavice-maxifoam-r-lite-34-900",
+   "ciapka-s-plastovu-vystuhu-cxs-callum-zlta-oranzova"
+  ]
+ },
+ "malfini-518": {
+  "title": "RIMECK Next 518 – unisex fleecová vesta, aj s logom | DAMI",
+  "desc": "Unisex fleecová vesta RIMECK Next 518 so zipsom a vreckami na zips, úprava proti žmolkom. Desiatky farieb, XS – 4XL, aj s výšivkou.",
+  "uvod": "Hrejivá fleecová vesta zo 100 % polyestru s celým zipsom, vreckami na zips a dolným lemom na stiahnutie. Vonkajšia strana má úpravu proti tvoreniu žmolkov. Vyrába sa v desiatkach farieb vo veľkostiach XS až 4XL a vyšijeme na ňu logo firmy.",
+  "suvisiace": [
+   "cool-trend-nohavice-do-pasa-sivo-oranzove",
+   "malfini-415",
+   "vm-2140",
+   "malfini-301"
+  ]
+ },
+ "santiago-4170-o2": {
+  "title": "VM SANTIAGO 4170 O2 – kožená členková obuv s membránou | DAMI",
+  "desc": "Členková pracovná a outdoorová obuv VM SANTIAGO O2 z nubukovej kože s membránou FREE-TEX, bez oceľovej špice. Veľkosti 36 – 48.",
+  "uvod": "Celokožená členková obuv do práce aj na turistiku. Zvršok je z nubukovej hovädzej usne, podšívka s termoizolačnou paropriepustnou membránou FREE-TEX, ktorá nepustí vodu dnu. Podošva EVA/guma je olejovzdorná, antistatická a protišmyková. Bez ochrannej špice, trieda O2. Veľkosti 36 až 48.",
+  "suvisiace": [
+   "vkladacia-stielka-z-pamatovej-peny-s-oporou-klenby-3009",
+   "vm-3600",
+   "cool-trend-nohavice-do-pasa-sivo-oranzove",
+   "vm-1020r"
+  ]
+ },
+ "bundobluza-emerton": {
+  "title": "DAYTON – pánska softshellová bunda s kapucňou | DAMI",
+  "desc": "Pánska softshellová bunda DAYTON s TPU membránou, vodný stĺpec 8 000 mm, kapucňa a reflexné doplnky. Veľkosti S – 3XL.",
+  "uvod": "Pánska softshellová bunda odolná proti vode a vetru s TPU membránou (vodný stĺpec 8 000 mm, paropriepustnosť 3 000 g/m² za 24 hodín). Má pevnú kapucňu, bočné vrecká na zips, vrecko na rukáve, sťahovanie v dolnom okraji a reflexné doplnky. Veľkosti S až 3XL.",
+  "suvisiace": [
+   "orion-teodor-pevne-nohavice-do-pasa",
+   "indianapolis-mikina-panska",
+   "atg-r-macane-rukavice-maxifoam-r-lite-34-900",
+   "ciapka-s-plastovu-vystuhu-cxs-callum-zlta-oranzova"
+  ]
+ },
+ "norwich-kratasy-reflexne": {
+  "title": "NORWICH – reflexné výstražné kraťasy s páskami 3M | DAMI",
+  "desc": "Pánske výstražné kraťasy NORWICH s reflexnými páskami 3M, šesť vreciek. Na stavbu, cestu aj do logistiky, veľkosti 48 – 60.",
+  "uvod": "Letné výstražné kraťasy na stavbu, cestu, do logistiky aj údržby. Majú reflexné pásky 3M, pás s pútkami a gumou v bokoch, predné, zadné a bočné vrecká so suchým zipsom, ľavé bočné vrecko je rozdelené na dve komory. Veľkosti 48 až 60.",
+  "suvisiace": [
+   "malfini-101",
+   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10",
+   "santiago-4170-o2",
+   "malfini-302"
+  ]
+ },
+ "style-panska-kosela": {
+  "title": "STYLE – pánska košeľa s dlhým rukávom, 100 % bavlna | DAMI",
+  "desc": "Pánska košeľa STYLE s dlhým rukávom z bavlneného popelínu, biela, čierna, modrá a červená. Veľkosti S – 3XL, aj s výšivkou loga.",
+  "uvod": "Klasická pánska košeľa s dlhým rukávom z bavlneného popelínu (125 g/m²) s náprsným vreckom, dvojdielnym golierom a manžetami na dva gombíky. Hodí sa ako jednotné oblečenie pre obsluhu, recepciu či obchod. Biela, čierna, nebeská modrá alebo červená, veľkosti S až 3XL.",
+  "suvisiace": [
+   "kucharske-nohavice-plutone-giblors",
+   "zastera-do-pasa-biela-siroka",
+   "sport-softshellova-poltopanka",
+   "cerva-03140005"
+  ]
+ },
+ "vm-2470-o2": {
+  "title": "VM BOGOTA 2470 O2 – poloholeňová pracovná obuv s membránou | DAMI",
+  "desc": "Poloholeňová pracovná obuv VM BOGOTA O2 FO SRC z nubukovej kože s membránou FREE-TEX, bez oceľovej špice. Veľkosti 37 – 48.",
+  "uvod": "Vyššia pracovná obuv bez ochrannej špice z nubukovej hovädzej usne s termoizolačnou membránou FREE-TEX. Podošva PU/TPU je odolná olejom, antistatická a protišmyková (SRC). Trieda O2 FO podľa EN ISO 20347. Veľkosti 37 až 48.",
+  "suvisiace": [
+   "krem-cierny-hydrofobny",
+   "vkladacia-stielka-z-pamatovej-peny-s-oporou-klenby-3009",
+   "orion-teodor-pevne-nohavice-do-pasa",
+   "cerva-01010004"
+  ]
+ },
+ "oceanside-zimna-bunda-damska": {
+  "title": "OCEANSIDE – dámska zimná prešívaná bunda s kapucňou | DAMI",
+  "desc": "Dámska zateplená bunda OCEANSIDE s kapucňou, nylonový povrch, výplň 260 g, dve vrecká na zips. Veľkosti XS – 4XL.",
+  "uvod": "Ľahká dámska zimná bunda s kapucňou a nylonovým povrchom, zateplená polyesterovou výplňou. Rukávy majú manžety, spodný okraj gumičku a vpredu sú dve vrecká na zips. Veľkosti XS až 4XL.",
+  "suvisiace": [
+   "cool-trend-nohavice-do-pasa",
+   "malfini-409",
+   "buddy-rukavice-tenke",
+   "malfini-305"
+  ]
+ },
+ "cool-trend-nohavice-do-pasa-sivo-oranzove": {
+  "title": "COOL TREND montérky do pása, sivo-oranžové | DAMI",
+  "desc": "Pracovné nohavice do pása CXS COOL TREND, bavlna, zosilnené kolená, vrecká na náradie, guma v páse. Veľkosti 46 – 66.",
+  "uvod": "Obľúbené montérky do pása z pevnej a pohodlnej bavlny. Majú zapínanie na zips a gombík, gumu v páse, zosilnené kolená a bočné vrecká na náradie. Sivo-oranžové, veľkosti 46 až 66. Rovnaké nohavice sú aj vo verzii na traky.",
+  "suvisiace": [
+   "malfini-109",
+   "malfini-417",
+   "cerva-01010004",
+   "malfini-b07"
+  ]
+ },
+ "vm-5125-s3": {
+  "title": "VM MIAMI 5125 S3 – bezpečnostná poltopánka bez kovu | DAMI",
+  "desc": "Bezpečnostná poltopánka VM MIAMI S3 SRC s kompozitnou špicou a kevlarovou planžetou, nubuková koža. Veľkosti 36 – 48.",
+  "uvod": "Bezpečnostná poltopánka v triede S3 s kompozitnou špicou a kevlarovou planžetou proti prepichnutiu. Zvršok je z nubukovej hovädzej usne, podšívka priedušná, stielka z EVA dobre tlmí nárazy a podošva PU/TPU je protišmyková a odolná olejom. Veľkosti 36 až 48.",
+  "suvisiace": [
+   "impregnacia-water-stop-300ml",
+   "vlozka-do-obuvi-zateplena-s-hlinikovou-foliou-strihacia-vel-36-46",
+   "maskacove-nohavice-camo",
+   "vm-2140"
+  ]
+ },
+ "zastera-do-pasa-biela-siroka": {
+  "title": "Biela široká zástera do pása, 100 % bavlna | DAMI",
+  "desc": "Biela kuchárska zástera do pása zo 100 % bavlny, dĺžka 55 cm, pranie na 60 °C. Šijeme v Piešťanoch, aj s logom.",
+  "uvod": "Biela široká zástera do pása zo 100 % bavlny Triton (245 g/m²) s certifikátom OEKO-TEX. Je dlhá 55 cm a s pásikom široká 240 cm, perie sa na 60 °C. Zástery šijeme sami v Piešťanoch a vyšijeme na ne logo prevádzky.",
+  "suvisiace": [
+   "bambino-zdravotnicka-bluza-srdiecka",
+   "elegantne-nohavice-giorgia-giblors",
+   "cerva-03140053",
+   "a91-112-10-b"
+  ]
+ },
+ "cerva-03020024": {
+  "title": "DESMAN – oranžové montérky na traky, 7 vreciek | DAMI",
+  "desc": "Pánske pracovné nohavice s náprsenkou DESMAN v oranžovej farbe, elastický pás, široké elastické traky, 7 vreciek. Veľkosti 48 – 64.",
+  "uvod": "Pohodlné pánske montérky na traky v oranžovej farbe so siedmimi funkčnými vreckami, elastickým pásom a širokými pružnými trakmi. Materiál 80 % polyester a 20 % bavlna (235 g/m²) sa perie na 40 °C. Veľkosti 48 až 64.",
+  "suvisiace": [
+   "tim-flanelova-kosela",
+   "malfini-410",
+   "rukavice-cxs-roxy-winter-zimni-macene-v-latexu-cerno-zlute-vel-10",
+   "bezpecnostna-obuv-nebraska-4760-s1p"
+  ]
+ },
+ "juno-rose-slapky": {
+  "title": "JUNO ROSE – dámske korkové šľapky s kvetinovou potlačou | DAMI",
+  "desc": "Dámske korkové šľapky JUNO ROSE s koženým zvrškom s kvetinovou potlačou a zvýšenou pätou. Veľkosti 35 – 42.",
+  "uvod": "Dámske šľapky s korkovou podošvou zvýšenou v päte a koženým zvrškom s kvetinovou potlačou. Sú ľahké (polpár vo veľkosti 42 váži 330 g) a hodia sa do ambulancie, salónu aj na voľný čas. Veľkosti 35 až 42.",
+  "suvisiace": [
+   "damske-nohavice-na-gumu",
+   "damske-nohavice-s-elastanom-erin",
+   "damske-slapky-zenna-white",
+   "canis-1610-178"
+  ]
+ },
+ "malfini-603": {
+  "title": "MALFINI Leisure 603 – dámske tepláky s elastánom | DAMI",
+  "desc": "Dámske tepláky MALFINI Leisure 603 z bavlny s elastánom, rovný strih, široký pás. Štyri farby, XS – 2XL.",
+  "uvod": "Pohodlné dámske tepláky z pružnej bavlny s 5 % elastánu (200 g/m²), ktorá drží tvar. Majú rovný strih, široký pás s pružinkou, vrecká a stiahnutý dolný lem. Biele, čierne, tmavomodré alebo sivé, veľkosti XS až 2XL.",
+  "suvisiace": [
+   "malfini-122",
+   "canis-1610-178",
+   "malfini-416",
+   "malfini-178"
+  ]
+ },
+ "lime-sandal": {
+  "title": "LIME – dámsky kožený sandál s remienkom | DAMI",
+  "desc": "Dámsky celokožený perforovaný sandál LIME s remienkom okolo päty a koženou anatomickou stielkou. Veľkosti 35 – 42.",
+  "uvod": "Celokožený perforovaný dámsky sandál s remienkom okolo päty, ktorý drží nohu pri chôdzi. Anatomická stielka je z kože a podrážka z PU. Hodí sa do ambulancie, lekárne či obchodu. Veľkosti 35 až 42.",
+  "suvisiace": [
+   "damske-nohavice-s-elastanom-erin",
+   "damske-nohavice-na-gumu",
+   "juno-rose-slapky",
+   "canis-1610-178"
+  ]
+ },
+ "luxy-josef-nohavice-do-pasa": {
+  "title": "LUXY JOSEF – lacné montérky do pása, 100 % bavlna | DAMI",
+  "desc": "Pánske montérky do pása CXS LUXY JOSEF zo 100 % bavlny, zdvojené kolená, vrecko na meter aj mobil. Sedem farieb, 46 – 68.",
+  "uvod": "Jednoduché a odolné montérky do pása z bavlneného kepru (260 g/m²). Majú zdvojené kolená, pevný pás s gumou vzadu a pútkami na opasok, predné vrecká a bočné vrecká na meter a mobil. Sedem farebných kombinácií, veľkosti 46 až 68.",
+  "suvisiace": [
+   "malfini-109",
+   "malfini-417",
+   "cerva-01010004",
+   "malfini-b07"
+  ]
+ },
+ "stanmore-bunda": {
+  "title": "BRIGHTON – pánska zimná bunda s lepenými švami | DAMI",
+  "desc": "Pánska zimná bunda BRIGHTON odolná proti vode a vetru, lepené švy, odopínacia kapucňa, EN 14058. Veľkosti S – 4XL.",
+  "uvod": "Zateplená pánska bunda odolná proti vode a vetru s lepenými švami a vetraním v podpazuší. Má odopínaciu kapucňu, pružné manžety, sťahovanie v dolnom okraji, reflexné výpustky a štyri vrecká na zips. Spĺňa normu EN 14058 pre odevy do chladu. Veľkosti S až 4XL.",
+  "suvisiace": [
+   "maskacove-nohavice-camo",
+   "malfini-417",
+   "cerva-01010004",
+   "klobucik-classic-304"
   ]
  }
 }
