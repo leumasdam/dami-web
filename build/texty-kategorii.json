@@ -195,7 +195,17 @@
    "Zástery šijeme sami v Piešťanoch: do pása aj na krk, krátke, dlhé aj široké, biele, čierne a prúžkované pepito. K tomu máme zástery a plášte od značiek {znacky}.",
    "Na zástery vám vyšijeme alebo potlačíme logo prevádzky. Ak potrebujete iný rozmer alebo farbu, ozvite sa nám."
   ],
-  "h1": "Zástery a plášte do kuchyne"
+  "h1": "Zástery a plášte do kuchyne",
+  "faq": [
+   [
+    "Zástera do pása alebo na krk?",
+    "Zástera do pása je pohodlnejšia a hodí sa pre čašníkov a obsluhu. Zástera na krk chráni aj hrudník, preto ju volia kuchári a mäsiari."
+   ],
+   [
+    "Vyšijete na zásteru logo?",
+    "Áno, zástery šijeme sami v Piešťanoch a logo prevádzky na ne vyšijeme alebo potlačíme. Viac na stránke [pre firmy](pre-firmy/)."
+   ]
+  ]
  },
  "pracovna-obuv": {
   "title": "Pracovná a bezpečnostná obuv S1, S2, S3, O1, O2 | DAMI Piešťany",
@@ -265,7 +275,17 @@
     ]
    ],
    "pozn": "Triedy S podľa normy EN ISO 20345, triedy O podľa EN ISO 20347. Všetky majú uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte."
-  }
+  },
+  "faq": [
+   [
+    "Bezpečnostná alebo pracovná obuv?",
+    "Bezpečnostná obuv (triedy S) má ochrannú špicu, ktorá chráni prsty pred nárazom. Pracovná obuv (triedy O) špicu nemá, je ľahšia a hodí sa tam, kde nehrozí pád ťažkých predmetov. Triedu vám väčšinou určí zamestnávateľ."
+   ],
+   [
+    "Ako vybrať veľkosť pracovnej obuvi?",
+    "Skúšajte ju s ponožkami, ktoré nosíte do práce. Prsty sa nesmú dotýkať špice ani pri chôdzi a päta by sa nemala dvíhať. Väčšinu modelov si vyskúšate v predajni v Piešťanoch."
+   ]
+  ]
  },
  "s1-s1p-s3-ocelovou-vystuzou": {
   "title": "Bezpečnostná obuv S1, S1P, S2, S3 – poltopánky, členková | DAMI",
@@ -401,7 +421,17 @@
    "Pred kúpou si bundu radi vyskúšate v predajni v Piešťanoch. Pri väčšom odbere pre firmu na ňu vyšijeme logo.",
    "Pri výbere zimnej bundy sa oplatí pozrieť na tri veci: vodný stĺpec (čím je vyšší, tým dlhšie bunda odolá dažďu), zateplenie a strih. Na prácu v predklone je praktický predĺžený chrbát, na stavbu kapucňa a pevné vrecká na zips. Ak pracujete pri ceste, vyberte bundu s certifikátom EN ISO 20471 – nájdete ich medzi [reflexnými odevmi](reflexne-odevy/)."
   ],
-  "h1": "Zimné pracovné bundy"
+  "h1": "Zimné pracovné bundy",
+  "faq": [
+   [
+    "Aký je rozdiel medzi bundou, pilotkou a parkou?",
+    "Pilotka je kratšia bunda do pása, ktorá nebráni v pohybe pri práci. Parka je dlhšia, siaha cez zadok a lepšie chráni pred chladom a vetrom pri státí vonku. Klasická zimná bunda je niekde medzi nimi."
+   ],
+   [
+    "Čo znamenajú normy EN 14058 a EN 343?",
+    "EN 14058 platí pre odevy do chladného prostredia, zhruba od −5 °C vyššie. EN 343 znamená, že bunda odoláva dažďu. Na veľký mráz a do chladiarní sú určené odevy podľa normy EN 342."
+   ]
+  ]
  },
  "doplnky-k-obuvi": {
   "title": "Vložky do topánok, ponožky, šnúrky a krémy | DAMI",
@@ -420,6 +450,16 @@
   "text": [
    "Pracovná obuv triedy O nemá ochrannú špicu, je teda ľahšia a pohodlnejšia tam, kde nehrozí pád ťažkého predmetu na nohu. O1 má uzavretú pätu, je antistatická a tlmí nárazy v päte. O2 navyše odoláva prenikaniu vody cez zvršok.",
    "Tieto triedy stačia do skladu, dielne, obchodu či na údržbu. Ak potrebujete ochrannú špicu, pozrite si bezpečnostnú obuv S1, S1P a S3."
+  ],
+  "faq": [
+   [
+    "Kedy stačí obuv bez ochrannej špice?",
+    "Tam, kde nehrozí pád ťažkých predmetov ani pritlačenie prstov, napríklad v kancelárii, obchode, zdravotníctve, pri jazde autom alebo v záhrade. Ak vám zamestnávateľ predpisuje triedu S1 až S3, obuv O1 a O2 nestačí."
+   ],
+   [
+    "Aký je rozdiel medzi O1 a O2?",
+    "Obe majú uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte. O2 má navyše zvršok, ktorý nepresakuje vodu, takže sa hodí aj von."
+   ]
   ]
  },
  "vesty": {
@@ -607,7 +647,21 @@
     ]
    ],
    "pozn": "Príklad: rukavice s kódom 2331X majú odolnosť proti oderu 2, proti prerezaniu 3, proti roztrhnutiu 3 a proti prepichnutiu 1, skúška TDM sa nerobila. Vyššie číslo alebo písmeno znamená vyššiu odolnosť."
-  }
+  },
+  "faq": [
+   [
+    "Ako vybrať veľkosť rukavíc?",
+    "Veľkosť rukavíc sa udáva číslom, najčastejšie 7 až 11. Zodpovedá obvodu dlane pod kĺbmi prstov bez palca: čím väčší obvod, tým vyššie číslo. Presné rozmery uvádza výrobca pri každom modeli."
+   ],
+   [
+    "Aké rukavice na prácu s plechom alebo sklom?",
+    "Protiporezové rukavice s vysokou odolnosťou proti porezaniu, teda s písmenom C až F na piatom mieste kódu EN 388. Význam celého kódu vysvetľuje tabuľka vyššie."
+   ],
+   [
+    "Predávate aj jednorazové rukavice po baleniach?",
+    "Áno, nitrilové a latexové jednorazové rukavice predávame v baleniach, zvyčajne po 100 kusov. Počet kusov je uvedený v názve produktu."
+   ]
+  ]
  },
  "bundy": {
   "title": "Pracovné bundy – zimné, softshellové, výstražné | DAMI Piešťany",
@@ -887,6 +941,16 @@
   "text": [
    "Nohavice s gumou v páse sa obliekajú rýchlo, netlačia pri sedení ani pri predkláňaní a nepotrebujú opasok. Preto ich nosia kuchári, cukrári, čašníci aj zdravotné sestry. Máme biele, čierne a prúžkované pepito, dámske aj pánske, niektoré aj v predĺženej dĺžke.",
    "Biele, čierne a pepito kuchárske nohavice na gumu šijeme sami v Piešťanoch, ďalšie sú od značiek {znacky}. V predajni si ich vyskúšate a nohavice vám skrátime."
+  ],
+  "faq": [
+   [
+    "Pre koho sú nohavice na gumu?",
+    "Nosia ich kuchári, čašníci, zdravotné sestry, opatrovateľky aj kozmetičky. Guma so šnúrkou v páse sa prispôsobí postave a nohavice sa rýchlo obliekajú."
+   ],
+   [
+    "Šijete nohavice na gumu sami?",
+    "Áno, biele a čierne kuchárske nohavice na gumu aj dámske biele nohavice na gumu šijeme v Piešťanoch. Ponúkame aj modely značiek {znacky}."
+   ]
   ]
  },
  "polokosele": {
