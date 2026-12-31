@@ -37,7 +37,7 @@ for (const p of D.products) if (p.sec.includes("obuv")) {
   if (t.length) p.tr = t; if (/(?<![A-Z])ESD(?![A-Z])/.test(p.name + " " + pop)) p.esd = 1; }
 const SEC_PATH = { gastro: "kucharske-odevy", pracovne: "pracovne-odevy", obuv: "pracovna-obuv", doplnky: "doplnky" };
 const ROOT_SEC = Object.fromEntries(Object.entries(SEC_PATH).map(([k, v]) => [v, k]));
-const STATIC = { index: "", predajna: "predajna/", "pre-firmy": "pre-firmy/", vyroba: "vlastna-vyroba/", znacky: "znacky/", kosik: "kosik/", podmienky: "obchodne-podmienky/", zdravotnictvo: "zdravotnictvo/" };
+const STATIC = { index: "", predajna: "predajna/", "pre-firmy": "pre-firmy/", vyroba: "vlastna-vyroba/", znacky: "znacky/", kosik: "kosik/", podmienky: "obchodne-podmienky/", zdravotnictvo: "zdravotnictvo/", velkosti: "velkostne-tabulky/" };
 
 /* ---------- pomocníci ---------- */
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -60,7 +60,7 @@ function links(s) {
     .replace(/kategoria\.html\?c=oblubene/g, "oblubene/")
     .replace(/kategoria\.html\?c=(zdrav-[a-z0-9-]+)/g, "zdravotnictvo/?k=$1")
     .replace(/kategoria\.html\?c=([a-z0-9-]+)(&?)/g, (_, k, a) => (SEC_PATH[k] || k) + "/" + (a ? "?" : ""))
-    .replace(/\b(predajna|pre-firmy|vyroba|znacky|kosik|podmienky|zdravotnictvo)\.html/g, (_, k) => STATIC[k])
+    .replace(/\b(predajna|pre-firmy|vyroba|znacky|kosik|podmienky|zdravotnictvo|velkosti)\.html/g, (_, k) => STATIC[k])
     .replace(/(["'`=(])index\.html/g, "$1./");
 }
 /* cesty o úroveň vyššie (v2 → koreň webu) */
@@ -328,6 +328,12 @@ for (const [name, out] of Object.entries(STATIC)) {
     address: { "@type": "PostalAddress", streetAddress: "Gaštanová 6396", postalCode: "921 01", addressLocality: "Piešťany", addressCountry: "SK" },
     sameAs: ["https://www.google.com/maps/place/DAMI+Pracovn%C3%A9+odevy/@48.5862924,17.8173406,17z/data=!4m6!3m5!1s0x476b548abc574b81:0x52fc9a7877705c2c"] })
     + `<meta property="og:image" content="${abs("img/predajna-ext-wide.webp")}">\n</head>`);
+  /* tabuľky veľkostí: vložiť už do HTML (Google ich vidí bez skriptu), dáta z v2/js/velkosti.js */
+  if (name === "velkosti") {
+    const win = {}; require("vm").runInNewContext(fs.readFileSync(path.join(ROOT, "v2/js/velkosti.js"), "utf8"), { window: win });
+    html = html.replace(/<div data-sz="(\w+)\.(\w+)"><\/div>/g, (m, a, b) => { const t = win.DAMI_SIZES?.[a]?.[b]; if (!t) return m;
+      return `<div data-sz="${a}.${b}"><div class="sztab-wrap"><table class="sztab-t"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td${i ? "" : ' class="sz"'}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="sztab-note">${esc(t.note)}</p></div>`; });
+  }
   if (name === "predajna") html = html.replace('"@type":"ClothingStore",', `"@type":"ClothingStore","url":"${abs(out)}","image":"${abs("img/predajna-ext-wide.webp")}",`);
   write(out + "index.html", html);
   if (!noidx) add(out, name === "index" ? "1.0" : "0.6");
@@ -408,7 +414,9 @@ write("robots.txt", NOINDEX ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nA
 
 /* presmerovania: staré adresy webu (build/presmerovania.json) + adresy prototypu */
 const red = JSON.parse(fs.readFileSync(path.join(__dirname, "presmerovania.json"), "utf8"));
-const rules = [...red.pravidla.map(r => ({ source: r.z, destination: r.na, permanent: true })),
+/* stará adresa, ktorá má znova vlastnú stránku (napr. /velkostne-tabulky/), sa nepresmeruje */
+const vlastne = new Set(Object.values(STATIC).map(o => "/" + o));
+const rules = [...red.pravidla.filter(r => !vlastne.has(r.z)).map(r => ({ source: r.z, destination: r.na, permanent: true })),
   ...Object.entries(STATIC).filter(([k]) => k !== "index").map(([k, v]) => ({ source: `/${k}.html`, destination: "/" + v, permanent: true })),
   { source: "/index.html", destination: "/", permanent: true },
   /* stránkovanie kategórií starého webu: /kategoria/p-xxxx/2/ */

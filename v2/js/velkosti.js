@@ -153,5 +153,5 @@
       <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? "" : ' class="sz"'}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       <p class="sztab-note">${esc(t.note)} Ak ste medzi dvoma veľkosťami, vyberte väčšiu.</p>`;
   }
-  window.DAMI_SIZES = { sizeTable, CANIS, CERVA };
+  window.DAMI_SIZES = { sizeTable, CANIS, CERVA, ARDON };
 })();
