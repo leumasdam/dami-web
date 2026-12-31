@@ -207,5 +207,167 @@
    "title": "ARDON pracovné odevy a obuv | DAMI Piešťany",
    "desc": "Pracovné odevy a obuv ARDON: nohavice, bundy, softshelly, bezpečnostná obuv a šľapky. {n} produktov od {od}. Predajňa v Piešťanoch."
   }
+ },
+ "nohavice": {
+  "title": "Pracovné nohavice a montérky – do pása, na traky, zimné | DAMI",
+  "desc": "Pracovné nohavice a montérky pánske aj dámske: do pása, na traky, zimné, strečové aj výstražné. {n} modelov od {od}, značky {znacky}. Predajňa v Piešťanoch.",
+  "h2": "Montérky a pracovné nohavice",
+  "text": [
+   "Montérky do pása sú pohodlnejšie v teple a pri práci v sede, montérky na traky s náprsenkou chránia aj chrbát a nepadajú pri ohýbaní. Na zimu vyberajte zateplené nohavice, do pohybu modely so strečom a na prácu pri ceste alebo v sklade výstražné nohavice s reflexnými pruhmi.",
+   "Pánske, dámske aj detské veľkosti od značiek {znacky}. K mnohým nohaviciam nájdete v ponuke aj bundu alebo blúzu z rovnakej série. S veľkosťou vám radi poradíme v predajni v Piešťanoch."
+  ]
+ },
+ "rukavice": {
+  "title": "Pracovné rukavice – kožené, máčané, zimné, nitrilové | DAMI",
+  "desc": "Pracovné rukavice celokožené, kombinované, máčané v nitrile a latexe, zimné, protiporezové aj jednorazové. {n} druhov od {od}, značky {znacky}.",
+  "h2": "Ako vybrať pracovné rukavice",
+  "text": [
+   "Kožené a kombinované rukavice sú na hrubú prácu na stavbe a pri manipulácii s materiálom. Rukavice máčané v nitrile alebo latexe dobre držia aj mastné či mokré predmety a v tenkých modeloch ostanú prsty citlivé, napríklad pri montáži. Na zimu sú zateplené rukavice, na prácu s plechom a sklom protiporezové a do kuchyne, ambulancie či na upratovanie jednorazové nitrilové.",
+   "Odolnosť udáva norma EN 388. Štyri čísla za ňou hovoria o odolnosti proti oderu, prerezaniu, roztrhnutiu a prepichnutiu, čím vyššie číslo, tým odolnejšie. Písmeno za nimi (A až F) je odolnosť proti porezaniu podľa novšej skúšky. Ponúkame značky {znacky}."
+  ]
+ },
+ "bundy": {
+  "title": "Pracovné bundy – zimné, softshellové, výstražné | DAMI Piešťany",
+  "desc": "Pracovné bundy pánske aj dámske: zimné, pilotky, parky, softshellové a výstražné s reflexnými pruhmi. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Pracovné bundy",
+  "text": [
+   "Na zimu sú zateplené bundy, pilotky a parky, na jar a jeseň softshellové bundy, cez ktoré nefúka a ktoré ľahko odvedú pot. Na prácu pri ceste, v sklade a na stavbe sú výstražné bundy s reflexnými pruhmi.",
+   "Pánske, dámske aj detské modely od značiek {znacky}. K mnohým bundám nájdete nohavice z rovnakej série, takže si poskladáte celý komplet."
+  ]
+ },
+ "ochrana-dychania": {
+  "title": "Respirátory, polomasky a filtre – ochrana dýchania | DAMI",
+  "desc": "Respirátory FFP1, FFP2, FFP3, polomasky, celotvárové masky, filtre a ventilačné jednotky. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Ochrana dýchania: FFP1, FFP2, FFP3",
+  "text": [
+   "Jednorazové respirátory sa podľa normy EN 149 delia na triedy FFP1, FFP2 a FFP3. FFP1 je na bežný prach, napríklad pri zametaní alebo brúsení dreva, FFP2 na jemnejší a škodlivejší prach a dym a FFP3 na najjemnejšie častice, napríklad pri rezaní betónu. Písmeno V znamená výdychový ventil, s ktorým sa ľahšie dýcha.",
+   "Proti plynom a parám, napríklad pri striekaní farieb, slúžia polomasky a celotvárové masky s vymeniteľnými filtrami. Na celodennú prácu sú pohodlnejšie ventilačné jednotky, ktoré vzduch do masky ženú samy. Ponúkame značky {znacky} aj náhradné filtre a diely k nim."
+  ]
+ },
+ "ochrana-oci": {
+  "title": "Ochranné okuliare, štíty a zváračské kukly | DAMI Piešťany",
+  "desc": "Ochranné okuliare číre aj tónované, uzavreté okuliare, ochranné štíty, zváračské kukly a náhradné zorníky. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Ochranné okuliare a štíty",
+  "text": [
+   "Číre okuliare sú na bežnú prácu v dielni a v interiéri, tónované na prácu vonku na slnku. Pri brúsení a práci s chemikáliami sú bezpečnejšie uzavreté okuliare, ktoré dosadnú okolo očí, a pri práci, pri ktorej odletujú väčšie úlomky, štít na celú tvár.",
+   "Ochranné okuliare spĺňajú normu EN 166. Hľadajte aj označenie AF (sklá sa nerosia) a AS (odolné proti poškriabaniu). K štítom a kuklám nájdete náhradné zorníky a sklíčka. Ponúkame značky {znacky}."
+  ]
+ },
+ "ochrana-sluchu": {
+  "title": "Chrániče sluchu, slúchadlá a ušné zátky | DAMI Piešťany",
+  "desc": "Mušľové chrániče sluchu, slúchadlá na prilbu, ušné zátky aj slúchadlá s rádiom a komunikáciou. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Ako vybrať chrániče sluchu",
+  "text": [
+   "Ušné zátky sú ľahké a hodia sa na dlhé nosenie, mušľové slúchadlá sa rýchlo nasadia aj zložia, keď sa hluk strieda s tichom. Ak nosíte prilbu, vyberte slúchadlá, ktoré sa na ňu priamo pripnú.",
+   "Útlm udáva hodnota SNR v decibeloch. Čím hlučnejšie pracovisko, tým vyšší útlm treba, no príliš silný útlm zbytočne odreže aj reč a varovné signály. Kde sa treba dorozumieť, pomôžu slúchadlá s rádiom alebo vysielačkou. Ponúkame značky {znacky}."
+  ]
+ },
+ "ochrana-hlavy": {
+  "title": "Ochranné prilby, štíty a príslušenstvo k prilbám | DAMI",
+  "desc": "Ochranné prilby ventilované aj neventilované, bezpečnostné čiapky, štíty a slúchadlá na prilbu, podbradníky a potné pásky. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Ochranné prilby",
+  "text": [
+   "Pracovné prilby podľa normy EN 397 chránia hlavu pred padajúcimi predmetmi na stavbe a v priemysle. Ventilovaná prilba je vzdušnejšia, ochranu pri práci s elektrinou však môže mať len neventilovaná. Na prácu vo výškach je vhodnejšia prilba s podbradným remienkom, aby pri páde nespadla.",
+   "Kde hrozí len udretie o hranu, napríklad v sklade alebo pod autom, stačí bezpečnostná čiapka so škrupinou. K prilbám nájdete štíty, chrániče sluchu, potné pásky a náhradné kríže. Ponúkame značky {znacky}."
+  ]
+ },
+ "praca-vo-vyskach": {
+  "title": "Práca vo výškach – postroje, tlmiče pádu, zachytávače | DAMI",
+  "desc": "Postroje, tlmiče pádu, samonavíjacie zachytávače, polohovacie laná, karabíny a sety na strechy. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Istenie pri práci vo výškach",
+  "text": [
+   "Základom je celotelový postroj, ktorý sa k pevnému bodu pripája cez tlmič pádu alebo samonavíjací zachytávač. Tlmič pri páde pohltí náraz, zachytávač funguje podobne ako bezpečnostný pás v aute a pri prudkom trhnutí sa zablokuje. Polohovacie lano drží pracovníka na mieste, napríklad na stĺpe, no samo pád nezachytí.",
+   "Pre pokrývačov a údržbu sú pripravené kompletné sety na strechy a rebríky. Ponúkame značky {znacky}. Pri výbere vám radi poradíme."
+  ]
+ },
+ "kombinezy": {
+  "title": "Pracovné kombinézy a overaly, aj jednorazové Tyvek | DAMI",
+  "desc": "Pracovné kombinézy a overaly, výstražné aj nehorľavé, a jednorazové ochranné kombinézy DuPont Tyvek a Tychem. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Kombinézy a overaly",
+  "text": [
+   "Látkové kombinézy chránia celé telo pri špinavej práci, napríklad v dielni, pri údržbe strojov alebo v poľnohospodárstve. Medzi nimi nájdete aj výstražné modely s reflexnými pruhmi a nehorľavé pre prácu pri ohni a zváraní.",
+   "Jednorazové kombinézy, napríklad DuPont Tyvek, sa používajú pri striekaní, búracích prácach, práci s prachom a chemikáliami. Typ ochrany je uvedený pri každom produkte. Ponúkame značky {znacky}."
+  ]
+ },
+ "kratasy": {
+  "title": "Pracovné kraťasy a šortky – pánske aj dámske | DAMI Piešťany",
+  "desc": "Pracovné kraťasy a šortky na leto: s vreckami na náradie, strečové aj výstražné. {n} modelov od {od}, značky {znacky}. Predajňa v Piešťanoch.",
+  "h2": "Pracovné kraťasy na leto",
+  "text": [
+   "V lete sa v dlhých montérkach ťažko pracuje, preto máme pracovné kraťasy a šortky so zosilnenými vreckami na náradie a mobil, strečové modely do pohybu aj výstražné s reflexnými pruhmi.",
+   "Pánske aj dámske veľkosti od značiek {znacky}. K mnohým kraťasom nájdete aj dlhé nohavice a bundu z rovnakej série."
+  ]
+ },
+ "termo-odevy": {
+  "title": "Funkčné termo prádlo – tričká, spodky, čiapky | DAMI Piešťany",
+  "desc": "Funkčné termo tričká s dlhým rukávom, spodky, čiapky a nákrčníky pod pracovné oblečenie. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Funkčné prádlo pod pracovné oblečenie",
+  "text": [
+   "Funkčné prádlo odvádza pot od tela, takže pri práci vonku v zime nezostanete vlhkí a neprechladnete. Nosí sa ako prvá vrstva priamo na tele, pod montérky a bundu.",
+   "Nájdete tu funkčné tričká s dlhým aj krátkym rukávom, dlhé spodky, čiapky a nákrčníky, pánske aj dámske, od značiek {znacky}."
+  ]
+ },
+ "volnocasova-obuv": {
+  "title": "Voľnočasová a outdoor obuv, šľapky a sandále | DAMI Piešťany",
+  "desc": "Outdoor poltopánky a členková obuv, nazúvaky, sandále a šľapky bez ochrannej špice. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Voľnočasová obuv",
+  "text": [
+   "Obuv bez ochrannej špice na turistiku, do mesta aj na ľahšiu prácu, kde bezpečnostná obuv nie je predpísaná. Outdoorové poltopánky a členková obuv majú často nepremokavú membránu a podrážku s výrazným dezénom.",
+   "Na leto sú sandále, šľapky a ľahké nazúvaky. Pánske aj dámske modely od značiek {znacky}."
+  ]
+ },
+ "rondony-a-bluze": {
+  "title": "Kuchárske rondony a blúzy – biele aj čierne | DAMI Piešťany",
+  "desc": "Kuchárske rondony s krátkym aj dlhým rukávom, biele aj čierne, s gombíkmi alebo cvokmi, a gastro blúzy. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Kuchárske rondony",
+  "text": [
+   "Rondon je dvojradový kuchársky kabátik. Dvojitá predná časť chráni pred horúcou parou a postriekaním, a keď sa zašpiní, dá sa prekladať na druhú stranu. Biely je klasika, čierny sa hodí do otvorenej kuchyne, kde kuchár stojí pred hosťami.",
+   "Vyberte si krátky rukáv do horúcej prevádzky alebo dlhý, ktorý chráni predlaktia. Cvoky sa pri praní nepoškodia tak ľahko ako gombíky. Ponúkame značky {znacky}."
+  ]
+ },
+ "bluzy": {
+  "title": "Pracovné blúzy a montérkové blúzy – pánske aj dámske | DAMI",
+  "desc": "Pracovné a montérkové blúzy pánske aj dámske, zimné, výstražné, a pracovné plášte. {n} modelov od {od}, značky {znacky}. Predajňa v Piešťanoch.",
+  "h2": "Pracovné blúzy",
+  "text": [
+   "Pracovná blúza je kratšia montérková bunda z rovnakej látky ako nohavice, ktorá sa nosí cez tričko alebo mikinu. Mnohé modely majú skrátenú verziu, ktorá pri ohýbaní nezavadzia a dobre sedí s nohavicami na traky.",
+   "Nájdete tu aj zimné a výstražné blúzy a pracovné plášte do dielne, skladu a laboratória. Ponúkame značky {znacky}."
+  ]
+ },
+ "vodeodolne-odevy": {
+  "title": "Nepremokavé pracovné odevy – bundy, nohavice, plášte | DAMI",
+  "desc": "Nepremokavé pracovné bundy, nohavice, plášte do dažďa, pláštenky a vodeodolné zástery. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Pracovné odevy do dažďa",
+  "text": [
+   "Nepremokavé bundy, nohavice a obleky na prácu v daždi a na mokrých pracoviskách, napríklad na stavbe, v poľnohospodárstve alebo pri umývaní. Medzi nimi sú aj výstražné modely s reflexnými pruhmi pre prácu pri ceste.",
+   "Na krátke použitie sú ľahké pláštenky, na prácu s vodou vodeodolné zástery. Ponúkame značky {znacky}."
+  ]
+ },
+ "sotshellove-bundy": {
+  "title": "Softshellové bundy pánske aj dámske – pracovné | DAMI",
+  "desc": "Softshellové bundy pánske, dámske aj detské, aj zimné a výstražné. {n} modelov od {od}, značky {znacky}. Predajňa v Piešťanoch.",
+  "h2": "Softshellové bundy",
+  "text": [
+   "Softshell je pružná látka, cez ktorú nefúka, odpudzuje drobný dážď a pritom odvádza pot. Preto je softshellová bunda obľúbená na jar a jeseň, na prácu vonku aj do voľného času.",
+   "Pánske, dámske aj detské modely od značiek {znacky}, medzi nimi aj zateplené na zimu a výstražné s reflexnými pruhmi."
+  ]
+ },
+ "prva-pomoc": {
+  "title": "Prvá pomoc na pracovisku – výplach očí, náplasti | DAMI",
+  "desc": "Stanice na výplach očí, náplasti a zásobníky na náplasti, ochranné a čistiace krémy na ruky. {n} produktov od {od}, značky {znacky}.",
+  "h2": "Prvá pomoc na pracovisku",
+  "text": [
+   "Pri zasiahnutí oka prachom alebo chemikáliou rozhodujú sekundy, preto na pracoviská patria stanice a fľaše na výplach očí s fyziologickým roztokom. K nim nájdete náhradné náplne.",
+   "Ďalej ponúkame zásobníky s náplasťami, aj s detekovateľnými náplasťami do potravinárstva, a ochranné a čistiace krémy na ruky. Ponúkame značky {znacky}."
+  ]
+ },
+ "doplnky": {
+  "title": "Ochranné pracovné pomôcky a doplnky – rukavice, okuliare | DAMI",
+  "desc": "Pracovné rukavice, ochranné okuliare, respirátory, chrániče sluchu, prilby, istenie pre prácu vo výškach a prvá pomoc. {n} produktov od {od}.",
+  "h2": "Ochranné pomôcky a doplnky",
+  "text": [
+   "Všetko, čo okrem oblečenia a obuvi patrí k bezpečnej práci: pracovné rukavice, ochranné okuliare a štíty, respirátory a masky, chrániče sluchu, prilby, istenie pre prácu vo výškach a prvá pomoc.",
+   "Ponúkame značky {znacky} a ďalšie. Ak neviete, akú ochranu predpisuje vaša práca, poradíme vám v predajni v Piešťanoch."
+  ]
  }
 }
