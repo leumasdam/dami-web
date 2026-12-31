@@ -129,7 +129,21 @@ function page(name, { title, desc, url, robots = "index,follow", flags = {}, hea
     .replace(/(<meta name="viewport"[^>]*>)/, `$1\n${meta}`)
     .replace("</head>", head + "\n</head>");
   if (body) s = body(s);
+  /* zoznam kategórií priamo v HTML: menu a pätičku skladá až skript, takto Google nájde odkazy na kategórie už v surovom HTML;
+     so zapnutým JavaScriptom je skrytý (nahrádza ho bežné menu), bez neho slúži ako menu */
+  s = s.replace("<script>DAMI.mountFooter()</script>", siteNav() + "\n<script>DAMI.mountFooter()</script>");
   return s;
+}
+let SITE_NAV = null;
+function siteNav() {
+  if (SITE_NAV) return SITE_NAV;
+  const a = (h, t) => `<a href="${h}">${esc(t)}</a>`;
+  const sek = Object.entries(D.sections).map(([k, sct]) => a(k === "zdravotnictvo" ? "zdravotnictvo/" : catPath(k), sct.name));
+  const kat = Object.keys(D.cats).filter(k => !k.startsWith("zdrav-") && !ROOT_SEC[k] && !D.sections[k] && D.cats[k].products.length).map(k => a(k + "/", D.cats[k].name));
+  const vyb = VYBERY.map(v => a(v[0] + "/", v[2]));
+  const ine = [["nadmerne-velkosti/", "Nadmerné veľkosti"], ["damske-pracovne-odevy/", "Dámske pracovné odevy"], ["znacky/", "Značky"], ["predajna/", "Predajňa Piešťany"], ["pre-firmy/", "Pre firmy"], ["vlastna-vyroba/", "Vlastná výroba"], ["velkostne-tabulky/", "Tabuľky veľkostí"], ["obchodne-podmienky/", "Obchodné podmienky"]].map(([h, t]) => a(h, t));
+  return SITE_NAV = `<style>.ssr-kat{display:none}</style><noscript><style>.ssr-kat{display:block;padding:24px;line-height:2}.ssr-kat a{margin-right:14px}</style></noscript>
+<nav class="ssr-kat" aria-label="Všetky kategórie"><p>${sek.join(" ")}</p><p>${kat.join(" ")}</p><p>${vyb.join(" ")}</p><p>${ine.join(" ")}</p></nav>`;
 }
 const crumbsLd = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(u) })) });
 const SSR_CSS = `<style>.ssr{opacity:0}</style><noscript><style>.ssr{opacity:1}</style></noscript>`;
