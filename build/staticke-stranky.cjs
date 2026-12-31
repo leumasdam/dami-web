@@ -421,7 +421,7 @@ write("404.html", page("produkt", { title: "Stránku sme nenašli | DAMI pracovn
 /* sitemap + robots */
 /* lastmod len pri skutočnej zmene obsahu: odtlačok stránky (bez verzií skriptov) sa porovná s posledným zostavením
    v tools/raw/seo/sitemap-lastmod.json (súkromné, mimo repa); Google dátum „vždy dnes“ ignoruje */
-const LM_F = path.join(ROOT, "tools/raw/seo/sitemap-lastmod.json");
+const LM_F = path.join(ROOT, `tools/raw/seo/sitemap-lastmod${NOINDEX ? "-nahlad" : ""}.json`); /* náhľad má iné HTML (noindex), vlastná evidencia */
 const LM = (() => { try { return JSON.parse(fs.readFileSync(LM_F, "utf8")); } catch { return {}; } })();
 const otlacok = u => { try { return require("crypto").createHash("md5").update(fs.readFileSync(path.join(OUT, u, "index.html"), "utf8").replace(/\?v=[0-9a-z]+/g, "")).digest("hex").slice(0, 12); } catch { return ""; } };
 const lmNew = {};
