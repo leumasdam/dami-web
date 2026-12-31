@@ -1572,5 +1572,60 @@
    "cerva-01010004",
    "klobucik-classic-304"
   ]
+ },
+ "canis-1110-079": {
+  "title": "CXS BENSON – výstražná zimná bunda, EN ISO 20471 | DAMI",
+  "desc": "Zateplená výstražná bunda CXS BENSON, vodný stĺpec 2 000 mm, normy EN ISO 20471, EN 343 a EN 14058. Žltá alebo oranžová, S – 4XL.",
+  "uvod": "Zimná výstražná bunda na stavbu, cestu aj do skladu. Povrch je z polyesteru Oxford s vodným stĺpcom 2 000 mm, výplň má 140 g. Spĺňa normu EN ISO 20471 pre výstražné odevy, EN 343 pre ochranu pred dažďom a EN 14058 pre prácu v chlade. Žlto-čierna alebo oranžovo-čierna, veľkosti S až 4XL.",
+  "suvisiace": [
+   "canis-1112-011",
+   "canis-1112-012",
+   "canis-1114-079",
+   "canis-1117-001"
+  ]
+ },
+ "canis-1112-011": {
+  "title": "CXS BENSON – výstražná pracovná blúza, pánska | DAMI",
+  "desc": "Pánska výstražná blúza CXS BENSON zo saténu 60 % bavlna a 40 % polyester, 280 g/m², EN ISO 20471. Žltá alebo oranžová, 48 – 68.",
+  "uvod": "Výstražná pracovná blúza z pevného saténu (60 % bavlna, 40 % polyester, 280 g/m²) s certifikátom OEKO-TEX. Spĺňa normu EN ISO 20471. Hodí sa k nohaviciam CXS BENSON v rovnakej farbe. Žlto-čierna alebo oranžovo-čierna, veľkosti 48 až 68.",
+  "suvisiace": [
+   "canis-1112-012",
+   "canis-1110-079",
+   "canis-1114-079",
+   "canis-3220-025"
+  ]
+ },
+ "canis-1112-012": {
+  "title": "CXS BENSON – výstražné pracovné nohavice do pása | DAMI",
+  "desc": "Pánske výstražné nohavice do pása CXS BENSON, 280 g/m², EN ISO 20471, predĺženie nohavíc EASY-PROLONG. Žlté alebo oranžové, 48 – 68.",
+  "uvod": "Výstražné pracovné nohavice do pása zo saténu 60 % bavlna a 40 % polyester (280 g/m²) s reflexnými pruhmi podľa EN ISO 20471. Nohavice sa dajú predĺžiť systémom EASY-PROLONG. Žlto-čierne alebo oranžovo-čierne, veľkosti 48 až 68, k blúze CXS BENSON.",
+  "suvisiace": [
+   "canis-1112-011",
+   "canis-1114-079",
+   "canis-1110-079",
+   "canis-3220-025"
+  ]
+ },
+ "canis-1114-079": {
+  "title": "CXS BENSON – výstražná zateplená vesta, pánska | DAMI",
+  "desc": "Pánska zateplená výstražná vesta CXS BENSON, odolná vode a vetru, fleecový golier, puzdro na ID kartu. Žltá alebo oranžová, S – 3XL.",
+  "uvod": "Zateplená výstražná vesta odolná proti vode (2 000 mm) a vetru s fleecovým golierom a krytým zipsom. Má náprsné vrecko na zips, vrecko s odnímateľným puzdrom na ID kartu, bočné a vnútorné vrecká a segmentované reflexné pásky. Spodný okraj sa dá stiahnuť. Žlto-čierna alebo oranžovo-čierna, veľkosti S až 3XL.",
+  "suvisiace": [
+   "canis-1112-011",
+   "canis-1112-012",
+   "canis-1110-079",
+   "canis-1117-001"
+  ]
+ },
+ "canis-1117-001": {
+  "title": "CXS BENSON – výstražná softshellová bunda, pánska | DAMI",
+  "desc": "Pánska výstražná softshellová bunda CXS BENSON s TPU membránou, vodný stĺpec 5 000 mm, EN ISO 20471. Štyri farby, S – 5XL.",
+  "uvod": "Výstražná softshellová bunda s TPU membránou a fleecovou podšívkou (300 g/m²). Vodný stĺpec 5 000 mm a paropriepustnosť 3 000 g/m² za 24 hodín. Spĺňa normu EN ISO 20471. Žlto-čierna, žlto-modrá, oranžovo-modrá alebo oranžovo-čierna, veľkosti S až 5XL.",
+  "suvisiace": [
+   "canis-1112-011",
+   "canis-1112-012",
+   "canis-1110-079",
+   "canis-1114-079"
+  ]
  }
 }
