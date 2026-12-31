@@ -226,6 +226,25 @@ const vyberyOf = p => {
     for (const [o, k, n, , pred] of VYBERY) addV(catList(k).filter(pred), o + "/", n);
     addV(catList("pracovne").filter(x => x.sizes.some(VELKA)), "nadmerne-velkosti/", "Nadmerné veľkosti"); }
   return (VYB_OF.get(p.id) || []).slice(0, 4); };
+/* automatický meta popis produktu bez vlastného textu: názov a cena, začiatok popisu skrátený na celú vetu alebo čiarku
+   tak, aby sa vždy zmestil záver (veľkosti, predajňa, doprava); prvé písmeno veľké, bez „.,“ z odrážok dodávateľa */
+function autoDesc(p, priceT, t) {
+  const head = p.name + (priceT ? (priceT.startsWith("od ") ? " " : " za ") + priceT : "") + ".", shop = "Predajňa v Piešťanoch, doprava 3,90 €.";
+  let lead = t.slice(0, 3).join(", ").replace(/\s*\.\s*,/g, ",").replace(/\s+/g, " ").replace(/[.,;:\s]+$/, "").trim();
+  lead = lead ? lead[0].toUpperCase() + lead.slice(1) : "";
+  const fit = tail => {
+    const b = 158 - head.length - tail.length - 2;
+    if (!lead || b < 25) return "";
+    if (lead.length <= b - 1) return lead + ".";
+    const s = lead.slice(0, b - 1);
+    let i = s.lastIndexOf(". "); if (i > 20) return s.slice(0, i + 1);
+    i = s.lastIndexOf(", "); if (i > 20) return s.slice(0, i) + ".";
+    i = s.lastIndexOf(" "); return i > 20 ? s.slice(0, i).replace(/[,;:–-]$/, "") + "…" : "";
+  };
+  let tail = [p.sizes.length > 1 ? `Veľkosti ${sizesTxt(p)}.` : "", shop].filter(Boolean).join(" "), l = fit(tail);
+  if (!l && p.sizes.length > 1) { tail = shop; l = fit(tail); }
+  return cut([head, l, tail].filter(Boolean).join(" "), 160);
+}
 function productPage(p) {
   const url = prodPath(p.id), t = bullets(p), cr = crumbsOf(p), cols = colorsOf(p);
   const vrs = p.colors.flatMap(c => Object.values(c.vr || {}));
@@ -233,8 +252,7 @@ function productPage(p) {
   const priceT = p.price ? (p.priceMax > p.price ? "od " : "") + eur(p.price) : "";
   const TP = TEXTY_P[p.id];
   const title = TP?.title || autoTitleU(p);
-  const lead = t.slice(0, 2).join(", ").replace(/\.$/, "");
-  const desc = TP?.desc ? cut(TP.desc, 160) : cut([p.name + (priceT ? ` za ${priceT}` : "") + ".", lead ? lead + "." : "", p.sizes.length > 1 ? `Veľkosti ${sizesTxt(p)}.` : "", "Predajňa v Piešťanoch, doprava 3,90 €."].filter(Boolean).join(" "), 158);
+  const desc = TP?.desc ? cut(TP.desc, 160) : autoDesc(p, priceT, t);
   const imgs = p.img.slice(0, 5).map(imgAbs);
   const offer = { url: abs(url), priceCurrency: "EUR", availability: stock ? "https://schema.org/InStock" : "https://schema.org/BackOrder", itemCondition: "https://schema.org/NewCondition", seller: SELLER };
   const ldDesc = cut([p.lead, ...t].filter(Boolean).join(" ").replace(/\s+/g, " ") || p.name, 4900);
