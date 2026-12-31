@@ -247,3 +247,8 @@
   body.pg-prod { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 a.info__brand { color: inherit; text-decoration: none; } a.info__brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* odkazy na výberové stránky (biele nohavice, polokošele, nadmerné veľkosti…) */
+.pp__also { margin-top: 18px; color: var(--muted, #555); }
+.pp__also a { color: var(--ink, #111); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pp__also a:hover { color: var(--red); }

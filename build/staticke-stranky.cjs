@@ -219,6 +219,13 @@ const variantQ = (p, v) => [v.ci >= 0 && p.colors.length > 1 ? "farba=" + v.ci :
 const EAN_N = {}; for (const p of D.products) if (p.price) for (const v of variantsOf(p)) if (v.price) { const e = eanOf(p, v.c, v.sz); if (e) EAN_N[e] = (EAN_N[e] || 0) + 1; }
 const eanOk = (p, v) => { const e = eanOf(p, v.c, v.sz); return e && EAN_N[e] === 1 ? e : undefined; };
 
+/* do ktorých výberových stránok produkt patrí (biele nohavice, polokošele, nadmerné veľkosti…) – odkazy z produktu na ne */
+let VYB_OF = null;
+const vyberyOf = p => {
+  if (!VYB_OF) { VYB_OF = new Map(); const addV = (ps, o, n) => ps.forEach(x => { if (!VYB_OF.has(x.id)) VYB_OF.set(x.id, []); VYB_OF.get(x.id).push([o, n]); });
+    for (const [o, k, n, , pred] of VYBERY) addV(catList(k).filter(pred), o + "/", n);
+    addV(catList("pracovne").filter(x => x.sizes.some(VELKA)), "nadmerne-velkosti/", "Nadmerné veľkosti"); }
+  return (VYB_OF.get(p.id) || []).slice(0, 4); };
 function productPage(p) {
   const url = prodPath(p.id), t = bullets(p), cr = crumbsOf(p), cols = colorsOf(p);
   const vrs = p.colors.flatMap(c => Object.values(c.vr || {}));
@@ -259,10 +266,11 @@ ${p.img[0] ? `<img src="${esc(imgPath(p.img[0]))}" alt="${esc(p.name)}" width="6
 <p>${priceT ? "Cena " + esc(priceT) + " s DPH" : "Cena na dopyt"}${p.brand ? " · " + esc(p.brand) : ""}</p>
 ${t.length ? `<ul>${t.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
 ${p.sizes.length ? `<p>Veľkosti: ${esc(p.sizes.join(", "))}</p>` : ""}${cols.length ? `<p>Farby: ${esc(cols.join(", "))}</p>` : ""}
+${vyberyOf(p).length ? `<p>Nájdete aj v: ${vyberyOf(p).map(([o, n]) => `<a href="${o}">${esc(n)}</a>`).join(", ")}</p>` : ""}
 ${p.rel?.length ? `<p>Súvisiace: ${p.rel.map(r => `<a href="${prodPath(r)}">${esc(P[r].name)}</a>`).join(", ")}</p>` : ""}
 </div>`;
   return page("produkt", {
-    title, desc, url, flags: { DAMI_PID: p.id, ...(extras[p.id] ? { DAMI_FULL: { id: p.id, ...extras[p.id] } } : {}) }, og: { type: "product", title: p.name, image: imgs[0] },
+    title, desc, url, flags: { DAMI_PID: p.id, ...(vyberyOf(p).length ? { DAMI_VYB: vyberyOf(p) } : {}), ...(extras[p.id] ? { DAMI_FULL: { id: p.id, ...extras[p.id] } } : {}) }, og: { type: "product", title: p.name, image: imgs[0] },
     head: SSR_CSS + (prodLd ? ld(prodLd) : "") + ld(crumbsLd([...cr, [p.name, url]])),
     body: s => s.replace("<main data-page></main>", `<main data-page>${ssr}</main>`),
   });
