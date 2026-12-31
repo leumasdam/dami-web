@@ -423,5 +423,23 @@
    "Obuv s označením ESD odvádza statický náboj z tela do podlahy kontrolovane a v úzkom rozsahu odporu, ktorý predpisuje norma EN 61340. Chráni tak citlivú elektroniku pred výbojom, preto ju vyžadujú prevádzky s elektronikou, laboratóriá a niektoré sklady.",
    "Bežná antistatická obuv má tento rozsah širší a na prácu s elektronikou nestačí. ESD verziu nájdete medzi bezpečnostnou obuvou S1 až S3 aj medzi pracovnou obuvou bez špice. Ponúkame značky {znacky}."
   ]
+ },
+ "zeny": {
+  "title": "Dámska pracovná a bezpečnostná obuv, aj malé veľkosti | DAMI",
+  "desc": "Dámska pracovná obuv: bezpečnostná S1 až S3, pracovná bez špice, gastro a zdravotnícka obuv, šľapky. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Dámska pracovná obuv",
+  "text": [
+   "Väčšina pracovnej a bezpečnostnej obuvi je unisex, teda rovnaký model nosia muži aj ženy. Podstatné je, aby sa vyrábal aj v menších veľkostiach: viac ako 450 modelov v tejto kategórii máme vo veľkosti 36 a menej.",
+   "Nájdete tu bezpečnostnú obuv S1 až S3 do skladu a výroby, ľahkú pracovnú obuv bez špice, bielu obuv a šľapky do kuchyne a ambulancie aj gumáky. Ponúkame značky {znacky}. Veľkosť si radi vyskúšate v predajni v Piešťanoch."
+  ]
+ },
+ "muzi": {
+  "title": "Pánska pracovná a bezpečnostná obuv, aj veľké veľkosti | DAMI",
+  "desc": "Pánska pracovná obuv: bezpečnostné poltopánky a členková obuv S1 až S3, pracovná obuv O1 a O2, sandále, gumáky. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Pánska pracovná obuv",
+  "text": [
+   "Bezpečnostné poltopánky, členková a poloholeňová obuv S1 až S3, pracovná obuv bez špice, bezpečnostné sandále na leto aj zateplená obuv a gumáky na zimu. Väčšinu modelov máme aj vo veľkosti 47 a vyššej.",
+   "Ponúkame značky {znacky}. Ak si nie ste istí triedou ochrany, pozrite si porovnanie pri bezpečnostnej obuvi alebo sa zastavte v predajni v Piešťanoch."
+  ]
  }
 }
