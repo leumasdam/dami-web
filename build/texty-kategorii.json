@@ -70,7 +70,36 @@
    "Na reflexné vesty a bundy vám vieme pridať logo firmy.",
    "Norma EN ISO 20471 delí výstražné odevy do tried 1 až 3 podľa toho, koľko fluorescenčného a reflexného materiálu odev má. Trieda 3 poskytuje najvyššiu viditeľnosť, preto ju dosiahnete napríklad bundou s nohavicami alebo vestou s dlhým rukávom. Ktorú triedu potrebujete, určuje posúdenie rizík vášho zamestnávateľa. Ak si nie ste istí, poradíme vám v predajni."
   ],
-  "h1": "Reflexné pracovné odevy"
+  "h1": "Reflexné pracovné odevy",
+  "tab": {
+   "head": [
+    "Trieda EN ISO 20471",
+    "Fluorescenčný materiál",
+    "Reflexný materiál",
+    "Typicky"
+   ],
+   "rows": [
+    [
+     "Trieda 1",
+     "min. 0,14 m²",
+     "min. 0,10 m²",
+     "samostatné nohavice, kraťasy"
+    ],
+    [
+     "Trieda 2",
+     "min. 0,50 m²",
+     "min. 0,13 m²",
+     "vesta, tričko, nohavice na traky"
+    ],
+    [
+     "Trieda 3",
+     "min. 0,80 m²",
+     "min. 0,20 m²",
+     "bunda s rukávmi, bunda a nohavice spolu"
+    ]
+   ],
+   "pozn": "Triedu udáva výrobca na etikete odevu. Kombináciou dvoch odevov (napríklad bunda a nohavice) môžete dosiahnuť vyššiu triedu, ak to výrobca na etikete uvádza."
+  }
  },
  "zastery-a-plaste": {
   "title": "Zástery do kuchyne – do pása, na krk, biele aj čierne | DAMI",
