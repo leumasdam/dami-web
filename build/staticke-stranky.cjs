@@ -242,8 +242,8 @@ function catList(key) {
    vlastné produkty bez údajov o sklade sa berú ako dostupné */
 const naSklade = p => { const vr = (p.colors || []).flatMap(c => Object.values(c.vr || {})); return !vr.length || vr.some(v => v[1] > 0); };
 const minCena = ps => { const a = ps.filter(naSklade), b = a.length ? a : ps; return b.length ? Math.min(...b.map(p => p.price)) : 0; };
-/* nadmerné veľkosti odevov: 4XL a viac, číselné 64 – 80 (detské 110 – 170 cm sa nepočítajú) */
-const VELKA = s => /^(3XL\/)?[4-8]XL\b/i.test(s) || /^XXXXX?L$/i.test(s) || (+s >= 64 && +s <= 80);
+/* nadmerné veľkosti odevov: 4XL a viac, číselné 68 – 82 (pri CXS je 64 – 66 ešte 3XL; detské 110 – 170 cm sa nepočítajú) */
+const VELKA = s => /^(3XL\/)?[4-8]XL\b/i.test(s) || /^XXXXX?L$/i.test(s) || (+s >= 68 && +s <= 82);
 const VELKE_KAT = new Set(["pracovne", "pracovne-odevy", "nohavice", "do-pasa", "na-traky", "bundy", "zimne-bundy", "sotshellove-bundy", "tricka-kosele-polokosele", "mikiny", "kratasy", "bluzy", "vesty", "reflexne-odevy"]);
 /* výbery: vstupné stránky na hľadania, ktoré nepokrýva jedna kategória (dáta zo Search Console); produkty vyberá podmienka nižšie */
 const VYBERY = [
