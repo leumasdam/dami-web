@@ -232,6 +232,7 @@
     if (th) th.innerHTML = imgs.map((s, i) => `<button class="thumb ${i ? "" : "is-on"}" data-img="${i}" aria-label="Fotografia ${i + 1}"><img src="${s}" alt=""></button>`).join("");
     gal.scrollTo({ left: 0 });
   }
+  let qSize = -1; /* veľkosť z odkazu ?vel=, ktorá nie je skladom: ukážeme jej cenu (aby sedela s Google), kúpiť sa nedá */
   function refreshVar() {
     if (!feed) return;
     const v = p.colors[sel.color].vr, all = Object.values(v);
@@ -239,14 +240,15 @@
     let x = sel.size >= 0 ? v[p.sizes[sel.size]] : null;
     if (sel.size >= 0 && (!x || !x[1])) { sel.size = -1; x = null; $$("[data-size]").forEach(b => { b.classList.remove("is-on"); b.setAttribute("aria-pressed", false); }); }
     const lo = Math.min(...all.map(a => a[0])), hi = Math.max(...all.map(a => a[0]));
-    const from = !x && hi > lo, txt = eur(x ? x[0] : lo);
+    const qx = !x && qSize >= 0 ? v[p.sizes[qSize]] : null;
+    const from = !x && !qx && hi > lo, txt = eur(x ? x[0] : qx ? qx[0] : lo);
     $("[data-price]").textContent = txt;
     const f = $("[data-from]"); if (f) f.style.display = from ? "" : "none";
     $(".pbar__p").textContent = (from ? "od " : "") + txt;
     const st = $("[data-stock]"), any = all.some(a => a[1]);
-    st.style.display = x || !any ? "" : "none";
-    st.classList.toggle("is-off", !any);
-    st.querySelector("span").textContent = x ? "Skladom u dodávateľa" : "Táto farba momentálne nie je skladom u dodávateľa";
+    st.style.display = x || qx || !any ? "" : "none";
+    st.classList.toggle("is-off", !x && (!!qx || !any));
+    st.querySelector("span").textContent = x ? "Skladom u dodávateľa" : qx ? `Veľkosť ${p.sizes[qSize]} momentálne nie je skladom u dodávateľa` : "Táto farba momentálne nie je skladom u dodávateľa";
   }
   refreshVar();
   document.addEventListener("click", e => {
@@ -254,8 +256,8 @@
     if (t.dataset.img) showImg(+t.dataset.img);
     else if (t.matches("[data-pfav]")) { const on = toggleFav(p.id); t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", on); toast(on ? "Pridané k obľúbeným" : "Odstránené z obľúbených"); }
     else if (t.matches("[data-stage], [data-zoom]")) { const lb = $("[data-lb]"); const lc = p.colors[sel.color]; lb.querySelector("img").src = (lc && lc.big && lc.big[cur]) || (p.big && p.big[cur]) || (lc && lc.img && lc.img[cur] ? lc.img[cur].replace(/~w\d+/, "~w1200") : imgs[cur]); lb.classList.add("is-on"); }
-    else if (t.dataset.color) { sel.color = +t.dataset.color; $$("[data-color]").forEach(b => b.classList.toggle("is-on", b === t)); $("[data-color-name]").textContent = p.colors[sel.color].n; t.closest(".opt").classList.remove("is-err"); if (feed) { setImgs(colorImgs(sel.color) || imgs); refreshVar(); } }
-    else if (t.dataset.size) { sel.size = +t.dataset.size; $$("[data-size]").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); t.closest(".opt").classList.remove("is-err"); refreshVar(); }
+    else if (t.dataset.color) { qSize = -1; sel.color = +t.dataset.color; $$("[data-color]").forEach(b => b.classList.toggle("is-on", b === t)); $("[data-color-name]").textContent = p.colors[sel.color].n; t.closest(".opt").classList.remove("is-err"); if (feed) { setImgs(colorImgs(sel.color) || imgs); refreshVar(); } }
+    else if (t.dataset.size) { qSize = -1; sel.size = +t.dataset.size; $$("[data-size]").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); t.closest(".opt").classList.remove("is-err"); refreshVar(); }
     else if (t.dataset.logo !== undefined && t.closest(".lgo")) { sel.logo = t.dataset.logo; $$(".lgo button").forEach(b => { b.classList.toggle("is-on", b === t); b.setAttribute("aria-pressed", b === t); }); $("[data-lgo-up]").hidden = !sel.logo; }
     else if (t.dataset.qd) qtyIn.value = Math.max(1, Math.min(99, (+qtyIn.value || 1) + +t.dataset.qd));
     else if (t.dataset.tab) showTab(t.dataset.tab);
@@ -287,7 +289,7 @@
   /* odkaz z Google Nákupov a iných feedov: ?farba=<poradie farby>&vel=<veľkosť> rovno vyberie variant, aby sedela cena */
   const qf = DAMI.qp("farba"), qv = DAMI.qp("vel");
   if (qf && p.colors[+qf] && +qf !== sel.color) $(`[data-color="${+qf}"]`)?.click();
-  if (qv) { const i = p.sizes.indexOf(qv); const b = i >= 0 && $(`[data-size="${i}"]`); if (b && !b.disabled) b.click(); }
+  if (qv) { const i = p.sizes.indexOf(qv); const b = i >= 0 && $(`[data-size="${i}"]`); if (b && !b.disabled) b.click(); else if (b) { qSize = i; refreshVar(); } }
   if (location.hash === "#vyber") requestAnimationFrame(() => document.getElementById("vyber")?.scrollIntoView({ block: "center" }));
 })();
 </script>

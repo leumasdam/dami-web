@@ -197,6 +197,28 @@ function autoTitleU(p) {
   return TIT_N[t] > 1 && p.code ? t.replace(/ \| DAMI/, ` (${p.code}) | DAMI`) : t;
 }
 
+const x = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const gid = s => s.length <= 50 ? s : s.slice(0, 41) + "-" + require("crypto").createHash("md5").update(s).digest("hex").slice(0, 8);
+/* EAN (gtin) zo surových feedov dodávateľov: python tools/ean_mapa.py → tools/raw/google/ean.json (súkromné, mimo repa) */
+const EAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "tools/raw/google/ean.json"), "utf8")); } catch { console.warn("feed: chýba tools/raw/google/ean.json (python tools/ean_mapa.py), feed bude bez EAN"); return {}; } })();
+const eanPlatny = e => { if (!/^(\d{8}|\d{12,14})$/.test(e || "")) return false; const d = [...e].map(Number).reverse(); /* kontrolná číslica GS1 */
+  return (10 - d.slice(1).reduce((a, v, i) => a + v * (i % 2 ? 1 : 3), 0) % 10) % 10 === d[0]; };
+const eanOf = (p, c, sz) => { const e = eanRaw(p, c, sz); return eanPlatny(e) ? e : undefined; };
+const eanRaw = (p, c, sz) => { const code = String(p.code || ""), s = sz || "uni";
+  if (p.src === "malfini") return EAN[["malfini", code, (c?.n || "").trim().toLowerCase(), s].join("|")];
+  if (p.src === "vm") return EAN[["vm", code.toLowerCase(), "", s].join("|")];
+  if (p.src === "cerva") return EAN[["cerva", code.slice(0, 8), c?.k || "", s].join("|")];
+  if (p.src === "canis") return EAN[["canis", code.slice(0, 8), c?.k || code.slice(9, 12), s].join("|")]; };
+/* varianty produktu (farba × veľkosť) s vlastnou cenou a skladom – spoločné pre feed aj štruktúrované dáta stránky */
+const variantsOf = p => { const vars = [];
+  p.colors.forEach((c, ci) => Object.entries(c.vr || {}).forEach(([sz, v]) => vars.push({ ci, c, sz, price: v[0], stock: !!v[1] })));
+  if (!vars.length) (p.sizes.length ? p.sizes : [""]).forEach(sz => vars.push({ ci: p.colors.length === 1 ? 0 : -1, c: p.colors[0], sz, price: p.price, stock: true }));
+  return vars; };
+const variantQ = (p, v) => [v.ci >= 0 && p.colors.length > 1 ? "farba=" + v.ci : "", v.sz && p.sizes.length > 1 ? "vel=" + encodeURIComponent(v.sz) : ""].filter(Boolean).join("&");
+/* rovnaký EAN pri viacerých variantoch (chyba v dátach dodávateľa) Google zamietne – vtedy ho nedáme nikde */
+const EAN_N = {}; for (const p of D.products) if (p.price) for (const v of variantsOf(p)) if (v.price) { const e = eanOf(p, v.c, v.sz); if (e) EAN_N[e] = (EAN_N[e] || 0) + 1; }
+const eanOk = (p, v) => { const e = eanOf(p, v.c, v.sz); return e && EAN_N[e] === 1 ? e : undefined; };
+
 function productPage(p) {
   const url = prodPath(p.id), t = bullets(p), cr = crumbsOf(p), cols = colorsOf(p);
   const vrs = p.colors.flatMap(c => Object.values(c.vr || {}));
@@ -208,12 +230,27 @@ function productPage(p) {
   const desc = TP?.desc ? cut(TP.desc, 160) : cut([p.name + (priceT ? ` za ${priceT}` : "") + ".", lead ? lead + "." : "", p.sizes.length > 1 ? `Veľkosti ${sizesTxt(p)}.` : "", "Predajňa v Piešťanoch, doprava 3,90 €."].filter(Boolean).join(" "), 158);
   const imgs = p.img.slice(0, 5).map(imgAbs);
   const offer = { url: abs(url), priceCurrency: "EUR", availability: stock ? "https://schema.org/InStock" : "https://schema.org/BackOrder", itemCondition: "https://schema.org/NewCondition", seller: SELLER };
-  const offers = !p.price ? null : p.priceMax > p.price
-    ? { "@type": "AggregateOffer", lowPrice: p.price, highPrice: p.priceMax, offerCount: Math.max(2, vrs.length), ...offer }
-    : { "@type": "Offer", price: p.price, ...offer, shippingDetails: SHIP, hasMerchantReturnPolicy: RETURNS };
-  const prodLd = offers && { "@context": "https://schema.org", "@type": "Product", name: p.name, image: imgs, description: cut([p.lead, ...t].filter(Boolean).join(" ").replace(/\s+/g, " ") || p.name, 4900),
-    sku: p.code || p.id, ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}), ...(prodCat(p) ? { category: D.cats[prodCat(p)]?.name } : {}),
-    ...(cols.length ? { color: cols.slice(0, 10).join(", ") } : {}), ...(p.sizes.length ? { size: sizesTxt(p) } : {}), offers };
+  const ldDesc = cut([p.lead, ...t].filter(Boolean).join(" ").replace(/\s+/g, " ") || p.name, 4900);
+  const ldBrand = p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}, ldCat = prodCat(p) ? { category: D.cats[prodCat(p)]?.name } : {};
+  /* rôzne ceny podľa veľkosti: ProductGroup s variantmi (každý vlastná cena, sklad, EAN), lebo AggregateOffer Google pri produktových výsledkoch nepodporuje;
+     najviac 100 variantov (prednostne skladom), aby stránka nenarástla */
+  let prodLd = null;
+  if (p.price && p.priceMax > p.price) {
+    const vs = variantsOf(p).filter(v => v.price).sort((a, b) => b.stock - a.stock).slice(0, 100);
+    const multiC = p.colors.length > 1, multiS = p.sizes.length > 1;
+    prodLd = { "@context": "https://schema.org", "@type": "ProductGroup", name: p.name, url: abs(url), image: imgs, description: ldDesc, productGroupID: p.code || p.id, ...ldBrand, ...ldCat,
+      variesBy: [multiC && "https://schema.org/color", multiS && "https://schema.org/size"].filter(Boolean),
+      hasVariant: vs.map(v => { const q = variantQ(p, v), e = eanOk(p, v), cn = v.c?.n || "";
+        return { "@type": "Product", name: [p.name, multiC && cn, multiS && v.sz && v.sz !== "uni" ? "veľ. " + v.sz : ""].filter(Boolean).join(", "), sku: gid([p.id, v.ci >= 0 ? v.ci : "", v.sz].filter(s => s !== "").join("-")),
+          ...(e ? { gtin: e } : {}), ...(cn ? { color: cn } : {}), ...(v.sz && v.sz !== "uni" ? { size: v.sz } : {}),
+          offers: { "@type": "Offer", url: abs(url) + (q ? "?" + q : ""), price: v.price, priceCurrency: "EUR", availability: v.stock ? "https://schema.org/InStock" : "https://schema.org/BackOrder",
+            itemCondition: "https://schema.org/NewCondition", shippingDetails: SHIP, hasMerchantReturnPolicy: RETURNS } }; }) };
+  } else if (p.price) {
+    const vs = variantsOf(p).filter(v => v.price), e = vs.length === 1 ? eanOk(p, vs[0]) : undefined;
+    prodLd = { "@context": "https://schema.org", "@type": "Product", name: p.name, image: imgs, description: ldDesc, sku: p.code || p.id, ...(e ? { gtin: e } : {}), ...ldBrand, ...ldCat,
+      ...(cols.length ? { color: cols.slice(0, 10).join(", ") } : {}), ...(p.sizes.length ? { size: sizesTxt(p) } : {}),
+      offers: { "@type": "Offer", price: p.price, ...offer, shippingDetails: SHIP, hasMerchantReturnPolicy: RETURNS } };
+  }
   const ssr = `<div class="wrap ssr">
 <nav aria-label="Kde sa nachádzaš">${cr.map(([n, u]) => `<a href="${u || "./"}">${esc(n)}</a>`).join(" › ")}</nav>
 <h1>${esc(p.name)}</h1>
@@ -457,18 +494,6 @@ write("_redirects", rules.filter(r => !r.source.includes("(")).map(r => `${r.sou
 
 /* ---------- feed pre Google Nákupy (Merchant Center): každá farba × veľkosť = položka s vlastnou cenou ----------
    odkaz ?farba=<poradie>&vel=<veľkosť> na stránke rovno vyberie variant, takže cena na stránke sedí s feedom */
-const x = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const gid = s => s.length <= 50 ? s : s.slice(0, 41) + "-" + require("crypto").createHash("md5").update(s).digest("hex").slice(0, 8);
-/* EAN (gtin) zo surových feedov dodávateľov: python tools/ean_mapa.py → tools/raw/google/ean.json (súkromné, mimo repa) */
-const EAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "tools/raw/google/ean.json"), "utf8")); } catch { console.warn("feed: chýba tools/raw/google/ean.json (python tools/ean_mapa.py), feed bude bez EAN"); return {}; } })();
-const eanPlatny = e => { if (!/^(\d{8}|\d{12,14})$/.test(e || "")) return false; const d = [...e].map(Number).reverse(); /* kontrolná číslica GS1 */
-  return (10 - d.slice(1).reduce((a, v, i) => a + v * (i % 2 ? 1 : 3), 0) % 10) % 10 === d[0]; };
-const eanOf = (p, c, sz) => { const e = eanRaw(p, c, sz); return eanPlatny(e) ? e : undefined; };
-const eanRaw = (p, c, sz) => { const code = String(p.code || ""), s = sz || "uni";
-  if (p.src === "malfini") return EAN[["malfini", code, (c?.n || "").trim().toLowerCase(), s].join("|")];
-  if (p.src === "vm") return EAN[["vm", code.toLowerCase(), "", s].join("|")];
-  if (p.src === "cerva") return EAN[["cerva", code.slice(0, 8), c?.k || "", s].join("|")];
-  if (p.src === "canis") return EAN[["canis", code.slice(0, 8), c?.k || code.slice(9, 12), s].join("|")]; };
 let items = [], nItems = 0, nEan = 0; const eanUse = [];
 const detailOf = p => { if (!p.detail) return null; const f = path.join(ROOT, p.detail.replace(/^\.\.\//, "")); try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
 for (const p of D.products) {
@@ -478,14 +503,12 @@ for (const p of D.products) {
   const type = crumbsOf(p).slice(1).map(c => c[0]).join(" > ");
   const base = imgAbs(p.img[0] || "");
   const colorImgs = c => { const ix = det?.c?.[c.k]; const src = det?.b?.length ? det.b : det?.g || []; return Array.isArray(ix) ? ix.map(i => src[i]).filter(Boolean) : []; };
-  const vars = [];
-  p.colors.forEach((c, ci) => Object.entries(c.vr || {}).forEach(([sz, v]) => vars.push({ ci, c, sz, price: v[0], stock: !!v[1] })));
-  if (!vars.length) (p.sizes.length ? p.sizes : [""]).forEach(sz => vars.push({ ci: p.colors.length === 1 ? 0 : -1, c: p.colors[0], sz, price: p.price, stock: true }));
+  const vars = variantsOf(p);
   const group = vars.length > 1;
   for (const v of vars) {
     if (!v.price) continue;
     const cn = v.c?.n || "", imgs = v.c ? colorImgs(v.c) : [];
-    const q = [v.ci >= 0 && p.colors.length > 1 ? "farba=" + v.ci : "", v.sz && p.sizes.length > 1 ? "vel=" + encodeURIComponent(v.sz) : ""].filter(Boolean).join("&");
+    const q = variantQ(p, v);
     const title = cut([p.name, cn && !p.name.toLowerCase().includes(cn.toLowerCase()) ? cn.toLowerCase() : "", v.sz && v.sz !== "uni" ? "veľ. " + v.sz : ""].filter(Boolean).join(", "), 150);
     const img = imgs[0] || base; if (!img) continue;
     items.push(`<item><g:id>${x(gid([p.id, v.ci >= 0 ? v.ci : "", v.sz].filter(s => s !== "").join("-")))}</g:id>${group ? `<g:item_group_id>${x(gid(p.id))}</g:item_group_id>` : ""}
