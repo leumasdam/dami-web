@@ -103,14 +103,24 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   let base, title, tail = "", crumbs = [["index.html", "Domov"]];
   const S = SEC[sec];
   const BR = window.DAMI_BRAND;
+  /* trieda ochrany obuvi: z katalógu (ostrý web), v prototype z názvu; TR = podstránka /bezpecnostna-obuv-s3/ ap. */
+  const TR = window.DAMI_TRIEDA;
+  const TR_FAM = { S1PL: "S1P", S1PS: "S1P", S3L: "S3", S3S: "S3", S7L: "S7", S7S: "S7" };
+  const TR_ORD = ["SB", "S1", "S1P", "S2", "S3", "S4", "S5", "S6", "S7", "OB", "O1", "O2", "O3", "O4", "O5", "O6", "O7", "ESD"];
+  const trOf = p => p.tr || (p._tr ??= p.sec.includes("obuv") ? [...new Set([...p.name.matchAll(/(?<![A-Z0-9])(S1PL|S1PS|S1P|S1|S2|S3L|S3S|S3|S4|S5|S6|S7L|S7S|S7|SB|O1|O2|O3|O4|O5|O6|O7|OB)(?![0-9])/g)].map(m => TR_FAM[m[1]] || m[1]))] : []);
+  const trHas = (p, t) => t === "ESD" ? !!(p.esd || /(?<![A-Z])ESD(?![A-Z])/.test(p.name)) : trOf(p).includes(t);
+  const trName = t => t === "ESD" ? "ESD obuv" : (t[0] === "S" ? "Bezpečnostná obuv " : "Pracovná obuv ") + t;
   if (BR) { base = D.products.filter(p => p.brand === BR); title = BR; tail = "– všetky produkty značky v našej ponuke"; crumbs.push([DAMI.CLEAN ? "znacky/" : "znacky.html", "Značky"]); }
   else if (c === "oblubene") { base = favs().map(id => P[id]).filter(Boolean); title = "Obľúbené produkty"; tail = "uložených v tvojom prehliadači"; }
   else if (c === "all" || (!S && !D.cats[c])) { base = D.products; title = q ? `Výsledky pre „${q}“` : "Všetky produkty"; tail = q ? "" : "– gastro, zdravotníctvo, pracovné odevy, obuv aj doplnky"; }
   else if (isSec) { base = secProducts(sec); title = S.h; tail = S.tail; }
   else { base = secProducts(sec); title = D.cats[c].name; tail = `z kategórie ${D.sections[sec].name.toLowerCase()}`; }
+  if (TR) { title = trName(TR); tail = TR === "ESD" ? "– odvádza statickú elektrinu" : `– trieda ochrany ${TR}`; }
   if (sec) crumbs.push([sec === "zdravotnictvo" ? "zdravotnictvo.html" : catUrl(sec), D.sections[sec].name]);
-  if (!isSec && D.cats[c]) crumbs.push(["", D.cats[c].name]);
+  if (!isSec && D.cats[c]) crumbs.push([TR ? catUrl(c) : "", D.cats[c].name]);
+  if (TR) crumbs.push(["", title]);
   if (q) base = search(q).filter(p => base.includes(p));
+  if (TR) base = base.filter(p => trHas(p, TR));
   if (c === "all") crumbs.push(["", BR || (q ? "Vyhľadávanie" : "Všetky produkty")]);
   if (c === "oblubene") crumbs.push(["", "Obľúbené"]);
   if (!window.DAMI_CAT) document.title = `${title} | DAMI pracovné odevy`;
@@ -249,7 +259,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   const pr = (qp("p") || "").split("-").map(Number);
   const st = {
     cats: list("k").length ? list("k") : (!isSec && D.cats[c] ? [c] : []),
-    brands: list("b"), sizes: list("s"), colors: list("f").map(h => "#" + h),
+    brands: list("b"), sizes: list("s"), colors: list("f").map(h => "#" + h), tr: list("t"),
     min: pr[0] >= LO ? pr[0] : LO, max: pr[1] <= HI && pr[1] > 0 ? pr[1] : HI,
     sort: qp("o") || "pop", page: Math.max(1, parseInt(qp("str")) || 1),
   };
@@ -259,10 +269,13 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   function renderSide() {
     const chkList = (items, sel, key) => items.map(([v, lab, n]) => `<label class="chk"><input type="checkbox" data-f="${key}" value="${esc(v)}" ${sel.includes(v) ? "checked" : ""}><span>${esc(lab)}</span><small>${n}</small></label>`).join("");
     const catItems = subs.map(k => [k, D.cats[k].name, base.filter(p => p.cats.includes(k)).length]);
+    const trBase = isSec ? base : base.filter(p => p.cats.includes(c));
+    const trItems = TR_ORD.map(t => [t, t === "ESD" ? "ESD (odvádza statickú elektrinu)" : t, trBase.filter(p => trHas(p, t)).length]).filter(x => x[2]);
     const br = sideState.brand ? brands : brands.slice(0, 5);
     const sz = sideState.size ? sizes : sizes.slice(0, 12);
     const grp = (id, t, body) => `<div class="fg" data-g="${id}"><button class="fg__hd" data-toggle aria-expanded="true">${t}${ico("chev")}</button><div class="fg__bd">${body}</div></div>`;
     $("[data-side]").innerHTML = `<div class="sheet__hd"><b>Filtre</b><button class="drawer__x" data-sheet-close aria-label="Zavrieť">${ico("x")}</button></div>
+      ${trItems.length > 1 ? grp("t", "Trieda ochrany", chkList(trItems, st.tr, "tr")) : ""}
       ${sizes.length ? grp("s", "Veľkosť", `<div class="sizes">${sz.map(s => `<button class="sz ${st.sizes.includes(s) ? "is-on" : ""}" data-f="sizes" value="${esc(s)}" aria-pressed="${st.sizes.includes(s)}">${esc(s)}</button>`).join("")}</div>` + (sizes.length > 12 ? `<button class="fg__more" data-more-f="size">${sideState.size ? "Zobraziť menej" : `Všetky veľkosti (${sizes.length})`}</button>` : "")) : ""}
       ${colors.length ? grp("f", "Farba", `<div class="cols">${colors.map(cl => `<button class="cl ${st.colors.includes(cl.h) ? "is-on" : ""} ${light(cl.h) ? "is-light" : ""}" data-f="colors" value="${cl.h}" title="${esc(cl.n)}" aria-label="${esc(cl.n)}" aria-pressed="${st.colors.includes(cl.h)}" style="background:${cl.h}"></button>`).join("")}</div>`) : ""}
       ${brands.length ? grp("b", "Značka", chkList(br.map(([b, n]) => [b, b, n]), st.brands, "brands") + (brands.length > 5 ? `<button class="fg__more" data-more-f="brand">${sideState.brand ? "Zobraziť menej" : `Všetky značky (${brands.length})`}</button>` : "")) : ""}
@@ -282,10 +295,11 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   }
 
   /* ---------- filtrovanie ---------- */
-  const active = () => st.cats.length + st.brands.length + st.sizes.length + st.colors.length + (st.min > LO || st.max < HI ? 1 : 0);
+  const active = () => st.tr.length + st.cats.length + st.brands.length + st.sizes.length + st.colors.length + (st.min > LO || st.max < HI ? 1 : 0);
   function filtered() {
     let r = base.filter(p =>
       (!st.cats.length || st.cats.some(k => p.cats.includes(k))) &&
+      (!st.tr.length || st.tr.some(t => trHas(p, t))) &&
       (!st.brands.length || st.brands.includes(p.brand)) &&
       (!st.sizes.length || st.sizes.some(s => p.sizes.includes(s))) &&
       (!st.colors.length || p.colors.some(cl => st.colors.includes(cl.h[0]))) &&
@@ -320,7 +334,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
       `<div class="empty" style="grid-column:1/-1"><h3>${c === "oblubene" ? "Zatiaľ nemáš obľúbené produkty" : "Nič sme nenašli"}</h3><p class="muted">${c === "oblubene" ? "Klikni na srdiečko pri produkte a uložíš si ho sem." : `Skús zrušiť niektorý filter alebo nám zavolaj na ${FIRM.phone}. Radi poradíme.`}</p>${n ? `<button class="btn btn--line btn--sm" data-reset>Zrušiť filtre</button>` : `<a class="btn btn--red btn--sm" href="${catUrl("gastro")}">Pozrieť kolekcie</a>`}</div>`;
     $("[data-pager]").innerHTML = pager(st.page, pages);
     const chips = [
-      ...st.cats.filter(v => isSec || v !== c).map(v => ["cats", v, D.cats[v]?.name || v]), ...st.brands.map(v => ["brands", v, v]), ...st.sizes.map(v => ["sizes", v, "Veľkosť " + v]),
+      ...st.tr.map(v => ["tr", v, v === "ESD" ? "ESD" : "Trieda " + v]), ...st.cats.filter(v => isSec || v !== c).map(v => ["cats", v, D.cats[v]?.name || v]), ...st.brands.map(v => ["brands", v, v]), ...st.sizes.map(v => ["sizes", v, "Veľkosť " + v]),
       ...st.colors.map(v => ["colors", v, colMap.get(v)?.n || "Farba"]),
       ...(st.min > LO || st.max < HI ? [["price", "", `${st.min} – ${st.max} €`]] : [])];
     $("[data-chips]").innerHTML = chips.length ? chips.map(([k, v, t]) => `<button class="chip" data-chip="${k}" value="${esc(v)}">${esc(t)} ${ico("x")}</button>`).join("") + (chips.length > 1 ? `<button class="chip chip--reset" data-reset>Zrušiť všetko</button>` : "") : "";
@@ -330,6 +344,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     const u = new URLSearchParams(); if (!window.DAMI_CAT) u.set("c", c); if (q) u.set("q", q);
     const def = !isSec && D.cats[c] && st.cats.length === 1 && st.cats[0] === c;
     if (st.cats.length && !def) u.set("k", st.cats.join(","));
+    if (st.tr.length) u.set("t", st.tr.join(","));
     if (st.brands.length) u.set("b", st.brands.join(",")); if (st.sizes.length) u.set("s", st.sizes.join(","));
     if (st.colors.length) u.set("f", st.colors.map(h => h.slice(1)).join(","));
     if (st.min > LO || st.max < HI) u.set("p", `${st.min}-${st.max}`);
@@ -353,7 +368,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     if (t.matches(".sz, .cl")) { toggle(st[t.dataset.f], t.value); const on = t.classList.toggle("is-on"); t.setAttribute("aria-pressed", on); refilter(); }
     else if (t.matches("[data-toggle]")) { const g = t.parentElement; g.classList.toggle("is-closed"); t.setAttribute("aria-expanded", !g.classList.contains("is-closed")); }
     else if (t.matches("[data-more-f]")) { sideState[t.dataset.moreF] = !sideState[t.dataset.moreF]; renderSide(); }
-    else if (t.matches("[data-reset]")) { Object.assign(st, { cats: !isSec && D.cats[c] ? [c] : [], brands: [], sizes: [], colors: [], min: LO, max: HI, page: 1 }); renderSide(); render(); }
+    else if (t.matches("[data-reset]")) { Object.assign(st, { cats: !isSec && D.cats[c] ? [c] : [], tr: [], brands: [], sizes: [], colors: [], min: LO, max: HI, page: 1 }); renderSide(); render(); }
     else if (t.matches("[data-chip]")) { const k = t.dataset.chip; k === "price" ? (st.min = LO, st.max = HI) : toggle(st[k], t.value); renderSide(); refilter(); }
     else if (t.matches("[data-page]")) { st.page = +t.dataset.page; render(); const top = $(".cat").getBoundingClientRect().top + scrollY - 90; if (scrollY > top) scrollTo({ top, behavior: "smooth" }); }
     else if (t.matches("[data-sheet-open]")) document.body.classList.add("sheet-open");

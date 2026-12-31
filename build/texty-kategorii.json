@@ -369,5 +369,59 @@
    "Všetko, čo okrem oblečenia a obuvi patrí k bezpečnej práci: pracovné rukavice, ochranné okuliare a štíty, respirátory a masky, chrániče sluchu, prilby, istenie pre prácu vo výškach a prvá pomoc.",
    "Ponúkame značky {znacky} a ďalšie. Ak neviete, akú ochranu predpisuje vaša práca, poradíme vám v predajni v Piešťanoch."
   ]
+ },
+ "bezpecnostna-obuv-s1": {
+  "title": "Bezpečnostná obuv S1 – poltopánky, členková, sandále | DAMI",
+  "desc": "Bezpečnostná obuv S1 s ochrannou špicou: poltopánky, členková obuv a sandále do suchého prostredia. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Bezpečnostná obuv S1",
+  "text": [
+   "S1 je základná trieda bezpečnostnej obuvi podľa normy EN ISO 20345. Má ochrannú špicu odolnú do 200 J, uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte.",
+   "Hodí sa do suchého prostredia, napríklad do skladu, výroby alebo dielne, kde nehrozí prepichnutie podrážky ani voda. Ak na zemi môžu byť klince alebo ostré predmety, vyberte S1P, na stavbu a von S3. Ponúkame značky {znacky}."
+  ]
+ },
+ "bezpecnostna-obuv-s1p": {
+  "title": "Bezpečnostná obuv S1P – s ochranou proti prepichnutiu | DAMI",
+  "desc": "Bezpečnostná obuv S1P a S1PL: ochranná špica a stielka proti prepichnutiu, poltopánky, členková obuv aj sandále. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Bezpečnostná obuv S1P",
+  "text": [
+   "S1P spĺňa všetko ako S1, teda ochrannú špicu do 200 J, uzavretú pätu, antistatickú úpravu a tlmenie v päte, a navyše má stielku odolnú proti prepichnutiu, napríklad klincom alebo črepom.",
+   "Označenia S1PS a S1PL podľa novšej normy znamenajú nekovovú stielku proti prepichnutiu, ktorá je ľahšia a ohybnejšia. S1P je vhodná do skladov, výroby a dielní, kde sa po zemi môže váľať ostrý materiál, ale nie je tam mokro. Ponúkame značky {znacky}."
+  ]
+ },
+ "bezpecnostna-obuv-s3": {
+  "title": "Bezpečnostná obuv S3 – poltopánky, členková, zimná | DAMI",
+  "desc": "Bezpečnostná obuv S3: ochranná špica, ochrana proti prepichnutiu, nepremokavý zvršok a hlboký dezén. Poltopánky aj členková. {n} modelov od {od}.",
+  "h2": "Bezpečnostná obuv S3",
+  "text": [
+   "S3 je najčastejšie volená trieda na stavbu a prácu vonku. Okrem ochrannej špice do 200 J, antistatickej úpravy a tlmenia v päte má zvršok, ktorý odolá vode, stielku proti prepichnutiu a podrážku s hlbším dezénom.",
+   "Označenia S3S a S3L podľa novšej normy znamenajú nekovovú stielku proti prepichnutiu. Vyberať môžete poltopánky aj členkovú obuv, na zimu zateplené modely. Ponúkame značky {znacky}."
+  ]
+ },
+ "pracovna-obuv-o1": {
+  "title": "Pracovná obuv O1 bez oceľovej špice | DAMI Piešťany",
+  "desc": "Pracovná obuv O1 bez ochrannej špice: poltopánky, sandále a mokasíny s uzavretou pätou a antistatickou úpravou. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Pracovná obuv O1",
+  "text": [
+   "Pracovná obuv triedy O1 podľa normy EN ISO 20347 nemá ochrannú špicu, preto je ľahšia a pohodlnejšia na celodenné nosenie. Má uzavretú pätu, antistatickú úpravu a tlmenie nárazov v päte.",
+   "Hodí sa tam, kde nehrozí pád ťažkých predmetov na nohu, napríklad do obchodu, ambulancie, kuchyne alebo kancelárie v prevádzke. Ponúkame značky {znacky}."
+  ]
+ },
+ "pracovna-obuv-o2": {
+  "title": "Pracovná obuv O2 bez špice, s nepremokavým zvrškom | DAMI",
+  "desc": "Pracovná obuv O2 bez ochrannej špice so zvrškom odolným proti vode: poltopánky a členková obuv. {n} modelov od {od}, značky {znacky}.",
+  "h2": "Pracovná obuv O2",
+  "text": [
+   "Trieda O2 spĺňa všetko ako O1, teda uzavretú pätu, antistatickú úpravu a tlmenie v päte, a navyše má zvršok, ktorý odolá vode. Ochrannú špicu nemá.",
+   "Je vhodná na prácu vonku a vo vlhkom prostredí, kde nehrozí pád ťažkých predmetov, napríklad pre údržbu, záhradníkov alebo vodičov. Ponúkame značky {znacky}."
+  ]
+ },
+ "esd-obuv": {
+  "title": "ESD obuv – antistatická pracovná a bezpečnostná obuv | DAMI",
+  "desc": "ESD obuv, ktorá bezpečne odvádza statickú elektrinu: bezpečnostná S1, S1P, S3 aj pracovná O1, O2. {n} modelov od {od}, značky {znacky}.",
+  "h2": "ESD obuv",
+  "text": [
+   "Obuv s označením ESD odvádza statický náboj z tela do podlahy kontrolovane a v úzkom rozsahu odporu, ktorý predpisuje norma EN 61340. Chráni tak citlivú elektroniku pred výbojom, preto ju vyžadujú prevádzky s elektronikou, laboratóriá a niektoré sklady.",
+   "Bežná antistatická obuv má tento rozsah širší a na prácu s elektronikou nestačí. ESD verziu nájdete medzi bezpečnostnou obuvou S1 až S3 aj medzi pracovnou obuvou bez špice. Ponúkame značky {znacky}."
+  ]
  }
 }

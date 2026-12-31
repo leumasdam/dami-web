@@ -19,6 +19,17 @@ const D = katalog(), P = D.P;
 const TEXTY_P = JSON.parse(fs.readFileSync(path.join(__dirname, "texty-produktov.json"), "utf8"));
 for (const [id, t] of Object.entries(TEXTY_P)) { const p = P[id]; if (!p) { if (id[0] !== "_") console.warn("texty-produktov: neznámy produkt " + id); continue; }
   if (t.uvod) p.lead = t.uvod; if (t.suvisiace) p.rel = t.suvisiace.filter(r => P[r]); }
+/* trieda ochrany obuvi (EN ISO 20345 bezpečnostná S…, EN ISO 20347 pracovná O…) z názvu, inak z popisu dodávateľa
+   → filter „Trieda ochrany“ v kategóriách obuvi a podstránky /bezpecnostna-obuv-s3/ ap. (S1PS/S1PL = S1P, S3S/S3L = S3, S7S/S7L = S7) */
+const TR_RE = /(?<![A-Z0-9])(S1PL|S1PS|S1P|S1|S2|S3L|S3S|S3|S4|S5|S6|S7L|S7S|S7|SB|O1|O2|O3|O4|O5|O6|O7|OB)(?![0-9])/g;
+const TR_FAM = { S1PL: "S1P", S1PS: "S1P", S3L: "S3", S3S: "S3", S7L: "S7", S7S: "S7" };
+const triedy = s => [...new Set([...String(s || "").replace(/\b(S[137]P?) (PL|PS|L|S)(?![A-Za-z])/g, "$1$2").matchAll(TR_RE)].map(m => TR_FAM[m[1]] || m[1]))];
+const popisTxt = p => { let t = [].concat(p.desc || []).join(" ");
+  if (p.detail) try { t += " " + (JSON.parse(fs.readFileSync(path.join(ROOT, p.detail.replace(/^\.\.\//, "")), "utf8")).t || []).join(" "); } catch {}
+  return t; };
+for (const p of D.products) if (p.sec.includes("obuv")) {
+  let t = triedy(p.name); const pop = t.length ? "" : popisTxt(p); if (!t.length) t = triedy(pop).slice(0, 1);
+  if (t.length) p.tr = t; if (/(?<![A-Z])ESD(?![A-Z])/.test(p.name + " " + pop)) p.esd = 1; }
 const SEC_PATH = { gastro: "kucharske-odevy", pracovne: "pracovne-odevy", obuv: "pracovna-obuv", doplnky: "doplnky" };
 const ROOT_SEC = Object.fromEntries(Object.entries(SEC_PATH).map(([k, v]) => [v, k]));
 const STATIC = { index: "", predajna: "predajna/", "pre-firmy": "pre-firmy/", vyroba: "vlastna-vyroba/", znacky: "znacky/", kosik: "kosik/", podmienky: "obchodne-podmienky/", zdravotnictvo: "zdravotnictvo/" };
@@ -210,9 +221,11 @@ function catList(key) {
   if (key === "all") return D.products;
   return (D.cats[key]?.products || []).map(id => P[id]).filter(Boolean);
 }
-function catPage(key, out, { name, robots } = {}) {
-  const list = catList(key), priced = list.filter(p => p.price);
-  const nm = name || SEC_NAME[key] || D.cats[key]?.name || key;
+const trMa = (p, t) => t === "ESD" ? !!p.esd : (p.tr || []).includes(t);
+const trNazov = t => t === "ESD" ? "ESD obuv" : (t[0] === "S" ? "Bezpečnostná obuv " : "Pracovná obuv ") + t;
+function catPage(key, out, { name, robots, trieda } = {}) {
+  const list = catList(key).filter(p => !trieda || trMa(p, trieda)), priced = list.filter(p => p.price);
+  const nm = name || (trieda && trNazov(trieda)) || SEC_NAME[key] || D.cats[key]?.name || key;
   const min = priced.length ? Math.min(...priced.map(p => p.price)) : 0;
   const bc = new Map(); list.forEach(p => p.brand && bc.set(p.brand, (bc.get(p.brand) || 0) + 1));
   const brands = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
@@ -220,17 +233,18 @@ function catPage(key, out, { name, robots } = {}) {
   const title = T ? fill(T.title) : `${nm} | DAMI pracovné odevy Piešťany`;
   const desc = T ? cut(fill(T.desc), 160) : cut(`${nm}: ${list.length} produktov${min ? " od " + eur(min) : ""}${brands.length ? ", značky " + brands.join(", ") : ""}. Vyskúšanie v predajni v Piešťanoch, doprava 3,90 €.`, 158);
   const sec = D.sections[key] ? key : sectionOf(key);
-  const cr = [["Domov", ""]]; if (sec && sec !== key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
+  const cr = [["Domov", ""]]; if (sec && sec !== key) cr.push([D.sections[sec].name, catPath(sec)]);
+  if (trieda && sec !== key) cr.push([D.cats[key].name, key + "/"]); if (trieda && sec === key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
   const top = list.slice(0, 48);
   const itemLd = { "@context": "https://schema.org", "@type": "ItemList", numberOfItems: list.length, itemListElement: top.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) };
   const hero = `<div class="ssr"><h1>${esc(nm)}</h1><p>${list.length} produktov${min ? " od " + esc(eur(min)) : ""}</p></div>`;
   const grid = top.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n");
   return page("kategoria", {
-    title, desc, url: out, robots, flags: { DAMI_CAT: key }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
+    title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
     head: SSR_CSS + ld(crumbsLd(cr)) + (key === "all" ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
-      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}</section>$1` : "$1"),
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}${trOdkazy(key, trieda)}</section>$1` : "$1"),
   });
 }
 
@@ -265,11 +279,22 @@ for (const [name, out] of Object.entries(STATIC)) {
   if (!noidx) add(out, name === "index" ? "1.0" : "0.6");
 }
 
+/* podstránky obuvi podľa triedy ochrany (filter kategórie s vlastnou adresou, titulkom a textom) */
+const TRIEDY_STR = [["bezpecnostna-obuv-s1", "s1-s1p-s3-ocelovou-vystuzou", "S1"], ["bezpecnostna-obuv-s1p", "s1-s1p-s3-ocelovou-vystuzou", "S1P"],
+  ["bezpecnostna-obuv-s3", "s1-s1p-s3-ocelovou-vystuzou", "S3"], ["pracovna-obuv-o1", "o1-o2-bez-ocelovej-spice", "O1"],
+  ["pracovna-obuv-o2", "o1-o2-bez-ocelovej-spice", "O2"], ["esd-obuv", "obuv", "ESD"]];
+function trOdkazy(key, trieda) {
+  if (key !== "obuv" && !trieda && !TRIEDY_STR.some(([, k]) => k === key)) return "";
+  const sub = key === "obuv" || trieda ? TRIEDY_STR : TRIEDY_STR.filter(([, k]) => k === key || k === "obuv");
+  return `<p class="ktext__tr">Podľa triedy ochrany: ${sub.map(([o, k, t]) => t === trieda ? `<b>${esc(trNazov(t))}</b>` : `<a href="${o}/">${esc(trNazov(t))}</a>`).join(", ")}</p>`;
+}
+
 /* kategórie: sekcie pod starými adresami, podkategórie pod vlastnými (zdravotníctvo má jednu stránku s filtrami) */
 const catKeys = [];
 for (const [k, s] of Object.entries(D.sections)) if (k !== "zdravotnictvo") catKeys.push([k, catPath(k)]);
 for (const k of Object.keys(D.cats)) if (!k.startsWith("zdrav-") && !ROOT_SEC[k] && D.cats[k].products.length) catKeys.push([k, k + "/"]);
 for (const [k, out] of catKeys) { write(out + "index.html", catPage(k, out)); add(out, D.sections[k] ? "0.9" : "0.8"); }
+for (const [o, k, t] of TRIEDY_STR) { write(o + "/index.html", catPage(k, o + "/", { trieda: t })); add(o + "/", "0.8"); }
 write("produkty/index.html", catPage("all", "produkty/", { name: "Všetky produkty", robots: "noindex,follow" }));
 write("oblubene/index.html", catPage("oblubene", "oblubene/", { name: "Obľúbené", robots: "noindex,follow" }));
 
