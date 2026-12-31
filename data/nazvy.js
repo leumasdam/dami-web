@@ -30,7 +30,34 @@
     "orion-david-pracovne-kratasy": "ORION DAVID pracovné kraťasy",
     "desman-bunda": "Bunda CXS FLINT, pánska, čierno-sivá",
     "klobucik-classic-304": "Klobúčik CLASSIC, unisex",
-    "vlozka-do-obuvi-zateplena-s-hlinikovou-foliou-strihacia-vel-36-46": "Vložka do obuvi zateplená s hliníkovou fóliou, strihacia, veľ. 36–46"
+    "vlozka-do-obuvi-zateplena-s-hlinikovou-foliou-strihacia-vel-36-46": "Vložka do obuvi zateplená s hliníkovou fóliou, strihacia, veľ. 36–46",
+    /* preklepy a české názvy z feedu dodávateľa (adresa produktu ostáva) */
+    "bea-sandal": "Dámske šľapky BEA biele",
+    "vesta-firth-lady": "Vesta CXS HEBRON, dámska",
+    "volnocasova-obuv-barbados-dasmka": "Voľnočasová obuv BARBADOS dámska",
+    "cerva-01080307": "SLATY protiporezové rukavice, úroveň D",
+    "cerva-01080308": "FF NOTURA LIGHT protiporezové rukavice, úroveň E",
+    "cerva-01080309": "TINAMOU protiporezové rukavice, úroveň F",
+    "cerva-01080310": "BRUJNI Palm protiporezové rukavice, úroveň B",
+    "cerva-01080311": "BRUJNI 3/4 protiporezové rukavice, úroveň B",
+    "cerva-01080314": "ORTALIS Palm protiporezové rukavice, úroveň F",
+    "cerva-01080315": "ORTALIS 3/4 protiporezové rukavice, úroveň F",
+    "cerva-03110004": "FERN plášť s dlhým rukávom, pánsky",
+    "cerva-03210012": "Zdravotnícka blúza dámska, psy a mačky",
+    "cerva-0402010999999": "Peltor H505B-596-SV zváračské chrániče sluchu, záhlavný pás",
+    "cerva-0402019699999": "JSP SONIS C chrániče sluchu na prilbu Full Brim",
+    "cerva-05010629": "Peltor V9 integrované okuliare k prilbe",
+    "cerva-0504009399999": "VISIGUARD hliníkový držiak štítov",
+    "cerva-0504012899999": "P3ADG-F SV/2 adaptér k prilbe",
+    "cerva-06010147": "JSP EVO5 Olympus prilba WR vetraná",
+    "cerva-06010170": "EVOGuard C5 MAX prilbový systém pre elektrikárov",
+    "cerva-0604009099999": "VISILITE LED osvetlenie prilieb EVOLITE",
+    "cerva-0604010499999": "JSP samolepiaci držiak lampy a okuliarov, 4 ks",
+    "cerva-0706019199999": "CleanSpace Ultra záslepky pri dekontaminácii",
+    "cerva-0799007099999": "3M TR-6600 Versaflo predfilter",
+    "cerva-08010052": "FIREPROOF BASIC nehorľavý postroj",
+    "cerva-08010053": "FIREPROOF nehorľavý postroj",
+    "cerva-9999034299999": "HYGOHOUSE toaletný papier, 2-vrstvový, 8 ks"
   };
   var D = window.DAMI_DATA; if (!D) return;
   D.products.forEach(function (p) { if (N[p.id]) p.name = N[p.id]; });
