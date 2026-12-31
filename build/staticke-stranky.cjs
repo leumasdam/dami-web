@@ -283,7 +283,7 @@ function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
   const grid = vsetky.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n");
   return page("kategoria", {
     title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}), ...(velke ? { DAMI_VELKE: 1 } : {}), ...(vyber ? { DAMI_VYBER: { n: nm, t: vyber.tail, ids: list.map(p => p.id) } } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
-    head: SSR_CSS + ld(crumbsLd(cr)) + (key === "all" ? "" : ld(itemLd)),
+    head: SSR_CSS + ld(crumbsLd(cr)) + (key === "all" && !vyber ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
       .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${esc(fill(p))}</p>`).join("")}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}</section>$1` : "$1"),
