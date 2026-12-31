@@ -253,7 +253,12 @@ function catPage(key, out, { name, robots, trieda } = {}) {
   const top = list.slice(0, 48);
   const itemLd = { "@context": "https://schema.org", "@type": "ItemList", numberOfItems: list.length, itemListElement: top.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) };
   const hero = `<div class="ssr"><h1>${esc(nm)}</h1><p>${list.length} produktov${min ? " od " + esc(eur(min)) : ""}</p></div>`;
-  const grid = top.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n");
+  /* v HTML odkazy na všetky produkty podkategórie (ďalšie strany sa načítavajú skriptom, Google by sa k nim nedostal);
+     sekcie a „všetky produkty“ len prvých 48, ich produkty majú odkaz z podkategórie */
+  const maStranku = k => catKeys.some(([x]) => x === k) && !D.sections[k];
+  const vsetky = key === "all" || key === "oblubene" ? top
+    : D.sections[key] ? [...new Set([...top, ...list.filter(p => !p.cats.some(maStranku))])] : list;
+  const grid = vsetky.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n");
   return page("kategoria", {
     title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
     head: SSR_CSS + ld(crumbsLd(cr)) + (key === "all" ? "" : ld(itemLd)),
