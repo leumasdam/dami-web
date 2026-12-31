@@ -679,7 +679,36 @@
   "text": [
    "Jednorazové respirátory sa podľa normy EN 149 delia na triedy FFP1, FFP2 a FFP3. FFP1 je na bežný prach, napríklad pri zametaní alebo brúsení dreva, FFP2 na jemnejší a škodlivejší prach a dym a FFP3 na najjemnejšie častice, napríklad pri rezaní betónu. Písmeno V znamená výdychový ventil, s ktorým sa ľahšie dýcha.",
    "Proti plynom a parám, napríklad pri striekaní farieb, slúžia polomasky a celotvárové masky s vymeniteľnými filtrami. Na celodennú prácu sú pohodlnejšie ventilačné jednotky, ktoré vzduch do masky ženú samy. Ponúkame značky {znacky} aj náhradné filtre a diely k nim."
-  ]
+  ],
+  "tab": {
+   "head": [
+    "Trieda (EN 149)",
+    "Zachytí častíc aspoň",
+    "Celkový únik najviac",
+    "Typicky na"
+   ],
+   "rows": [
+    [
+     "FFP1",
+     "80 %",
+     "22 %",
+     "bežný prach, zametanie, brúsenie dreva"
+    ],
+    [
+     "FFP2",
+     "94 %",
+     "8 %",
+     "jemný prach, dym, sádrokartón, omietky"
+    ],
+    [
+     "FFP3",
+     "99 %",
+     "2 %",
+     "najjemnejší prach, rezanie betónu, azbest, toxické látky"
+    ]
+   ],
+   "pozn": "Označenie NR znamená respirátor na jednu zmenu, R opakovane použiteľný. Písmeno D hovorí, že respirátor prešiel skúškou zanášania prachom, takže sa v ňom dlhšie dobre dýcha."
+  }
  },
  "ochrana-oci": {
   "title": "Ochranné okuliare, štíty a zváračské kukly | DAMI Piešťany",
@@ -706,7 +735,36 @@
   "text": [
    "Pracovné prilby podľa normy EN 397 chránia hlavu pred padajúcimi predmetmi na stavbe a v priemysle. Ventilovaná prilba je vzdušnejšia, ochranu pri práci s elektrinou však môže mať len neventilovaná. Na prácu vo výškach je vhodnejšia prilba s podbradným remienkom, aby pri páde nespadla.",
    "Kde hrozí len udretie o hranu, napríklad v sklade alebo pod autom, stačí bezpečnostná čiapka so škrupinou. K prilbám nájdete štíty, chrániče sluchu, potné pásky a náhradné kríže. Ponúkame značky {znacky}."
-  ]
+  ],
+  "tab": {
+   "head": [
+    "Norma",
+    "Čo chráni",
+    "Kde sa používa"
+   ],
+   "rows": [
+    [
+     "EN 397",
+     "hlavu pred padajúcimi predmetmi",
+     "stavba, priemysel, sklady"
+    ],
+    [
+     "EN 12492",
+     "hlavu pri páde, prilba s podbradným remienkom",
+     "práca vo výškach, horolezectvo"
+    ],
+    [
+     "EN 50365",
+     "pred elektrickým prúdom do 1 000 V",
+     "elektrikári (len neventilované prilby)"
+    ],
+    [
+     "EN 812",
+     "len pred narazením o hranu",
+     "sklad, autoservis, údržba (čiapka so škrupinou)"
+    ]
+   ]
+  }
  },
  "praca-vo-vyskach": {
   "title": "Práca vo výškach – postroje, tlmiče pádu, zachytávače | DAMI",
