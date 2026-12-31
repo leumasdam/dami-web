@@ -85,16 +85,17 @@ const extras = {}, lite = [];
 for (const p of D.products) {
   const x = {}, q = { ...p };
   for (const k of EXTRA) { if (p[k] != null && !(Array.isArray(p[k]) && !p[k].length)) x[k] = p[k]; delete q[k]; }
-  q.desc = [];
+  delete q.desc; delete q.gen; if (!q.was) delete q.was; /* popis má produktová stránka, gen sa nepoužíva, was=0 je to isté ako bez zľavy */
   const ci = p.colors.map(c => c.img && c.img.length ? c.img : null); if (ci.some(Boolean)) x.ci = ci;
   q.colors = p.colors.map(c => { const { img, vr, ...r } = c; if (!vr) return r;
     const vals = Object.values(vr); if (vals.some(v => !v[0])) return { ...r, vr };
-    return { ...r, v: p.sizes.map(sz => vr[sz] ? (vr[sz][1] ? vr[sz][0] : -vr[sz][0]) : null) }; });
+    const v = p.sizes.map(sz => vr[sz] ? (vr[sz][1] ? vr[sz][0] : -vr[sz][0]) : null);
+    return { ...r, v: v.length > 1 && v.every(x => x !== null && x === v[0]) ? v[0] : v }; }); /* rovnaká cena a sklad pri všetkých veľkostiach = jedno číslo */
   if (Object.keys(x).length) { q.__x = 1; extras[p.id] = x; }
   lite.push(q);
 }
 const liteData = { ...Object.fromEntries(Object.entries(D).filter(([k]) => k !== "P" && k !== "products")), products: lite, __v2: false };
-const DECODE = `(function(D){D.products.forEach(function(p){p.colors.forEach(function(c){if(c.v){c.vr={};c.v.forEach(function(x,i){if(x!==null)c.vr[p.sizes[i]]=[Math.abs(x),x>0?1:0]});delete c.v}})})})(window.DAMI_DATA);`;
+const DECODE = `(function(D){D.products.forEach(function(p){if(!p.desc)p.desc=[];if(p.was==null)p.was=0;p.colors.forEach(function(c){if(typeof c.v==="number"){var y=c.v;c.v=p.sizes.map(function(){return y})}if(c.v){c.vr={};c.v.forEach(function(x,i){if(x!==null)c.vr[p.sizes[i]]=[Math.abs(x),x>0?1:0]});delete c.v}})})})(window.DAMI_DATA);`;
 const katalogJs = `window.DAMI_DATA=JSON.parse(${JSON.stringify(JSON.stringify(liteData))});${DECODE}\n`;
 const KAT_V = require("crypto").createHash("md5").update(katalogJs).digest("hex").slice(0, 8);
 /* v šablónach nahradí všetky skripty katalógu jedným */
