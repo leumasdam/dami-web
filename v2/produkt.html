@@ -84,6 +84,10 @@
   /* ---------- markup ---------- */
   const crumbs = [["index.html", "Domov"], [sec === "zdravotnictvo" ? "zdravotnictvo.html" : catUrl(sec), D.sections[sec]?.name.replace(/ a biele odevy$/, "") || "Produkty"]];
   if (cat) crumbs.push([catUrl(cat), D.cats[cat].name]);
+  /* obuv: medzistupeň so stránkou triedy ochrany (ostrý web /bezpecnostna-obuv-s3/, prototyp filter ?t=) */
+  const TRS = { "s1-s1p-s3-ocelovou-vystuzou": { S1: "bezpecnostna-obuv-s1", S1P: "bezpecnostna-obuv-s1p", S3: "bezpecnostna-obuv-s3" }, "o1-o2-bez-ocelovej-spice": { O1: "pracovna-obuv-o1", O2: "pracovna-obuv-o2" } };
+  const trc = cat && TRS[cat] && (p.tr || []).find(t => TRS[cat][t]);
+  if (trc) crumbs.push([DAMI.CLEAN ? TRS[cat][trc] + "/" : DAMI.withQ(catUrl(cat), "t=" + trc), (trc[0] === "S" ? "Bezpečnostná obuv " : "Pracovná obuv ") + trc]);
   const backUrl = crumbs.at(-1)[0];
   const vt = (() => { try { const v = sessionStorage.getItem("dami-vt") === p.id; sessionStorage.removeItem("dami-vt"); return v; } catch { return false; } })();
   /* produkt z feedu dodávateľa: fotky podľa farby, cena a dostupnosť podľa veľkosti */

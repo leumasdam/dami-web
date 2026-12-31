@@ -23,6 +23,11 @@ for (const [id, t] of Object.entries(TEXTY_P)) { const p = P[id]; if (!p) { if (
    → filter „Trieda ochrany“ v kategóriách obuvi a podstránky /bezpecnostna-obuv-s3/ ap. (S1PS/S1PL = S1P, S3S/S3L = S3, S7S/S7L = S7) */
 const TR_RE = /(?<![A-Z0-9])(S1PL|S1PS|S1P|S1|S2|S3L|S3S|S3|S4|S5|S6|S7L|S7S|S7|SB|O1|O2|O3|O4|O5|O6|O7|OB)(?![0-9])/g;
 const TR_FAM = { S1PL: "S1P", S1PS: "S1P", S3L: "S3", S3S: "S3", S7L: "S7", S7S: "S7" };
+const TRIEDY_STR = [["bezpecnostna-obuv-s1", "s1-s1p-s3-ocelovou-vystuzou", "S1"], ["bezpecnostna-obuv-s1p", "s1-s1p-s3-ocelovou-vystuzou", "S1P"],
+  ["bezpecnostna-obuv-s3", "s1-s1p-s3-ocelovou-vystuzou", "S3"], ["pracovna-obuv-o1", "o1-o2-bez-ocelovej-spice", "O1"],
+  ["pracovna-obuv-o2", "o1-o2-bez-ocelovej-spice", "O2"], ["esd-obuv", "obuv", "ESD"]];
+const trMa = (p, t) => t === "ESD" ? !!p.esd : (p.tr || []).includes(t);
+const trNazov = t => t === "ESD" ? "ESD obuv" : (t[0] === "S" ? "Bezpečnostná obuv " : "Pracovná obuv ") + t;
 const triedy = s => [...new Set([...String(s || "").replace(/\b(S[137]P?) (PL|PS|L|S)(?![A-Za-z])/g, "$1$2").matchAll(TR_RE)].map(m => TR_FAM[m[1]] || m[1]))];
 const popisTxt = p => { let t = [].concat(p.desc || []).join(" ");
   if (p.detail) try { t += " " + (JSON.parse(fs.readFileSync(path.join(ROOT, p.detail.replace(/^\.\.\//, "")), "utf8")).t || []).join(" "); } catch {}
@@ -147,6 +152,9 @@ function crumbsOf(p) {
   const sec = p.sec[0], cat = prodCat(p), c = [["Domov", ""]];
   if (sec && D.sections[sec]) c.push([D.sections[sec].name, catPath(sec)]);
   if (cat && D.cats[cat] && !roots.includes(cat)) c.push([D.cats[cat].name, cat.startsWith("zdrav-") ? "zdravotnictvo/" : catPath(cat)]);
+  /* obuv so stránkou triedy (S1, S1P, S3, O1, O2): medzistupeň v omrvinkách = odkaz z každej topánky na stránku jej triedy */
+  const tr = TRIEDY_STR.find(([, k, t]) => k === cat && (p.tr || []).includes(t));
+  if (tr) c.push([trNazov(tr[2]), tr[0] + "/"]);
   return c;
 }
 const sizesTxt = p => p.sizes.length > 6 ? `${p.sizes[0]} – ${p.sizes[p.sizes.length - 1]}` : p.sizes.join(", ");
@@ -222,8 +230,6 @@ function catList(key) {
   if (key === "all") return D.products;
   return (D.cats[key]?.products || []).map(id => P[id]).filter(Boolean);
 }
-const trMa = (p, t) => t === "ESD" ? !!p.esd : (p.tr || []).includes(t);
-const trNazov = t => t === "ESD" ? "ESD obuv" : (t[0] === "S" ? "Bezpečnostná obuv " : "Pracovná obuv ") + t;
 function catPage(key, out, { name, robots, trieda } = {}) {
   const list = catList(key).filter(p => !trieda || trMa(p, trieda)), priced = list.filter(p => p.price);
   const nm = name || (trieda && trNazov(trieda)) || SEC_NAME[key] || D.cats[key]?.name || key;
@@ -289,9 +295,7 @@ for (const [name, out] of Object.entries(STATIC)) {
 }
 
 /* podstránky obuvi podľa triedy ochrany (filter kategórie s vlastnou adresou, titulkom a textom) */
-const TRIEDY_STR = [["bezpecnostna-obuv-s1", "s1-s1p-s3-ocelovou-vystuzou", "S1"], ["bezpecnostna-obuv-s1p", "s1-s1p-s3-ocelovou-vystuzou", "S1P"],
-  ["bezpecnostna-obuv-s3", "s1-s1p-s3-ocelovou-vystuzou", "S3"], ["pracovna-obuv-o1", "o1-o2-bez-ocelovej-spice", "O1"],
-  ["pracovna-obuv-o2", "o1-o2-bez-ocelovej-spice", "O2"], ["esd-obuv", "obuv", "ESD"]];
+
 function trOdkazy(key, trieda) {
   if (key !== "obuv" && !trieda && !TRIEDY_STR.some(([, k]) => k === key)) return "";
   const sub = key === "obuv" || trieda ? TRIEDY_STR : TRIEDY_STR.filter(([, k]) => k === key || k === "obuv");
