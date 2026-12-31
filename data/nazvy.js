@@ -67,5 +67,11 @@
     "a91-112-10-a": "Zdravotná obuv Healthy 91 112 10 A, dámska"
   };
   var D = window.DAMI_DATA; if (!D) return;
-  D.products.forEach(function (p) { if (N[p.id]) p.name = N[p.id]; });
+  /* české slová v názvoch z feedu dodávateľa (Červa): všeobecné opravy, modelové „PRO“ veľkými ostáva */
+  var CZ = [[/Sluchátka/g, "Chrániče sluchu"], [/sluchátka/g, "chrániče sluchu"], [/JEDNORÁZOV/g, "JEDNORAZOV"], [/jednorázov/g, "jednorazov"],
+    [/([A-Za-z0-9áäčďéíĺľňóôŕšťúýž.]) pro /g, "$1 pre "], [/Síťový/g, "Sieťový"], [/síťový/g, "sieťový"], [/pásek/g, "pás"]];
+  D.products.forEach(function (p) {
+    if (N[p.id]) { p.name = N[p.id]; return; }
+    for (var i = 0; i < CZ.length; i++) p.name = p.name.replace(CZ[i][0], CZ[i][1]);
+  });
 })();
