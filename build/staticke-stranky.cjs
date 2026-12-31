@@ -298,6 +298,8 @@ const VYBERY = [
     p => /dámsk|damsk|\bwomen|\blady|\bladies/i.test(p.name)],
   ["biele-nohavice", "all", "Biele nohavice", "– kuchárske, zdravotnícke aj pracovné",
     p => p.cats.some(k => /nohavice|do-pasa|na-traky/.test(k)) && !/sukň|legín|tepl|blúz|bluz|rondon|tričk|polo/i.test(p.name) && (/biel/i.test(p.name) || /^(biela|biely|white)$/i.test(p.colors?.[0]?.n || ""))],
+  ["pruzkovane-nohavice", "kucharske-nohavice", "Prúžkované kuchárske nohavice", "– pepito a prúžok, na gumu aj do pása",
+    p => p.cats.includes("kucharske-nohavice") && (/prúžk|pruzk|pepito/i.test(p.name) || /^pepito$/i.test(p.colors?.[0]?.n || ""))],
   ["nohavice-na-gumu", "all", "Nohavice na gumu", "– kuchárske a zdravotnícke, dámske aj pánske",
     p => (p.sec.includes("gastro") || p.sec.includes("zdravotnictvo")) && (p.cats.some(k => /nohavice/.test(k)) || /nohavic/i.test(p.name)) && !/sukň|blúz|rondon|set|\+/i.test(p.name)
       && (/gum/i.test(p.name) || /gum[ao]u? v páse|na gumu|elastick[ýé]m? pás|pás (je )?(na|s) gum|gumou v páse|do gumy|v páse guma|guma v (zadnej časti|páse)/i.test(popisTxt(p)))],
@@ -312,7 +314,7 @@ const VYBERY = [
   ["damske-polokosele", "tricka-kosele-polokosele", "Dámske polokošele", "– v užšom dámskom strihu, s krátkym aj dlhým rukávom",
     p => /polokoše|polo tričko/i.test(p.name) && /d[aá]msk|lady|women/i.test(p.name) && !/mikin/i.test(p.name)],
 ];
-const SUVIS = { "kucharske-nohavice": ["nohavice-na-gumu", "biele-nohavice"], "zdrav-nohavice": ["nohavice-na-gumu", "biele-nohavice"], nohavice: ["biele-nohavice"],
+const SUVIS = { "kucharske-nohavice": ["nohavice-na-gumu", "biele-nohavice", "pruzkovane-nohavice"], "zdrav-nohavice": ["nohavice-na-gumu", "biele-nohavice"], nohavice: ["biele-nohavice"],
   "tricka-polokosele": ["polokosele", "damske-polokosele", "polokosele-s-dlhym-rukavom"], vesty: ["zateplene-vesty"] };
 const velkeOdkaz = (key, filt) => {
   if (filt) return "";
