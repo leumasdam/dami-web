@@ -61,7 +61,9 @@ function links(s) {
     .replace(/kategoria\.html\?c=(zdrav-[a-z0-9-]+)/g, "zdravotnictvo/?k=$1")
     .replace(/kategoria\.html\?c=([a-z0-9-]+)(&?)/g, (_, k, a) => (SEC_PATH[k] || k) + "/" + (a ? "?" : ""))
     .replace(/\b(predajna|pre-firmy|vyroba|znacky|kosik|podmienky|zdravotnictvo|velkosti)\.html/g, (_, k) => STATIC[k])
-    .replace(/(["'`=(])index\.html/g, "$1./");
+    .replace(/(["'`=(])index\.html/g, "$1./")
+    /* odkaz na stránku, ktorá je len na ostrom webe (výbery, nadmerné veľkosti): v prototype vedie na náhradu v href */
+    .replace(/href="[^"]*" data-live="([^"]*)"/g, 'href="$1"');
 }
 /* cesty o úroveň vyššie (v2 → koreň webu) */
 const up = s => s.replace(/(["'(])\.\.\/(assets|data)\//g, "$1$2/");
