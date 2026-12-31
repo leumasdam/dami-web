@@ -57,7 +57,14 @@
     "cerva-0799007099999": "3M TR-6600 Versaflo predfilter",
     "cerva-08010052": "FIREPROOF BASIC nehorľavý postroj",
     "cerva-08010053": "FIREPROOF nehorľavý postroj",
-    "cerva-9999034299999": "HYGOHOUSE toaletný papier, 2-vrstvový, 8 ks"
+    "cerva-9999034299999": "HYGOHOUSE toaletný papier, 2-vrstvový, 8 ks",
+    "rukavice-cxs-industry-roxy-winter-zimni-macene-v-latexu": "Rukavice CXS INDUSTRY ROXY WINTER, zimné, máčané v latexe",
+    "taruca": "TARUCA LADY OB biele šľapky",
+    "damske-zdravotne-slapky-t13-cierne": "Dámske sandále Batz Miri, stredne modré",
+    "a91-112-60-b": "Zdravotná obuv Healthy 91 112 60 B, dámska",
+    "a91-112-c": "Zdravotná obuv Healthy 91 112 10 C, dámska",
+    "a91-112-10-b": "Zdravotná obuv Healthy 91 112 10 B, dámska",
+    "a91-112-10-a": "Zdravotná obuv Healthy 91 112 10 A, dámska"
   };
   var D = window.DAMI_DATA; if (!D) return;
   D.products.forEach(function (p) { if (N[p.id]) p.name = N[p.id]; });
