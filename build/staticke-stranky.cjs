@@ -29,8 +29,13 @@ const TRIEDY_STR = [["bezpecnostna-obuv-s1", "s1-s1p-s3-ocelovou-vystuzou", "S1"
 const trMa = (p, t) => t === "ESD" ? !!p.esd : (p.tr || []).includes(t);
 const trNazov = t => t === "ESD" ? "ESD obuv" : (t[0] === "S" ? "Bezpečnostná obuv " : "Pracovná obuv ") + t;
 const triedy = s => [...new Set([...String(s || "").replace(/\b(S[137]P?) (PL|PS|L|S)(?![A-Za-z])/g, "$1$2").matchAll(TR_RE)].map(m => TR_FAM[m[1]] || m[1]))];
+/* Červa má v slovenskom feede časť popisov po česky: preklad česká veta → slovenská (build/preklady-cerva.json).
+   Prekladá sa pri zostavení, takže nový import feedu preklad nezmaže; zmenenú vetu treba doplniť do súboru. */
+const PREKLAD = JSON.parse(fs.readFileSync(path.join(__dirname, "preklady-cerva.json"), "utf8"));
+const prelozT = t => (t || []).map(x => PREKLAD[x] || x);
+const citajDetail = p => { if (!p.detail) return null; try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, p.detail.replace(/^\.\.\//, "")), "utf8")); d.t = prelozT(d.t); return d; } catch { return null; } };
 const popisTxt = p => { let t = [].concat(p.desc || []).join(" ");
-  if (p.detail) try { t += " " + (JSON.parse(fs.readFileSync(path.join(ROOT, p.detail.replace(/^\.\.\//, "")), "utf8")).t || []).join(" "); } catch {}
+  const d = citajDetail(p); if (d) t += " " + d.t.join(" ");
   return t; };
 for (const p of D.products) if (p.sec.includes("obuv")) {
   let t = triedy(p.name); const pop = t.length ? "" : popisTxt(p); if (!t.length) t = triedy(pop).slice(0, 1);
@@ -158,7 +163,7 @@ const SELLER = { "@type": "Organization", name: "DAMI pracovné odevy", url: abs
 
 function bullets(p) {
   let t = [];
-  if (p.detail) { const f = path.join(ROOT, p.detail.replace(/^\.\.\//, "")); if (fs.existsSync(f)) try { t = JSON.parse(fs.readFileSync(f, "utf8")).t || []; } catch {} }
+  t = citajDetail(p)?.t || [];
   if (!t.length) t = p.desc.flatMap(d => d.split(/\n+/)).map(l => l.replace(/^[\s\-–•·*]+/, "").replace(/\s+/g, " ").trim())
     .filter(l => l.length > 2 && !/^(dokumenty|vlastnosti|popis|parametre|detaily|materiál)/i.test(l) && l.toLowerCase() !== p.name.toLowerCase());
   return t;
@@ -436,6 +441,9 @@ for (const f of fs.readdirSync(path.join(OUT, "js")).filter(f => f.endsWith(".js
 for (const d of ["css", "img", "gen", "p", "social"]) if (fs.existsSync(path.join(ROOT, "assets", d))) copy("assets/" + d, "assets/" + d);
 copy("data", "data", src => !/\.(py|md|csv|txt)$/i.test(src) && !/[\\/](catalog[a-z-]*|feed-loader|nazvy)\.js$/.test(src) && !/[\\/]catalog(\.backup)?\.json$/.test(src));
 write("data/katalog.js", katalogJs);
+{ let n = 0; for (const p of D.products) { if (!p.detail) continue; const f = path.join(OUT, p.detail.replace(/^\.\.\//, "")); if (!fs.existsSync(f)) continue;
+    const d = JSON.parse(fs.readFileSync(f, "utf8")), t = prelozT(d.t); if (t.some((x, i) => x !== d.t[i])) { d.t = t; fs.writeFileSync(f, JSON.stringify(d)); n++; } }
+  console.log("preložené popisy Červy:", n); }
 for (const [id, x] of Object.entries(extras)) write(`data/p/${id}.json`, JSON.stringify(x));
 
 const sitemap = [];
@@ -569,7 +577,7 @@ write("_redirects", rules.filter(r => !r.source.includes("(")).map(r => `${r.sou
 /* ---------- feed pre Google Nákupy (Merchant Center): každá farba × veľkosť = položka s vlastnou cenou ----------
    odkaz ?farba=<poradie>&vel=<veľkosť> na stránke rovno vyberie variant, takže cena na stránke sedí s feedom */
 let items = [], nItems = 0, nEan = 0; const eanUse = [];
-const detailOf = p => { if (!p.detail) return null; const f = path.join(ROOT, p.detail.replace(/^\.\.\//, "")); try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
+const detailOf = citajDetail;
 for (const p of D.products) {
   if (!p.price) continue;
   const det = detailOf(p), t = det?.t?.length ? det.t : bullets(p);
