@@ -597,3 +597,10 @@
 }
 /* 29. 12.: na mobile cena + tlačidlá vždy na spodku karty */
 @media (max-width: 760px) { .pgrid--4 .pc__price { margin-top: auto !important; padding-top: 8px; } }
+
+/* 31. 12.: krátky text o obchode pod značkami (rovnaký štýl ako text kategórií) */
+.htext { max-width: 760px; margin-top: clamp(40px, 4vw, 64px); margin-bottom: clamp(24px, 3vw, 40px); }
+.htext h2 { font-family: var(--f-d); font-variation-settings: "wdth" 80; font-weight: 800; font-size: clamp(22px, 2vw, 28px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.01em; }
+.htext p { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin: 0 0 10px; }
+.htext a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.htext a:hover { color: var(--red, #e2231a); }
