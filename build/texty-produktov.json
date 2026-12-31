@@ -249,6 +249,7 @@
   "desc": "Pánske kožené papuče Batz Zeno s anatomickou stielkou a nastaviteľným zvrškom, veľkosti 41 – 46. Za 49,90 €, predajňa v Piešťanoch.",
   "uvod": "Pánske papuče Batz Zeno z pravej kože s anatomicky tvarovanou stielkou a nastaviteľným zvrškom. Podpätok má 2 cm. Hodia sa do práce aj na voľno, v predajni si vyskúšate správnu veľkosť.",
   "suvisiace": [
+   "safety-steel-copper-o1",
    "damske-slapky-zenna-carnival",
    "damske-slapky-zorka-white"
   ]
@@ -1626,6 +1627,17 @@
    "canis-1112-012",
    "canis-1110-079",
    "canis-1114-079"
+  ]
+ },
+ "safety-steel-copper-o1": {
+  "title": "Batz Mike – pánske kožené papuče na suchý zips, hnedé | DAMI",
+  "desc": "Pánske papuče Batz Mike z pravej kože s koženou podšívkou, anatomická podrážka, dva remienky na suchý zips. Veľkosti 41 – 46.",
+  "uvod": "Pohodlné pánske papuče zo 100 % pravej kože s podšívkou z hovädzej kože. Anatomicky tvarovaná podrážka podopiera chodidlo a dva remienky na suchý zips umožňujú nastaviť šírku papúč na nohe aj na priehlavku. Päta je plochá. Hnedé, veľkosti 41 až 46.",
+  "suvisiace": [
+   "batz-zeno-panske-papuce-cierne",
+   "malfini-b22",
+   "malfini-b73",
+   "malfini-b74"
   ]
  }
 }
