@@ -176,7 +176,9 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     const { eur, prodUrl, shortName, heroB, heroC, heroTiles, crumbsHtml, cleanImg, prodSpecs } = DAMI;
     const plain = c === "oblubene" || c === "all" || (!S && !D.cats[c]);
     if (plain) { const k = $("[data-hero]"); k.classList.add("khd--plain"); k.querySelector(".khd__img")?.remove(); return; }
-    const minP = arr => Math.min(...arr.map(p => p.price).filter(n => n > 0));
+    /* najnižšia cena z tovaru na sklade (doprodaj s nulovým skladom nie), ak taký nie je, zo všetkého */
+    const skl = p => { const vr = (p.colors || []).flatMap(c => Object.values(c.vr || {})); return !vr.length || vr.some(v => v[1] > 0); };
+    const minP = arr => { const a = arr.filter(p => p.price > 0 && skl(p)); return Math.min(...(a.length ? a : arr).map(p => p.price).filter(n => n > 0)); };
     const own = p => !p.id.includes("zdravotnick") || sec === "zdravotnictvo";
     /* ručne vybrané fotky do dlaždíc podkategórií (čisté packshoty, ktoré sedia k podkategórii) */
     const TILE = { "rondony-a-bluze": "chefline-rondon-kratky-rukav-cierny-cvoky", "kucharske-nohavice": "kucharske-nohavice-plutone-giblors", "zastery-a-plaste": "ponco-zastera-zefiro-giblors",

@@ -238,6 +238,10 @@ function catList(key) {
   if (key === "all") return D.products;
   return (D.cats[key]?.products || []).map(id => P[id]).filter(Boolean);
 }
+/* „od X €“ v titulkoch a popisoch: z tovaru, ktorý má dodávateľ na sklade (doprodaj s nulovým skladom by ukazoval nereálnu cenu);
+   vlastné produkty bez údajov o sklade sa berú ako dostupné */
+const naSklade = p => { const vr = (p.colors || []).flatMap(c => Object.values(c.vr || {})); return !vr.length || vr.some(v => v[1] > 0); };
+const minCena = ps => { const a = ps.filter(naSklade), b = a.length ? a : ps; return b.length ? Math.min(...b.map(p => p.price)) : 0; };
 /* nadmerné veľkosti odevov: 4XL a viac, číselné 64 – 80 (detské 110 – 170 cm sa nepočítajú) */
 const VELKA = s => /^(3XL\/)?[4-8]XL\b/i.test(s) || /^XXXXX?L$/i.test(s) || (+s >= 64 && +s <= 80);
 const VELKE_KAT = new Set(["pracovne", "pracovne-odevy", "nohavice", "do-pasa", "na-traky", "bundy", "zimne-bundy", "sotshellove-bundy", "tricka-kosele-polokosele", "mikiny", "kratasy", "bluzy", "vesty", "reflexne-odevy"]);
@@ -262,7 +266,7 @@ const velkeOdkaz = (key, filt) => {
 function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
   const list = catList(key).filter(p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p))), priced = list.filter(p => p.price);
   const nm = name || (trieda && trNazov(trieda)) || SEC_NAME[key] || D.cats[key]?.name || key;
-  const min = priced.length ? Math.min(...priced.map(p => p.price)) : 0;
+  const min = minCena(priced);
   const bc = new Map(); list.forEach(p => p.brand && bc.set(p.brand, (bc.get(p.brand) || 0) + 1));
   const brands = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
   const T = TEXTY[out.replace(/\/$/, "")], fill = t => t.replace(/\{n\}/g, list.length).replace(/\{od\}/g, min ? eur(min) : "").replace(/\{znacky\}/g, brands.slice(0, 3).join(", "));
@@ -353,7 +357,7 @@ const brandSlug = b => b.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowe
 const byBrand = new Map(); D.products.forEach(p => p.brand && byBrand.set(p.brand, [...(byBrand.get(p.brand) || []), p]));
 const brandList = [...byBrand].filter(([, l]) => l.length >= 5).sort((a, b) => b[1].length - a[1].length);
 for (const [b, list] of brandList) {
-  const out = `znacka/${brandSlug(b)}/`, priced = list.filter(p => p.price), min = priced.length ? Math.min(...priced.map(p => p.price)) : 0;
+  const out = `znacka/${brandSlug(b)}/`, priced = list.filter(p => p.price), min = minCena(priced);
   const cc = new Map(); list.forEach(p => { const c = p.cats.find(k => D.cats[k] && !roots.includes(k) && !/^(muzi|zeny)$/.test(k)); if (c) cc.set(c, (cc.get(c) || 0) + 1); });
   const topC = [...cc].sort((a, c) => c[1] - a[1]).slice(0, 3).map(([c]) => { const n = D.cats[c]?.name || c; return n.charAt(0).toLowerCase() + n.slice(1); });
   const TB = TEXTY._znacky?.[b], fillB = t => t.replace(/\{n\}/g, list.length).replace(/\{od\}/g, min ? eur(min) : "");
