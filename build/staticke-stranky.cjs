@@ -296,7 +296,8 @@ function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
   if (filt && sec && sec !== key) cr.push([D.cats[key].name, key + "/"]); if (filt && sec === key) cr.push([D.sections[sec].name, catPath(sec)]); cr.push([nm, out]);
   const top = list.slice(0, 48);
   const itemLd = { "@context": "https://schema.org", "@type": "ItemList", numberOfItems: list.length, itemListElement: top.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) };
-  const hero = `<div class="ssr"><h1>${esc(nm)}</h1><p>${list.length} produktov${min ? " od " + esc(eur(min)) : ""}</p></div>`;
+  const h1 = (!filt && !D.sections[key] && T && T.h1) || nm; /* H1 s hľadaným výrazom („Pracovné nohavice na traky“), názov v menu ostáva krátky */
+  const hero = `<div class="ssr"><h1>${esc(h1)}</h1><p>${list.length} produktov${min ? " od " + esc(eur(min)) : ""}</p></div>`;
   /* v HTML odkazy na všetky produkty podkategórie (ďalšie strany sa načítavajú skriptom, Google by sa k nim nedostal);
      sekcie a „všetky produkty“ len prvých 48, ich produkty majú odkaz z podkategórie */
   const maStranku = k => catKeys.some(([x]) => x === k) && !D.sections[k];
@@ -304,7 +305,7 @@ function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
     : D.sections[key] ? [...new Set([...top, ...list.filter(p => !p.cats.some(maStranku))])] : list;
   const grid = vsetky.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n");
   return page("kategoria", {
-    title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(trieda ? { DAMI_TRIEDA: trieda } : {}), ...(velke ? { DAMI_VELKE: 1 } : {}), ...(vyber ? { DAMI_VYBER: { n: nm, t: vyber.tail, ids: list.map(p => p.id) } } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
+    title, desc, url: out, robots, flags: { DAMI_CAT: key, ...(h1 !== nm ? { DAMI_H1: h1 } : {}), ...(trieda ? { DAMI_TRIEDA: trieda } : {}), ...(velke ? { DAMI_VELKE: 1 } : {}), ...(vyber ? { DAMI_VYBER: { n: nm, t: vyber.tail, ids: list.map(p => p.id) } } : {}) }, og: { image: top[0]?.img[0] ? imgAbs(top[0].img[0]) : "" },
     head: heroPreload(key, sec, filt ? p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p)) : null) + SSR_CSS + ld(crumbsLd(cr)) + (key === "all" && !vyber ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)

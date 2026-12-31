@@ -255,7 +255,7 @@
   /* B: vľavo červený panel s ponukou, vpravo fotka až po okraj */
   function heroB(o) {
     return `<section class="hv hv-b${o.cls ? " " + o.cls : ""}"><div class="hv-b__red">${o.crumbs ? crumbsHtml(o.crumbs) : ""}
-        ${o.eye ? `<p class="hv-b__eye">${o.eye}</p>` : ""}<h1>${o.h1}</h1>
+        ${o.eyeH1 ? `<h1 class="hv-b__eye">${o.eye}</h1><p class="hv-h">${o.h1}</p>` : `${o.eye ? `<p class="hv-b__eye">${o.eye}</p>` : ""}<h1>${o.h1}</h1>`}
         ${o.name ? `<p class="hv-b__name">${o.name}</p>` : ""}${o.price ? `<p class="hv-b__p">${o.price}</p>` : ""}${o.lead ? `<p class="hv-b__lead">${o.lead}</p>` : ""}
         ${o.extra || ""}
         ${o.btns ? `<div class="hv-b__btns">${o.btns.map(heroBtn).join("")}</div>` : ""}

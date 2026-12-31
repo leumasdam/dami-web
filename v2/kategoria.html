@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/dami2.css?v=1229o">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/kategoria.css?v=1229s">
-<link rel="stylesheet" href="css/hero.css?v=1229b">
+<link rel="stylesheet" href="css/hero.css?v=1231a">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
@@ -21,7 +21,7 @@
 <script src="../data/catalog-canis.js?v=2612311023"></script>
 <script src="../data/nazvy.js?v=1229a"></script>
 <script src="js/packshots.js"></script>
-<script src="js/dami.js?v=1231e"></script>
+<script src="js/dami.js?v=1231f"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -122,6 +122,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
   /* VY = vstupná stránka s výberom produktov z generátora (napr. /biele-nohavice/): názov, podnadpis a zoznam id */
   const VY = window.DAMI_VYBER;
   if (VY) { title = VY.n; tail = VY.t; }
+  if (window.DAMI_H1 && !isSec && !TR && !VELKE && !VY && !q) title = window.DAMI_H1;
   if (sec) crumbs.push([sec === "zdravotnictvo" ? "zdravotnictvo.html" : catUrl(sec), D.sections[sec].name]);
   if (!isSec && D.cats[c]) crumbs.push([TR || VY ? catUrl(c) : "", D.cats[c].name]);
   if (TR || VELKE || VY) crumbs.push(["", title]);
@@ -235,7 +236,7 @@ window.DAMI_GOPROD = location.hash === "#produkty";
           <a class="hv-offer" href="${href}"><img src="${v.cut}" alt="${esc(pr.name)}"><span class="hv-offer__t"><b>${esc(v.name)}</b><span class="hv-offer__p">${price}</span><span class="btn btn--red btn--sm">${v.cta} ${ico("arrow")}</span></span></a>
         </div></section>`;
     } else if (HV === "b" && v.photo) {
-      html = heroB({ crumbs, h1: esc(v.h()), name: esc(v.name), price, btns: [[href, v.cta], [catUrl(v.all[0]), v.all[1], "ghost"]], trust, photo: v.photo, pos: v.pos });
+      html = heroB({ crumbs, eye: esc(title), eyeH1: true, h1: esc(v.h()), name: esc(v.name), price, btns: [[href, v.cta], [catUrl(v.all[0]), v.all[1], "ghost"]], trust, photo: v.photo, pos: v.pos });
     } else {
       const seen = new Set();
       const rail = isSec
@@ -249,6 +250,8 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     if (v.set) html = html.replace('class="wrap hv hv-c"', 'class="wrap hv hv-c hv-c--set"');
     document.body.classList.add("has-hv", "hv--" + HV);
     $("[data-hero]").insertAdjacentHTML("beforebegin", `<div class="hv-wrap">${html}${tilesHtml}</div>`);
+    /* stará hlavička ostáva v DOM skrytá – jej nadpis zmeníme na odstavec, aby mala stránka jediný H1 (ten v novej hlavičke) */
+    const oldH = $("[data-hero] h1"); if (oldH) { const x = document.createElement("p"); x.className = "khd__h " + oldH.className; x.innerHTML = oldH.innerHTML; oldH.replaceWith(x); }
     $("[data-grid]").id = "kgrid";
   })();
 
