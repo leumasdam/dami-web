@@ -253,10 +253,13 @@ const VYBERY = [
     p => /dámsk|damsk|\bwomen|\blady|\bladies/i.test(p.name)],
   ["biele-nohavice", "all", "Biele nohavice", "– kuchárske, zdravotnícke aj pracovné",
     p => p.cats.some(k => /nohavice|do-pasa|na-traky/.test(k)) && !/sukň|legín|tepl|blúz|bluz|rondon|tričk|polo/i.test(p.name) && (/biel/i.test(p.name) || /^(biela|biely|white)$/i.test(p.colors?.[0]?.n || ""))],
+  ["nohavice-na-gumu", "all", "Nohavice na gumu", "– kuchárske a zdravotnícke, dámske aj pánske",
+    p => (p.sec.includes("gastro") || p.sec.includes("zdravotnictvo")) && (p.cats.some(k => /nohavice/.test(k)) || /nohavic/i.test(p.name)) && !/sukň|blúz|rondon|set|\+/i.test(p.name)
+      && (/gum/i.test(p.name) || /gum[ao]u? v páse|na gumu|elastick[ýé]m? pás|pás (je )?(na|s) gum|gumou v páse|do gumy|v páse guma|guma v (zadnej časti|páse)/i.test(popisTxt(p)))],
   ["polokosele-s-dlhym-rukavom", "tricka-kosele-polokosele", "Polokošele s dlhým rukávom", "– pánske, dámske aj výstražné",
     p => /polo/i.test(p.name) && /dlh|dl\.\s?r|\bLS\b/i.test(p.name)],
 ];
-const SUVIS = { "kucharske-nohavice": ["biele-nohavice"], "zdrav-nohavice": ["biele-nohavice"], nohavice: ["biele-nohavice"],
+const SUVIS = { "kucharske-nohavice": ["nohavice-na-gumu", "biele-nohavice"], "zdrav-nohavice": ["nohavice-na-gumu", "biele-nohavice"], nohavice: ["biele-nohavice"],
   "tricka-kosele-polokosele": ["polokosele-s-dlhym-rukavom"], "tricka-polokosele": ["polokosele-s-dlhym-rukavom"] };
 const velkeOdkaz = (key, filt) => {
   if (filt) return "";
