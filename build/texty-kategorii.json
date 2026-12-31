@@ -25,7 +25,7 @@
   "desc": "Gastro a kuchárske oblečenie, pracovné odevy do kuchyne: rondony, nohavice, zástery, čiapky aj obuv. {n} produktov od {od}. Predajňa v Piešťanoch, aj s logom.",
   "h2": "Oblečenie do kuchyne a gastro prevádzky",
   "text": [
-   "Oblečieme kuchára, čašníka aj celú prevádzku: kuchárske rondony a blúzy, [nohavice na gumu](nohavice-na-gumu/) aj [biele nohavice](biele-nohavice/), zástery do pása aj na krk, čiapky a obuv do kuchyne. Ponúkame značky {znacky}, kuchárske nohavice a zástery šijeme aj sami v Piešťanoch.",
+   "Oblečieme kuchára, čašníka aj celú prevádzku: [kuchárske rondony a blúzy](rondony-a-bluze/), [nohavice na gumu](nohavice-na-gumu/) aj [biele nohavice](biele-nohavice/), [zástery](zastery-a-plaste/) do pása aj na krk, [čiapky](capice/) a [obuv do kuchyne](kucharska-obuv/). Ponúkame značky {znacky}, kuchárske nohavice a zástery šijeme aj sami v Piešťanoch.",
    "Na rondony, tričká a zástery vám vyšijeme alebo potlačíme logo prevádzky. Pre reštaurácie a hotely pripravíme ponuku pre celý tím."
   ],
   "faq": [
@@ -213,8 +213,8 @@
   "desc": "Pracovná a bezpečnostná obuv: poltopánky, členková obuv, sandále aj gumáky. {n} modelov od {od}, značky {znacky}. Vyskúšanie v Piešťanoch.",
   "h2": "Pracovná a bezpečnostná obuv",
   "text": [
-   "Bezpečnostná obuv (triedy S1 až S7) má ochrannú špicu, ktorá vydrží náraz 200 J. Pracovná obuv (O1, O2) ochrannú špicu nemá a hodí sa tam, kde nehrozí pád ťažkého predmetu, napríklad do kuchyne, skladu alebo nemocnice. Máme poltopánky, členkovú a poloholeňovú obuv, sandále, gumáky aj voľnočasovú obuv od značiek {znacky}.",
-   "Obuv si môžete vyskúšať v našej predajni v Piešťanoch."
+   "[Bezpečnostná obuv](s1-s1p-s3-ocelovou-vystuzou/) (triedy S1 až S7) má ochrannú špicu, ktorá vydrží náraz 200 J. [Pracovná obuv bez špice](o1-o2-bez-ocelovej-spice/) (O1, O2) ochrannú špicu nemá a hodí sa tam, kde nehrozí pád ťažkého predmetu, napríklad do kuchyne, skladu alebo nemocnice. Máme poltopánky, členkovú a poloholeňovú obuv, sandále, [gumáky](gumaky/), [kuchársku obuv](kucharska-obuv/) aj [voľnočasovú obuv](volnocasova-obuv/) od značiek {znacky}.",
+   "K obuvi nájdete aj [vložky, ponožky, šnúrky a krémy](doplnky-k-obuvi/). Obuv si môžete vyskúšať v našej predajni v Piešťanoch."
   ],
   "tab": {
    "head": [
@@ -863,7 +863,7 @@
   "desc": "Pracovné rukavice, ochranné okuliare, respirátory, chrániče sluchu, prilby, istenie pre prácu vo výškach a prvá pomoc. {n} produktov od {od}.",
   "h2": "Ochranné pomôcky a doplnky",
   "text": [
-   "Všetko, čo okrem oblečenia a obuvi patrí k bezpečnej práci: pracovné rukavice, ochranné okuliare a štíty, respirátory a masky, chrániče sluchu, prilby, istenie pre prácu vo výškach a prvá pomoc.",
+   "Všetko, čo okrem oblečenia a obuvi patrí k bezpečnej práci: [pracovné rukavice](rukavice/), [ochranné okuliare a štíty](ochrana-oci/), [respirátory a masky](ochrana-dychania/), [chrániče sluchu](ochrana-sluchu/), [prilby](ochrana-hlavy/), istenie pre [prácu vo výškach](praca-vo-vyskach/) a [prvá pomoc](prva-pomoc/).",
    "Ponúkame značky {znacky} a ďalšie. Ak neviete, akú ochranu predpisuje vaša práca, poradíme vám v predajni v Piešťanoch."
   ]
  },
