@@ -442,6 +442,13 @@ for (const [name, out] of Object.entries(STATIC)) {
     sameAs: ["https://www.google.com/maps/place/DAMI+Pracovn%C3%A9+odevy/@48.5862924,17.8173406,17z/data=!4m6!3m5!1s0x476b548abc574b81:0x52fc9a7877705c2c"],
     hasMerchantReturnPolicy: RETURNS /* podmienky vrátenia aj na úrovni firmy (Google ich berie pre celý e-shop) */ })
     + `<meta property="og:image" content="${abs("img/predajna-ext-wide.webp")}">\n</head>`);
+  /* zdravotníctvo: zoznam produktov už v HTML (ako pri kategóriách), inak by blúzy a šaty z tejto sekcie nemali odkaz zo žiadnej stránky */
+  if (name === "zdravotnictvo") {
+    const zl = D.products.filter(p => p.sec.includes("zdravotnictvo"));
+    html = html.replace("</head>", SSR_CSS + ld({ "@context": "https://schema.org", "@type": "ItemList", numberOfItems: zl.length,
+      itemListElement: zl.slice(0, 30).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(prodPath(p.id)), name: p.name })) }) + "\n</head>")
+      .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${zl.map(p => `<a class="ssr" href="${prodPath(p.id)}">${esc(p.name)}${p.price ? " – " + esc((p.priceMax > p.price ? "od " : "") + eur(p.price)) : ""}</a>`).join("\n")}</div>`);
+  }
   /* tabuľky veľkostí: vložiť už do HTML (Google ich vidí bez skriptu), dáta z v2/js/velkosti.js */
   if (name === "velkosti") {
     const win = {}; require("vm").runInNewContext(fs.readFileSync(path.join(ROOT, "v2/js/velkosti.js"), "utf8"), { window: win });
