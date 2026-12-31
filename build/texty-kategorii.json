@@ -506,5 +506,23 @@
    "Bezpečnostné poltopánky, členková a poloholeňová obuv S1 až S3, pracovná obuv bez špice, bezpečnostné sandále na leto aj zateplená obuv a gumáky na zimu. Väčšinu modelov máme aj vo veľkosti 47 a vyššej.",
    "Ponúkame značky {znacky}. Ak si nie ste istí triedou ochrany, pozrite si porovnanie pri bezpečnostnej obuvi alebo sa zastavte v predajni v Piešťanoch."
   ]
+ },
+ "capice": {
+  "title": "Kuchárske čiapky a čapice – lodičky, hríb, šilty | DAMI",
+  "desc": "Kuchárske čiapky a čapice: biela čiapka hríb, lodičky pre kuchárov a čašníkov, dámske čiapky a šilty. {n} modelov od {od}. Predajňa v Piešťanoch.",
+  "h2": "Kuchárske čiapky a čapice",
+  "text": [
+   "Klasická vysoká kuchárska čiapka hríb, nižšia lodička do kuchyne aj na výdaj jedál a šilt na leto alebo do bistra. Čiapka drží vlasy mimo jedla a v kuchyni ju vyžadujú hygienické pravidlá.",
+   "K čiapke nájdete v gastro ponuke aj rondony, kuchárske nohavice a zástery."
+  ]
+ },
+ "mikiny-a-vesty": {
+  "title": "Mikiny a fleecové vesty do gastro prevádzky | DAMI Piešťany",
+  "desc": "Mikiny na zips a fleecové bundy a vesty pánske aj dámske, aj s vyšitým logom prevádzky. {n} modelov od {od}. Predajňa v Piešťanoch.",
+  "h2": "Mikiny a fleecové vesty",
+  "text": [
+   "Mikiny na zips a fleecové bundy a vesty pre obsluhu na terase, v sklade alebo pri rozvoze. Pánske aj dámske strihy v jednotných farbách, takže oblečiete celý tím rovnako.",
+   "Na mikiny aj fleece vám vyšijeme alebo potlačíme logo prevádzky."
+  ]
  }
 }
