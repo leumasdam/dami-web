@@ -494,9 +494,18 @@ html.is-capped body { max-width: calc(1440px / var(--k, 1)); margin-inline: auto
 .brands__run { display: flex; width: max-content; animation: brands-run 40s linear infinite; }
 .brands__strip:hover .brands__run { animation-play-state: paused; }
 .brands__set { display: flex; }
-.brands__run a { width: 250px; flex: none; border-left: 1px solid #cfcac3; }
+.brands__run a { width: auto; min-width: 200px; padding: 0 40px; flex: none; border-left: 1px solid #cfcac3; }
+/* logo vždy v jednom riadku a v strede okienka; šírka podľa loga, rovnaké okraje → dlhé názvy sa neorežú */
+.brands__run .wm { white-space: nowrap; display: inline-flex; align-items: baseline; }
+.brands__run .wm--vm b { margin-left: .35em; }
 @keyframes brands-run { to { transform: translateX(-50%); } }
-@media (max-width: 760px) { .brands__run a { width: 150px; } .brands__run { animation-duration: 28s; } .brands__run a:nth-child(4) { border-left: 1px solid #cfcac3; } }
+@media (max-width: 760px) { .brands__run a { min-width: 120px; padding: 0 24px; height: 40px; } .brands__run { animation-duration: 28s; } .brands__run a:nth-child(4) { border-left: 1px solid #cfcac3; }
+  /* mobil: všetky značky zmenšené v rovnakom pomere, aby pôsobili rovnako veľké */
+  .brands__run .wm--cxs { font-size: 24px; } .brands__run .wm--ardon { font-size: 19px; } .brands__run .wm--giblors { font-size: 23px; }
+  .brands__run .wm--chefline { font-size: 18px; } .brands__run .wm--cesare { font-size: 20px; } .brands__run .wm--malfini { font-size: 18px; }
+  .brands__run .wm--cerva { font-size: 21px; } .brands__run .wm--vm { font-size: 19px; } .brands__run .wm--m3 { font-size: 28px; }
+  .brands__run .wm--jsp { font-size: 22px; } .brands__run .wm--sundstrom { font-size: 19px; } .brands__run .wm--sioen { font-size: 18px; }
+  .brands__run .wm--ansell { font-size: 21px; } .brands__run .wm--batz { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { .brands__run { animation: none; } .brands__strip:has(.brands__run) { overflow-x: auto; } }
 
 /* mobil 29. 12.: hlavička podstránok (Značky…) – fotka hore ako pás, text pod ňou, nie zašedená fotka za textom */
