@@ -629,5 +629,59 @@ nItems = items.length;
 write("feed/google-nakupy.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>DAMI pracovné odevy</title><link>${abs("")}</link><description>Pracovné, gastro a zdravotnícke odevy a obuv</description>\n${items.join("\n")}\n</channel></rss>\n`);
 items = null;
 
+/* ---------- feed pre Heureka.sk: rovnaké varianty ako pre Google, formát SHOP/SHOPITEM ----------
+   len tovar skladom (u nás alebo u dodávateľa); DELIVERY_DATE = horná hranica dodacej lehoty (ako na stránke produktu).
+   Kategórie podľa stromu Heureky (heureka.sk/direct/xml-export/shops/heureka-sekce.xml). Doprava = pravidlá košíka (dami-shop pravidla.ts).
+   Heureka: jeden dopravca len raz na produkt a pri viacerých službách tú, čo vozí domov → len PACKETA_DOMOV (výdajné miesta sa nastavia v administrácii Heureky). */
+const HK = "Heureka.sk | ", HOP = "Dielňa, stavba, záhrada | Dielňa | Ochranné pomôcky | ", HPO = HOP + "Pracovné odevy | ";
+const heurekaCat = p => {
+  const c = p.cats, n = (p.name || "").toLowerCase(), has = k => c.includes(k);
+  if (has("kucharske-nohavice")) return HPO + "Gastro odevy | Kuchárske nohavice";
+  if (has("rondony-a-bluze") || has("kucharske-odevy") && /rondon|blúz|bluz/.test(n)) return HPO + "Gastro odevy | Kuchárske rondony";
+  if (has("doplnky-k-obuvi")) return /ponož/.test(n) ? "Oblečenie, obuv a doplnky | Pánske oblečenie | Pánske ponožky" : /šnúr/.test(n) ? "Oblečenie, obuv a doplnky | Obuv | Doplnky k obuvi | Šnúrky" : "Oblečenie, obuv a doplnky | Obuv | Doplnky k obuvi | Vložky do topánok";
+  if (c.some(k => /obuv|gumaky|s1-s1p|o1-o2/.test(k))) return HOP + "Pracovná obuv";
+  if (has("rukavice")) return HPO + "Pracovné rukavice";
+  if (has("ochrana-sluchu")) return HOP + "Ochranné slúchadlá";
+  if (has("ochrana-oci")) return /štít|stit/.test(n) ? HOP + "Ochranné štíty" : HOP + "Ochranné okuliare";
+  if (has("ochrana-hlavy")) return HOP + "Pracovné prilby";
+  if (has("ochrana-dychania")) return "Zdravie | Ochrana dýchacích ciest | Respirátory";
+  if (has("prva-pomoc")) return "Zdravie | Zdravotnícke potreby | Lekárničky";
+  if (has("kombinezy") || /overal|kombinéz/.test(n)) return HPO + "Ochranné obleky a overaly";
+  if (has("capice-siltovky") || has("capice")) return HPO + "Pracovné čiapky a šatky";
+  if (/tričk|tricko|polokošeľ/.test(n)) return HPO + "Pracovné tričká";
+  if (has("praca-vo-vyskach") || has("ochranne-pomocky")) return HOP.replace(/ \| $/, "");
+  return HPO + "Ostatné pracovné odevy";
+};
+const leadDays = p => { const b = (p.brand || "").toLowerCase(), s = p.src || "";
+  if (/batz|giblor/.test(b)) return 28; if (s === "cerva" || /artra|^dami/.test(b)) return 14; if (/^(canis|vm|malfini)$/.test(s) || /ardon|cxs|j[aä]ger/.test(b)) return 10; return 3; };
+const hid = s => { const t = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^0-9A-Za-z_-]+/g, "-").replace(/^-|-$/g, "");
+  return t.length <= 36 ? t : t.slice(0, 27) + "-" + require("crypto").createHash("md5").update(s).digest("hex").slice(0, 8); };
+let hItems = []; const hEan = {};
+for (const p of D.products) {
+  if (!p.price) continue;
+  const det = detailOf(p), t = det?.t?.length ? det.t : bullets(p);
+  const descr = cut(([p.lead, t.map(s => s.replace(/[.\s]+$/, "")).join(". ")].filter(Boolean).join(" ") || p.name).replace(/\s+/g, " "), 4900);
+  const cat = HK + heurekaCat(p), days = leadDays(p), base = imgAbs(p.img[0] || "");
+  const colorImgs = c => { const ix = det?.c?.[c.k]; const src = det?.b?.length ? det.b : det?.g || []; return Array.isArray(ix) ? ix.map(i => src[i]).filter(Boolean) : []; };
+  const vars = variantsOf(p), group = vars.length > 1;
+  for (const v of vars) {
+    if (!v.price || !v.stock) continue;
+    const cn = v.c?.n || "", imgs = v.c ? colorImgs(v.c) : [], q = variantQ(p, v);
+    const img = imgs[0] || base; if (!img) continue;
+    const name = [p.name, cn && !p.name.toLowerCase().includes(cn.toLowerCase()) ? cn.toLowerCase() : "", v.sz && v.sz !== "uni" ? "veľ. " + v.sz : ""].filter(Boolean).join(", ");
+    const e = eanOf(p, v.c, v.sz); if (e) hEan[e] = (hEan[e] || 0) + 1;
+    const ship = v.price >= 60 ? 0 : null;
+    hItems.push(`<SHOPITEM><ITEM_ID>${x(hid([p.id, v.ci >= 0 ? v.ci : "", v.sz].filter(s => s !== "").join("-")))}</ITEM_ID>${group ? `<ITEMGROUP_ID>${x(hid(p.id))}</ITEMGROUP_ID>` : ""}
+<PRODUCTNAME>${x(cut(name, 200))}</PRODUCTNAME><PRODUCT>${x(cut(name, 200))}</PRODUCT><DESCRIPTION>${x(descr)}</DESCRIPTION>
+<URL>${x(abs(prodPath(p.id)) + (q ? "?" + q : ""))}</URL><IMGURL>${x(img)}</IMGURL>${(imgs.length ? imgs.slice(1, 6) : p.img.slice(1, 6).map(imgAbs)).map(i => `<IMGURL_ALTERNATIVE>${x(i)}</IMGURL_ALTERNATIVE>`).join("")}
+<PRICE_VAT>${v.price.toFixed(2)}</PRICE_VAT><MANUFACTURER>${x(p.brand || "DAMI")}</MANUFACTURER><CATEGORYTEXT>${x(cat)}</CATEGORYTEXT>${e ? `<EAN>${e}</EAN>` : ""}${p.code ? `<PRODUCTNO>${x(p.code)}</PRODUCTNO>` : ""}
+${cn ? `<PARAM><PARAM_NAME>Farba</PARAM_NAME><VAL>${x(cn)}</VAL></PARAM>` : ""}${v.sz && v.sz !== "uni" ? `<PARAM><PARAM_NAME>Veľkosť</PARAM_NAME><VAL>${x(v.sz)}</VAL></PARAM>` : ""}
+<DELIVERY_DATE>${days}</DELIVERY_DATE><DELIVERY><DELIVERY_ID>PACKETA_DOMOV</DELIVERY_ID><DELIVERY_PRICE>${ship ?? "6.90"}</DELIVERY_PRICE><DELIVERY_PRICE_COD>${ship === 0 ? "1.20" : "8.10"}</DELIVERY_PRICE_COD></DELIVERY></SHOPITEM>`);
+  }
+}
+hItems = hItems.map(it => it.replace(/<EAN>(\d+)<\/EAN>/, (m, e) => hEan[e] > 1 ? "" : m));
+write("feed/heureka.xml", `<?xml version="1.0" encoding="utf-8"?>\n<SHOP>\n${hItems.join("\n")}\n</SHOP>\n`);
+console.log(`feed Heureka: ${hItems.length} položiek skladom`); hItems = null;
+
 console.log(`feed Google Nákupy: ${nItems} položiek, s EAN ${nEan} | katalóg ${(katalogJs.length / 1024).toFixed(0)} kB, doplnky ${Object.keys(extras).length} súborov`);
 console.log(`hotovo → ${path.relative(ROOT, OUT)} | ${prods.length} produktov, ${catKeys.length} kategórií, sitemap ${sitemap.length} adries, presmerovaní ${rules.length}${NOINDEX ? " | NÁHĽAD noindex" : ""}`);
