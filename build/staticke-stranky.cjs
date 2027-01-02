@@ -113,7 +113,7 @@ const extras = {}, lite = [];
 for (const p of D.products) {
   const x = {}, q = { ...p };
   for (const k of EXTRA) { if (p[k] != null && !(Array.isArray(p[k]) && !p[k].length)) x[k] = p[k]; delete q[k]; }
-  delete q.desc; delete q.gen; if (!q.was) delete q.was; /* popis má produktová stránka, gen sa nepoužíva, was=0 je to isté ako bez zľavy */
+  delete q.desc; delete q.gen; delete q.seoAdmin; delete q.popisAdmin; if (!q.was) delete q.was; /* popis má produktová stránka, gen sa nepoužíva, was=0 je to isté ako bez zľavy */
   const ci = p.colors.map(c => c.img && c.img.length ? c.img : null); if (ci.some(Boolean)) x.ci = ci;
   q.colors = p.colors.map(c => { const { img, vr, ...r } = c; if (!vr) return r;
     const vals = Object.values(vr); if (vals.some(v => !v[0])) return { ...r, vr };

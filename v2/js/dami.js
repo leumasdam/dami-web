@@ -404,7 +404,8 @@
     const tinted = p.colors.filter(c => c.h.length);
     const cols = tinted.slice(0, 4);
     const more = tinted.length - cols.length;
-    const badge = o.badge ? `<span class="pc__badge tg ${o.badge === "Novinka" ? "tg-new" : "tg-hl"}">${o.badge}</span>` : sale ? `<span class="pc__badge tg tg-sale">−${Math.round((1 - p.price / p.was) * 100)}&nbsp;%</span>` : "";
+    const tag = o.badge || (p.tag && esc(p.tag));
+    const badge = tag ? `<span class="pc__badge tg ${/^novinka$/i.test(tag) ? "tg-new" : "tg-hl"}">${tag}</span>` : sale ? `<span class="pc__badge tg tg-sale">−${Math.round((1 - p.price / p.was) * 100)}&nbsp;%</span>` : "";
     return `<article class="pc ${o.compact ? "pc--compact" : ""}" data-id="${esc(p.id)}">
       <div class="pc__img">${badge}<button class="pc__fav ${isFav(p.id) ? "is-on" : ""}" data-fav="${esc(p.id)}" aria-label="Pridať k obľúbeným">${ico("heart")}</button>
         ${p.img.slice(0, HOVER ? 2 : 1).map((src, i) => `<img ${i ? `data-hov="${src}"` : `src="${src}"`} alt="${i ? "" : esc(p.name)}" loading="lazy" decoding="async" fetchpriority="low" width="700" height="700">`).join("")}</div>

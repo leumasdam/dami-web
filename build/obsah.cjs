@@ -1,6 +1,6 @@
 /* Úpravy z adminu (dami-shop → web_obsah) nad katalógom z feedov. Súbor data/obsah.json stiahne build/admin-obsah.cjs.
    Základ (produkty, ceny, sklad) ostáva z feedov; admin mení len to, čo v ňom Danco upravil:
-   produkt  { nazov, popis, fotky: {"": [..], "0": [..farba 0..]}, cena, zlava, od, do, skryt, seo: {title, desc, uvod} }
+   produkt  { nazov, popis, fotky: {"": [..], "0": [..farba 0..]}, cena, zlava, od, do, skryt, stitok, top, seo: {title, desc, uvod} }
    akcia    { nazov, znacka, kategoria, produkty: [id], zlava, od, do, aktivna }   → zľava % na všetky zodpovedajúce produkty
    kategoria{ nazov, seo: {title, desc, h2, text: [..]} }
    uvod / menu / firma → idú do stránok ako window.DAMI_OBSAH (index.html, dami.js) */
@@ -56,7 +56,7 @@ function zlacni(p, { cena, zlava }) {
 function aplikuj(D, O) {
   if (!O) return D;
   const d = dnes(), P = Object.fromEntries(D.products.map(p => [p.id, p]));
-  const skryte = new Set(), zlacnene = new Set();
+  const skryte = new Set(), zlacnene = new Set(), top = new Set();
   for (const [id, o] of Object.entries(O.produkt || {})) {
     const p = P[id]; if (!p) continue;
     if (o.skryt) { skryte.add(id); continue; }
@@ -67,6 +67,8 @@ function aplikuj(D, O) {
     if (foto[""] && foto[""].length) p.img = foto[""].slice();
     for (const [k, a] of Object.entries(foto)) if (k !== "" && a && a.length && p.colors[+k]) { p.colors[+k].img = a.slice(); delete p.colors[+k].big; }
     if (o.seo) p.seoAdmin = o.seo;
+    if (o.stitok) p.tag = String(o.stitok).slice(0, 24);
+    if (o.top) top.add(id);
     if ((o.cena > 0 || o.zlava > 0) && platne(o, d)) { zlacni(p, { cena: +o.cena || 0, zlava: +o.zlava || 0 }); zlacnene.add(id); }
   }
   /* hromadné akcie (značka, kategória, vybrané produkty); produkt s vlastnou cenou z adminu sa nemení druhýkrát */
@@ -83,6 +85,12 @@ function aplikuj(D, O) {
     D.products = D.products.filter(p => !skryte.has(p.id));
     for (const c of Object.values(D.cats)) if (c.products) c.products = c.products.filter(id => !skryte.has(id));
   }
+  /* topované produkty idú na začiatok výpisov (kategórie, značky, vyhľadávanie) – v poradí ako v katalógu */
+  if (top.size) {
+    const hore = (arr, f) => [...arr.filter(x => top.has(f(x))), ...arr.filter(x => !top.has(f(x)))];
+    D.products = hore(D.products, p => p.id);
+    for (const c of Object.values(D.cats)) if (c.products) c.products = hore(c.products, id => id);
+  }
   for (const [k, o] of Object.entries(O.kategoria || {})) {
     if (o.nazov && D.cats[k]) D.cats[k].name = o.nazov;
     if (o.nazov && D.sections[k]) D.sections[k].name = o.nazov;
@@ -93,7 +101,7 @@ function aplikuj(D, O) {
     const skr = new Set(o.skryte || []), por = (o.poradie || []).filter(c => s.subs.includes(c));
     s.subs = [...por, ...s.subs.filter(c => !por.includes(c))].filter(c => !skr.has(c)); }
   D.OBSAH = O;
-  D.OBSAH_STAT = { skryte: skryte.size, zlacnene: zlacnene.size };
+  D.OBSAH_STAT = { skryte: skryte.size, zlacnene: zlacnene.size, top: top.size };
   return D;
 }
 

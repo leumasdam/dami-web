@@ -135,6 +135,7 @@
     </div>
     <div class="info">
       <div class="info__top">${p.brand ? `<a class="info__brand" href="${DAMI.brandUrl(p.brand)}">${esc(brand)}</a>` : `<span class="info__brand">${esc(brand)}</span>`}<button class="btn btn--sm btn--line cmpb" data-cmp="${esc(p.id)}" aria-pressed="false">${ico("cmp")}<span>Porovnať</span></button></div>
+      ${p.tag ? `<span class="tg ${/^novinka$/i.test(p.tag) ? "tg-new" : "tg-hl"}" style="align-self:flex-start;margin-bottom:10px">${esc(p.tag)}</span>` : ""}
       <h1>${esc(nm)}</h1>
       <div class="price ${sale ? "is-sale" : ""}">${priceHtml}</div>
       <div id="vyber"></div>
