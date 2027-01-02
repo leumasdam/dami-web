@@ -1057,5 +1057,50 @@
    "Čierno-biele prúžkované a pepito nohavice sú klasika kuchárskeho oblečenia. Drobný vzor menej ukáže škvrny ako čisto biela látka a dobre sa kombinuje s bielym aj čiernym rondonom.",
    "Máme modely na gumu so šnúrkou, ktoré sa ľahko obliekajú, aj nohavice do pása so zapínaním. Niektoré prúžkované nohavice šijeme sami v Piešťanoch, aj v predĺženej dĺžke. Ďalšie strihy nájdete medzi [kuchárskymi nohavicami](kucharske-nohavice/)."
   ]
+ },
+ "zdravotnicke-bluzy": {
+  "title": "Zdravotnícke blúzy – dámske, pánske, s potlačou | DAMI",
+  "desc": "Zdravotnícke a lekárske blúzy, plášte, tuniky a tričká: biele aj farebné, s potlačou srdiečok či zvieratiek. {n} modelov od {od}, veľkosti XS až 4XL.",
+  "h2": "Blúzy do ambulancie, nemocnice aj lekárne",
+  "text": [
+   "Zdravotnícke blúzy nosia sestry, lekári, zubári, fyzioterapeuti aj laborantky. Vyberiete si klasickú bielu blúzu či halenu, farebnú blúzu, blúzu s potlačou srdiečok alebo zvieratiek, dlhý lekársky plášť aj zdravotnícke tričko.",
+   "Máme dámske aj pánske strihy od značiek {znacky}, v písmenových veľkostiach XS až 4XL aj v číselných 36 až 64. K blúzam ponúkame [zdravotnícke nohavice](zdravotnicke-nohavice/) a [zdravotnícku obuv](zdravotnicka-obuv/)."
+  ],
+  "faq": [
+   [
+    "Aké veľkosti majú zdravotnícke blúzy?",
+    "Väčšina blúz je vo veľkostiach XS až 3XL, tričká aj do 4XL. Plášte a blúzy CXS a CERVA majú číselné veľkosti od 36 do 64. Presné veľkosti sú pri každom produkte."
+   ]
+  ]
+ },
+ "zdravotnicke-nohavice": {
+  "title": "Zdravotnícke nohavice – biele, dámske aj pánske | DAMI",
+  "desc": "Zdravotnícke nohavice do ambulancie a nemocnice: biele aj farebné, dámske a pánske, na gumu aj v dĺžke 3/4. {n} modelov od {od}.",
+  "h2": "Nohavice pre sestry, lekárov aj opatrovateľky",
+  "text": [
+   "Väčšina zdravotníckych nohavíc je biela, máme aj staroružové, petrolejové, čierne či svetlomodré. Dámske aj pánske modely od značiek {znacky}, na gumu aj v skrátenej dĺžke 3/4.",
+   "Veľkosti sú od 34 do 64, pri rade CXS CORE-X od XS do 3XL. Hodia sa k nim [zdravotnícke blúzy](zdravotnicke-bluzy/), ďalšie modely nájdete medzi [nohavicami na gumu](nohavice-na-gumu/) a [bielymi nohavicami](biele-nohavice/)."
+  ],
+  "faq": [
+   [
+    "Máte aj farebné zdravotnícke nohavice?",
+    "Áno. Okrem bielych máme nohavice CXS CORE-X v staroružovej a petrolejovej farbe, dámske CXS IRIS v čiernej a dámske nohavice CERVA vo svetlomodrej, ružovej, červenej a zelenej."
+   ]
+  ]
+ },
+ "zdravotnicka-obuv": {
+  "title": "Zdravotnícka obuv – biele šľapky, nazúvaky, sandále | DAMI",
+  "desc": "Biela zdravotnícka obuv pre sestry a lekárov: šľapky, nazúvaky, sandále aj poltopánky, niektoré antistatické ESD. {n} modelov od {od}, veľkosti 35 až 48.",
+  "h2": "Biela obuv do ambulancie a nemocnice",
+  "text": [
+   "Pri celodennej práci na nohách rozhoduje pohodlie a opora chodidla. Vyberiete si ľahké biele šľapky a nazúvaky, sandále s pásikom cez pätu, zdravotnú obuv Healthy aj uzavreté poltopánky.",
+   "Modely CXS WHITE ANAPO a ADDA sú antistatické (ESD), ANAPO S1 má aj ochrannú špicu. Veľkosti od 35 do 48, značky {znacky}. K obuvi ponúkame [zdravotnícke blúzy](zdravotnicke-bluzy/) a [nohavice](zdravotnicke-nohavice/)."
+  ],
+  "faq": [
+   [
+    "Čo znamená označenie OB, O1 a S1 pri obuvi?",
+    "OB je základná pracovná obuv podľa normy EN ISO 20347. O1 má navyše uzavretú pätu, antistatickú úpravu a tlmenie nárazu v päte. S1 je bezpečnostná obuv podľa EN ISO 20345 s ochrannou špicou, ktorá vydrží náraz 200 J."
+   ]
+  ]
  }
 }

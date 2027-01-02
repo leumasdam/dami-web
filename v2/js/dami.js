@@ -116,7 +116,8 @@
   const catPath = k => k === "zdravotnictvo" ? "zdravotnictvo/" : k === "all" ? "produkty/" : (SEC_PATH[k] || k) + "/";
   /* pridá parameter pred # (funguje pre ?p= aj čisté adresy) */
   const withQ = (u, q) => { const [a, h] = u.split("#"); return a + (a.includes("?") ? "&" : "?") + q + (h !== undefined ? "#" + h : ""); };
-  const catUrlClean = k => k === "oblubene" ? "kategoria.html?c=oblubene" : /^zdrav-/.test(k) ? `zdravotnictvo/?k=${k}#vsetko` : catPath(k) + (k === "zdravotnictvo" ? "#vsetko" : D.sections[k] || k === "all" ? "" : "#produkty");
+  const ZDRAV_VYB = { "zdrav-bluzy": "zdravotnicke-bluzy/", "zdrav-nohavice": "zdravotnicke-nohavice/", "zdrav-obuv": "zdravotnicka-obuv/" }; /* vlastné stránky na ostrom webe */
+  const catUrlClean = k => k === "oblubene" ? "kategoria.html?c=oblubene" : ZDRAV_VYB[k] ? ZDRAV_VYB[k] + "#produkty" : /^zdrav-/.test(k) ? `zdravotnictvo/?k=${k}#vsetko` : catPath(k) + (k === "zdravotnictvo" ? "#vsetko" : D.sections[k] || k === "all" ? "" : "#produkty");
   const catUrl = k => CLEAN ? catUrlClean(k) : k === "zdravotnictvo" ? "zdravotnictvo.html#vsetko" : /^zdrav-/.test(k) ? `zdravotnictvo.html?k=${k}#vsetko` : `kategoria.html?c=${k}${D.sections[k] || k === "all" || k === "oblubene" ? "" : "#produkty"}`;
   /* stránka značky: na ostrom webe /znacka/<slug>/, v prototype filter vo výpise */
   const brandSlug = b => b.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

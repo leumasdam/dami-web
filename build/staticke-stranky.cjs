@@ -65,11 +65,13 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 const write = (rel, s) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 
 /* odkazy prototypu (*.html, ?c=) → čisté adresy; použije sa na HTML aj JS */
+/* podkategórie zdravotníctva majú vlastné vstupné stránky (výbery nižšie); ostatné zdrav-* ostávajú ako filter na zdravotnictvo/ */
+const ZDRAV_VYB = { "zdrav-bluzy": "zdravotnicke-bluzy", "zdrav-nohavice": "zdravotnicke-nohavice", "zdrav-obuv": "zdravotnicka-obuv" };
 function links(s) {
   return s
     .replace(/kategoria\.html\?c=all&/g, "produkty/?").replace(/kategoria\.html\?c=all\b/g, "produkty/")
     .replace(/kategoria\.html\?c=oblubene/g, "oblubene/")
-    .replace(/kategoria\.html\?c=(zdrav-[a-z0-9-]+)/g, "zdravotnictvo/?k=$1")
+    .replace(/kategoria\.html\?c=(zdrav-[a-z0-9-]+)/g, (_, k) => ZDRAV_VYB[k] ? ZDRAV_VYB[k] + "/" : "zdravotnictvo/?k=" + k)
     .replace(/kategoria\.html\?c=([a-z0-9-]+)(&?)/g, (_, k, a) => (SEC_PATH[k] || k) + "/" + (a ? "?" : ""))
     .replace(/\b(predajna|pre-firmy|vyroba|znacky|kosik|podmienky|zdravotnictvo|velkosti)\.html/g, (_, k) => STATIC[k])
     .replace(/(["'`=(])index\.html/g, "$1./")
@@ -178,7 +180,7 @@ function prodCat(p) { return p.cats.find(k => D.cats[k] && !roots.includes(k) &&
 function crumbsOf(p) {
   const sec = p.sec[0], cat = prodCat(p), c = [["Domov", ""]];
   if (sec && D.sections[sec]) c.push([D.sections[sec].name, catPath(sec)]);
-  if (cat && D.cats[cat] && !roots.includes(cat)) c.push([D.cats[cat].name, cat.startsWith("zdrav-") ? "zdravotnictvo/" : catPath(cat)]);
+  if (cat && D.cats[cat] && !roots.includes(cat)) c.push([D.cats[cat].name, cat.startsWith("zdrav-") ? (ZDRAV_VYB[cat] ? ZDRAV_VYB[cat] + "/" : "zdravotnictvo/") : catPath(cat)]);
   /* obuv so stránkou triedy (S1, S1P, S3, O1, O2): medzistupeň v omrvinkách = odkaz z každej topánky na stránku jej triedy */
   const tr = TRIEDY_STR.find(([, k, t]) => k === cat && (p.tr || []).includes(t));
   if (tr) c.push([trNazov(tr[2]), tr[0] + "/"]);
@@ -368,6 +370,12 @@ const VYBERY = [
     p => /zateplen|zimn|prešív|presiv|hybrid|softshell|fleece|podšit|kožuš/i.test(p.name + " " + (p.desc || "").slice(0, 300))],
   ["polokosele", "tricka-kosele-polokosele", "Polokošele", "– pánske, dámske, detské aj výstražné",
     p => /polokoše|polo tričko/i.test(p.name) && !/mikin/i.test(p.name)],
+  ["zdravotnicke-bluzy", "zdravotnictvo", "Zdravotnícke blúzy", "– lekárske blúzy, plášte, tuniky a tričká, dámske aj pánske",
+    p => p.cats.includes("zdrav-bluzy")],
+  ["zdravotnicke-nohavice", "zdravotnictvo", "Zdravotnícke nohavice", "– biele aj farebné, dámske aj pánske, na gumu aj 3/4",
+    p => p.cats.includes("zdrav-nohavice")],
+  ["zdravotnicka-obuv", "zdravotnictvo", "Zdravotnícka obuv", "– biele šľapky, nazúvaky, sandále aj poltopánky",
+    p => p.cats.includes("zdrav-obuv")],
   ["damske-polokosele", "tricka-kosele-polokosele", "Dámske polokošele", "– v užšom dámskom strihu, s krátkym aj dlhým rukávom",
     p => /polokoše|polo tričko/i.test(p.name) && /d[aá]msk|lady|women/i.test(p.name) && !/mikin/i.test(p.name)],
 ];
@@ -565,7 +573,11 @@ write("robots.txt", NOINDEX ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nA
 const red = JSON.parse(fs.readFileSync(path.join(__dirname, "presmerovania.json"), "utf8"));
 /* stará adresa, ktorá má znova vlastnú stránku (napr. /velkostne-tabulky/), sa nepresmeruje */
 const vlastne = new Set(Object.values(STATIC).map(o => "/" + o));
-const rules = [...red.pravidla.filter(r => !vlastne.has(r.z)).map(r => ({ source: r.z, destination: r.na, permanent: true })),
+/* ďalšie domény → hlavná damiodevy.sk (cesta ostáva, staré adresy sa potom presmerujú pravidlami nižšie);
+   dami-pracovne-odevy.sk začne fungovať, až keď jej DNS vo Webnode nasmerujeme na Vercel */
+const HLAVNA = "damiodevy.sk", DALSIE = ["www.damiodevy.sk", "odevydami.sk", "www.odevydami.sk", "usporapiestany.sk", "www.usporapiestany.sk", "dami-pracovne-odevy.sk", "www.dami-pracovne-odevy.sk"];
+const rules = [...DALSIE.map(h => ({ source: "/:path*", has: [{ type: "host", value: h }], destination: `https://${HLAVNA}/:path*`, permanent: true })),
+  ...red.pravidla.filter(r => !vlastne.has(r.z)).map(r => ({ source: r.z, destination: r.na, permanent: true })),
   ...Object.entries(STATIC).filter(([k]) => k !== "index").map(([k, v]) => ({ source: `/${k}.html`, destination: "/" + v, permanent: true })),
   { source: "/index.html", destination: "/", permanent: true },
   /* stránkovanie kategórií starého webu: /kategoria/p-xxxx/2/ */
@@ -578,7 +590,7 @@ const vercel = { trailingSlash: true, redirects: rules,
   ] };
 write("vercel.json", JSON.stringify(vercel, null, 1));
 write(".vercelignore", ".env*\n.vercel\n");
-write("_redirects", rules.filter(r => !r.source.includes("(")).map(r => `${r.source} ${r.destination} 301`).join("\n") + "\n");
+write("_redirects", rules.filter(r => !r.has && !r.source.includes("(")).map(r => `${r.source} ${r.destination} 301`).join("\n") + "\n");
 
 /* ---------- feed pre Google Nákupy (Merchant Center): každá farba × veľkosť = položka s vlastnou cenou ----------
    odkaz ?farba=<poradie>&vel=<veľkosť> na stránke rovno vyberie variant, takže cena na stránke sedí s feedom */
