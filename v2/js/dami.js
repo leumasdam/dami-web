@@ -35,6 +35,9 @@
     hours: [["Po – Pi", "9:30 – 17:00"], ["So", "9:00 – 12:00"], ["Ne", "Zatvorené"]],
     map: "https://www.google.com/maps/search/?api=1&query=Ga%C5%A1tanov%C3%A1+6396+Pie%C5%A1%C5%A5any",
   };
+  /* úpravy z adminu (build vloží window.DAMI_OBSAH): kontakty, menu, úvodná stránka */
+  const OBS = window.DAMI_OBSAH || {};
+  if (OBS.firma) { Object.assign(FIRM, OBS.firma); if (!Array.isArray(FIRM.hours) || !FIRM.hours.length) FIRM.hours = [["Po – Pi", "9:30 – 17:00"], ["So", "9:00 – 12:00"], ["Ne", "Zatvorené"]]; }
 
   /* ---------- recenzie: skutočné hodnotenie z Google (stav 20. 11. 2026, aktualizovať ručne) ---------- */
   const REVIEWS = {
@@ -170,7 +173,7 @@
     pracovne: "../assets/img/pracovne-odevy-sm.webp", obuv: "../assets/img/obuv-bezpecnostna-sm.webp",
     doplnky: "../assets/gen/cat-ochranne.webp",
   };
-  const NAV = [
+  const NAV_KOD = [
     { k: "gastro", label: "Gastro", href: catUrl("gastro") },
     { k: "zdravotnictvo", label: "Zdravotníctvo", href: "zdravotnictvo.html" },
     { k: "pracovne", label: "Pracovné odevy", href: catUrl("pracovne") },
@@ -179,6 +182,11 @@
     { k: "firmy", label: "Pre firmy", href: "pre-firmy.html" },
     { k: "predajna", label: "Predajňa", href: "predajna.html" },
   ];
+  /* menu z adminu: položka s kľúčom sekcie (gastro, pracovne…) dostane rozbaľovacie menu, inak je to obyčajný odkaz */
+  const NAV = OBS.menu && Array.isArray(OBS.menu.polozky) && OBS.menu.polozky.length
+    ? OBS.menu.polozky.filter(n => !n.skryt && n.label).map(n => ({ k: n.k || "", label: esc(n.label), red: !!n.red,
+        href: n.href || (n.k === "zdravotnictvo" ? "zdravotnictvo.html" : D.sections[n.k] ? catUrl(n.k) : "#"), noChev: n.mega === false }))
+    : NAV_KOD;
   const LOGO = (cls = "") => `<span class="logo-mk"><img src="img/hand-white.svg" alt="" width="458" height="600"></span><span class="logo-t ${cls}"><b>DAMI</b><small>PRACOVNÉ ODEVY</small></span>`;
   function mega(k) {
     const s = D.sections[k]; if (!s) return "";
@@ -243,12 +251,27 @@
   }
 
   /* otvorené / zatvorené podľa skutočných hodín: Po–Pi 9:30–17:00, So 9:00–12:00 */
+  /* otvorené / zatvorené podľa FIRM.hours (dá sa meniť v admine): riadky „Po – Pi“ / „So“ / „Ne“ alebo dátum „24. 12.“ (sviatok má prednosť) */
+  const DNI = [["ne", 0], ["po", 1], ["ut", 2], ["út", 2], ["st", 3], ["št", 4], ["pi", 5], ["pia", 5], ["so", 6]];
+  const dIdx = t => { t = t.trim().toLowerCase(); const m = DNI.filter(([k]) => t.startsWith(k)).sort((a, b) => b[0].length - a[0].length)[0]; return m ? m[1] : -1; };
+  const hm = t => { const m = String(t).match(/(\d{1,2})[:.](\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+  const fmtM = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  function slotOf(d) {
+    const rows = FIRM.hours || [], day = d.getDay(), dm = `${d.getDate()}.${d.getMonth() + 1}.`;
+    const pick = r => { const t = String(r[1] || ""); const ts = t.split(/[–-]/).map(hm); return /zatvor/i.test(t) || ts.length < 2 || ts[0] == null || ts[1] == null ? null : [ts[0], ts[1]]; };
+    for (const r of rows) if (String(r[0]).replace(/\s/g, "") === dm) return pick(r);
+    for (const r of rows) { const parts = String(r[0]).split(","); for (const p of parts) { const [a, b] = p.split(/[–-]/).map(dIdx);
+      if (a < 0) continue; const hit = b == null || b < 0 ? a === day : a <= b ? day >= a && day <= b : day >= a || day <= b; if (hit) return pick(r); } }
+    return null;
+  }
+  const KEDY = ["v nedeľu", "v pondelok", "v utorok", "v stredu", "vo štvrtok", "v piatok", "v sobotu"];
   function openNow(d = new Date()) {
-    const day = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
-    const slot = day >= 1 && day <= 5 ? [570, 1020] : day === 6 ? [540, 720] : null;
-    if (slot && m >= slot[0] && m < slot[1]) return { open: true, text: `Teraz otvorené · do ${slot[1] === 1020 ? "17:00" : "12:00"}` };
-    const next = (day >= 1 && day <= 4 && m >= 1020) || (day === 0) ? "zajtra o 9:30" : day === 5 && m >= 1020 ? "v sobotu o 9:00" : day === 6 && m >= 720 ? "v pondelok o 9:30" : m < (day === 6 ? 540 : 570) ? `dnes o ${day === 6 ? "9:00" : "9:30"}` : "v pondelok o 9:30";
-    return { open: false, text: `Teraz zatvorené · otvárame ${next}` };
+    const m = d.getHours() * 60 + d.getMinutes(), slot = slotOf(d);
+    if (slot && m >= slot[0] && m < slot[1]) return { open: true, text: `Teraz otvorené · do ${fmtM(slot[1])}` };
+    if (slot && m < slot[0]) return { open: false, text: `Teraz zatvorené · otvárame dnes o ${fmtM(slot[0])}` };
+    for (let i = 1; i <= 14; i++) { const n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i), s2 = slotOf(n);
+      if (s2) return { open: false, text: `Teraz zatvorené · otvárame ${i === 1 ? "zajtra" : KEDY[n.getDay()]} o ${fmtM(s2[0])}` }; }
+    return { open: false, text: "Teraz zatvorené" };
   }
 
   /* ---------- hero B (Split) a C (Produkt) podľa makiet v hero-mock/ – spoločné pre kategórie a podstránky ---------- */

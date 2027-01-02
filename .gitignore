@@ -22,3 +22,8 @@ v2/src/
 
 # ostrý web generovaný z v2 (node build/staticke-stranky.cjs)
 dist/
+
+# úpravy z adminu sťahuje build/admin-obsah.cjs pri každom zostavení
+data/obsah.json
+assets/u/
+build/.ean.json

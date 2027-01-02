@@ -27,6 +27,10 @@ D.products.forEach(p => { const a = JSON.stringify(p.img); p.img = jpg2webp(p.im
 console.log("fotky produktov ako webp: " + webpP);
 /* vlastné texty k najhľadanejším produktom: titulok, popis pre Google, úvodný odsek, súvisiace produkty */
 const TEXTY_P = JSON.parse(fs.readFileSync(path.join(__dirname, "texty-produktov.json"), "utf8"));
+/* admin (web_obsah produkt.seo) má prednosť pred súborom; prázdne pole v admine = ostáva text zo súboru */
+const TEXTY_P_SUBOR = JSON.parse(JSON.stringify(TEXTY_P));
+const OB = D.OBSAH || {}, plne = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => Array.isArray(v) ? v.length : v != null && String(v).trim() !== ""));
+for (const [id, o] of Object.entries(OB.produkt || {})) if (o.seo && P[id]) TEXTY_P[id] = { ...(TEXTY_P[id] || {}), ...plne(o.seo) };
 for (const [id, t] of Object.entries(TEXTY_P)) { const p = P[id]; if (!p) { if (id[0] !== "_") console.warn("texty-produktov: neznámy produkt " + id); continue; }
   if (t.uvod) p.lead = t.uvod; if (t.suvisiace) p.rel = t.suvisiace.filter(r => P[r]); }
 /* trieda ochrany obuvi (EN ISO 20345 bezpečnostná S…, EN ISO 20347 pracovná O…) z názvu, inak z popisu dodávateľa
@@ -125,11 +129,14 @@ const KAT_V = require("crypto").createHash("md5").update(katalogJs).digest("hex"
 /* v šablónach nahradí všetky skripty katalógu jedným */
 const oneCatalog = s => s.replace(/<script src="data\/(catalog[a-z-]*|feed-loader|nazvy)\.js[^"]*"><\/script>\r?\n?/g, (m, n) => n === "catalog" ? `<script src="data/katalog.js?v=${KAT_V}"></script>\n` : "");
 
+/* úvodná stránka, menu a kontakty z adminu → window.DAMI_OBSAH (index.html, dami.js); bez nich platia hodnoty v kóde */
+const OBSAH_JS = (() => { const u = (OB.uvod || {}).hlavna, m = (OB.menu || {}).hlavne, f = (OB.firma || {}).kontakt;
+  const o = { ...(u ? { uvod: u } : {}), ...(m ? { menu: m } : {}), ...(f ? { firma: plne(f) } : {}) }; return Object.keys(o).length ? o : null; })();
 /* hlavička stránky: titulok, popis, base, kanonická adresa, robots, OG, prepínače pre JS */
 function page(name, { title, desc, url, robots = "index,follow", flags = {}, head = "", body = null, og = {} }) {
   let s = oneCatalog(tpl[name]);
   const rb = NOINDEX ? "noindex,nofollow" : robots;
-  const js = Object.entries({ DAMI_LIVE: 1, DAMI_PAGE: name, ...(API ? { DAMI_API: API } : {}), ...(PACKETA ? { DAMI_PACKETA_KEY: PACKETA } : {}), ...(KARTA ? { DAMI_KARTA: 1 } : {}), ...flags }).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join("");
+  const js = Object.entries({ DAMI_LIVE: 1, DAMI_PAGE: name, ...(API ? { DAMI_API: API } : {}), ...(PACKETA ? { DAMI_PACKETA_KEY: PACKETA } : {}), ...(KARTA ? { DAMI_KARTA: 1 } : {}), ...(OBSAH_JS ? { DAMI_OBSAH: OBSAH_JS } : {}), ...flags }).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join("");
   const meta = [
     `<base href="/">`, `<link rel="icon" href="/img/hand-red.svg" type="image/svg+xml">`,
     `<script>${js}</script>`,
@@ -175,7 +182,7 @@ const SELLER = { "@type": "Organization", name: "DAMI pracovné odevy", url: abs
 
 function bullets(p) {
   let t = [];
-  t = citajDetail(p)?.t || [];
+  t = p.popisAdmin ? [] : citajDetail(p)?.t || [];
   if (!t.length) t = p.desc.flatMap(d => d.split(/\n+/)).map(l => l.replace(/^[\s\-–•·*]+/, "").replace(/\s+/g, " ").trim())
     .filter(l => l.length > 2 && !/^(dokumenty|vlastnosti|popis|parametre|detaily|materiál)/i.test(l) && l.toLowerCase() !== p.name.toLowerCase());
   return t;
@@ -245,7 +252,7 @@ function autoTitleU(p) {
 const x = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const gid = s => s.length <= 50 ? s : s.slice(0, 41) + "-" + require("crypto").createHash("md5").update(s).digest("hex").slice(0, 8);
 /* EAN (gtin) zo surových feedov dodávateľov: python tools/ean_mapa.py → tools/raw/google/ean.json (súkromné, mimo repa) */
-const EAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "tools/raw/google/ean.json"), "utf8")); } catch { console.warn("feed: chýba tools/raw/google/ean.json (python tools/ean_mapa.py), feed bude bez EAN"); return {}; } })();
+const EAN = (() => { try { const f = path.join(ROOT, "tools/raw/google/ean.json"); return JSON.parse(fs.readFileSync(fs.existsSync(f) ? f : path.join(__dirname, ".ean.json"), "utf8")); } catch { console.warn("feed: chýba tools/raw/google/ean.json (python tools/ean_mapa.py), feed bude bez EAN"); return {}; } })();
 const eanPlatny = e => { if (!/^(\d{8}|\d{12,14})$/.test(e || "")) return false; const d = [...e].map(Number).reverse(); /* kontrolná číslica GS1 */
   return (10 - d.slice(1).reduce((a, v, i) => a + v * (i % 2 ? 1 : 3), 0) % 10) % 10 === d[0]; };
 const eanOf = (p, c, sz) => { const e = eanRaw(p, c, sz); return eanPlatny(e) ? e : undefined; };
@@ -342,6 +349,10 @@ ${p.rel?.length ? `<p>Súvisiace: ${p.rel.map(r => `<a href="${prodPath(r)}">${e
 /* ---------- kategórie ---------- */
 /* názvy sekcií podľa toho, ako ich ľudia hľadajú (zhodné s nadpisom na stránke) */
 const TEXTY = JSON.parse(fs.readFileSync(path.join(__dirname, "texty-kategorii.json"), "utf8"));
+const TEXTY_SUBOR = JSON.parse(JSON.stringify(TEXTY));
+/* SEO texty stránok z adminu (web_obsah stranka, kľúč = adresa bez lomiek, „domov“ = hlavná stránka) */
+for (const [k, o] of Object.entries(OB.stranka || {})) { if (k === "domov" || Object.values(STATIC).includes(k + "/")) continue;
+  const t = { ...(TEXTY[k] || {}), ...plne(o) }; if (t.title && t.desc) TEXTY[k] = { h2: "", text: [], ...t }; }
 const SEC_NAME = { gastro: "Gastro a kuchárske oblečenie", pracovne: "Pracovné odevy", obuv: "Pracovná a bezpečnostná obuv", doplnky: "Doplnky a ochranné pomôcky" };
 function catList(key) {
   if (D.sections[key]) return D.products.filter(p => inSec(p, key));
@@ -440,7 +451,7 @@ function catPage(key, out, { name, robots, trieda, velke, vyber } = {}) {
     head: heroPreload(key, sec, filt ? p => (!trieda || trMa(p, trieda)) && (!velke || p.sizes.some(VELKA)) && (!vyber || vyber.pred(p)) : null) + SSR_CSS + ld(crumbsLd(cr)) + (key === "all" && !vyber ? "" : ld(itemLd)),
     body: s => s.replace('<section class="wrap khd" data-hero></section>', `<section class="wrap khd" data-hero>${hero}</section>`)
       .replace('<div class="pgrid kgrid" data-grid></div>', `<div class="pgrid kgrid" data-grid>${grid}</div>`)
-      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${mdLink(esc(fill(p)))}</p>`).join("")}${T.tab ? `<table class="ktab"><thead><tr>${T.tab.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.tab.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>${T.tab.pozn ? `<p class="ktab__n">${mdLink(esc(T.tab.pozn))}</p>` : ""}` : ""}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}${faqHtml(T, fill)}</section>$1` : "$1"),
+      .replace(/(\s*<div class="wrap"><a class="kstrip")/, T && T.text && T.text.length ? `\n  <section class="wrap ktext"><h2>${esc(T.h2)}</h2>${T.text.map(p => `<p>${mdLink(esc(fill(p)))}</p>`).join("")}${T.tab ? `<table class="ktab"><thead><tr>${T.tab.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.tab.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>${T.tab.pozn ? `<p class="ktab__n">${mdLink(esc(T.tab.pozn))}</p>` : ""}` : ""}${trOdkazy(key, trieda)}${velkeOdkaz(key, filt)}${faqHtml(T, fill)}</section>$1` : "$1"),
   });
 }
 
@@ -456,13 +467,31 @@ for (const [f, code] of Object.entries(extracted)) write(f, code);
 for (const f of fs.readdirSync(path.join(OUT, "js")).filter(f => f.endsWith(".js"))) {
   const p = path.join(OUT, "js", f); fs.writeFileSync(p, links(up(fs.readFileSync(p, "utf8"))));
 }
-for (const d of ["css", "img", "gen", "p", "social"]) if (fs.existsSync(path.join(ROOT, "assets", d))) copy("assets/" + d, "assets/" + d);
+for (const d of ["css", "img", "gen", "p", "social", "u"]) if (fs.existsSync(path.join(ROOT, "assets", d))) copy("assets/" + d, "assets/" + d);
 copy("data", "data", src => !/\.(py|md|csv|txt)$/i.test(src) && !/[\\/](catalog[a-z-]*|feed-loader|nazvy)\.js$/.test(src) && !/[\\/]catalog(\.backup)?\.json$/.test(src));
 write("data/katalog.js", katalogJs);
 { let n = 0; for (const p of D.products) { if (!p.detail) continue; const f = path.join(OUT, p.detail.replace(/^\.\.\//, "")); if (!fs.existsSync(f)) continue;
     const d = JSON.parse(fs.readFileSync(f, "utf8")), t = prelozT(d.t); if (t.some((x, i) => x !== d.t[i])) { d.t = t; fs.writeFileSync(f, JSON.stringify(d)); n++; } }
   console.log("preložené popisy Červy:", n); }
 for (const [id, x] of Object.entries(extras)) write(`data/p/${id}.json`, JSON.stringify(x));
+/* cenník pre server objednávok (dami-shop) – už s akciami z adminu, aby košík účtoval to isté, čo ukazuje web
+   (rovnaký tvar ako tools/katalog_dump.cjs ceny) */
+{ const items = {};
+  for (const p of D.products) { const it = { n: p.name, b: p.brand || "", p: p.price || 0, s: p.sizes || [], img: p.img[0] || "" };
+    if (p.colors && p.colors[0] && p.colors[0].vr) it.c = Object.fromEntries(p.colors.map(c => [c.n || "", c.vr])); else it.f = (p.colors || []).map(c => c.n).filter(Boolean);
+    items[p.id] = it; }
+  const alias = {}; for (const [a, b] of Object.entries(D.alias || {})) if (!items[a] && items[b]) alias[a] = b;
+  write("data/ceny.json", JSON.stringify({ gen: new Date().toISOString(), items, alias })); }
+/* pre admin: hodnoty z feedov pred úpravami, zoznam kategórií a čo je práve zverejnené */
+write("data/admin/zaklad.json", JSON.stringify({ gen: new Date().toISOString(), p: D.ZAKLAD,
+  ...D.ZAKLAD_KAT }));
+write("data/admin/popisy.json", JSON.stringify(D.ZAKLAD_POPIS));
+/* pôvodné SEO texty zo súborov (build/texty-*.json, <title> šablón) – admin ich ukáže, kým ich Danco neprepíše */
+write("data/admin/texty.json", JSON.stringify({ produkty: Object.fromEntries(Object.entries(TEXTY_P_SUBOR).filter(([k]) => k[0] !== "_")),
+  kategorie: Object.fromEntries(Object.entries(TEXTY_SUBOR).filter(([k]) => k[0] !== "_")),
+  stranky: Object.fromEntries(Object.entries(STATIC).filter(([n]) => tpl[n]).map(([n, o]) => [n === "index" ? "domov" : o.replace(/\/$/, ""), {
+    nazov: n, title: ((tpl[n].match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&"), desc: ((tpl[n].match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"') }])) }));
+write("data/obsah-verzia.json", JSON.stringify({ gen: new Date().toISOString(), verzia: OB.verzia || null, ...(D.OBSAH_STAT || {}) }));
 
 const sitemap = [];
 const add = (u, pr, imgs) => sitemap.push([u, pr, imgs]);
@@ -470,8 +499,9 @@ const add = (u, pr, imgs) => sitemap.push([u, pr, imgs]);
 /* statické stránky */
 for (const [name, out] of Object.entries(STATIC)) {
   const s0 = tpl[name]; if (!s0) continue;
-  const title = (s0.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "DAMI pracovné odevy";
-  const desc = (s0.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+  const SO = (OB.stranka || {})[name === "index" ? "domov" : out.replace(/\/$/, "")] || {};
+  const title = SO.title ? esc(SO.title) : (s0.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "DAMI pracovné odevy";
+  const desc = SO.desc ? esc(SO.desc) : (s0.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   const noidx = /<meta name="robots" content="noindex/.test(s0) || name === "kosik";
   let html = page(name, { title: title.replace(/&amp;/g, "&"), desc: desc.replace(/&amp;/g, "&").replace(/&quot;/g, '"'), url: out, robots: noidx ? "noindex,follow" : "index,follow" });
   /* predajňa: do schémy obchodu doplniť adresu stránky a fotku (s doménou ostrého webu) */
@@ -584,6 +614,10 @@ const rules = [...DALSIE.map(h => ({ source: "/:path*", has: [{ type: "host", va
   ...red.pravidla.filter(r => !vlastne.has(r.z)).map(r => ({ source: r.z, destination: r.na, permanent: true })),
   ...Object.entries(STATIC).filter(([k]) => k !== "index").map(([k, v]) => ({ source: `/${k}.html`, destination: "/" + v, permanent: true })),
   { source: "/index.html", destination: "/", permanent: true },
+  /* admin obchodu beží na dami-shop (admin.damiodevy.sk) */
+  { source: "/admin", destination: "https://admin.damiodevy.sk/admin", permanent: false },
+  { source: "/admin/", destination: "https://admin.damiodevy.sk/admin", permanent: false },
+  { source: "/admin/:path*", destination: "https://admin.damiodevy.sk/admin/:path*", permanent: false },
   /* stránkovanie kategórií starého webu: /kategoria/p-xxxx/2/ */
   { source: "/:kat/(p-[^/]+)/(.*)", destination: "/:kat/", permanent: true }];
 const vercel = { trailingSlash: true, redirects: rules,
@@ -593,6 +627,11 @@ const vercel = { trailingSlash: true, redirects: rules,
     ...(NOINDEX ? [{ source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
   ] };
 write("vercel.json", JSON.stringify(vercel, null, 1));
+/* Vercel s napojeným GitHubom (projekt dami-eshop-nahlad) zostavuje web sám pri každom pushi a po „Zverejniť“ v admine.
+   Konfiguráciu číta z koreňa repa pred zostavením → rovnaké presmerovania zapíšeme aj tam (súbor je v gite, po zmene pravidiel commitnúť). */
+if (!process.env.VERCEL && OUT === path.join(ROOT, "dist") && !LIMIT)
+  fs.writeFileSync(path.join(ROOT, "vercel.json"), JSON.stringify({ $schema: "https://openapi.vercel.sh/vercel.json",
+    buildCommand: "node build/admin-obsah.cjs && node build/staticke-stranky.cjs" + (NOINDEX ? " --noindex" : ""), outputDirectory: "dist", installCommand: "", framework: null, ...vercel }, null, 1) + "\n");
 write(".vercelignore", ".env*\n.vercel\n");
 write("_redirects", rules.filter(r => !r.has && !r.source.includes("(")).map(r => `${r.source} ${r.destination} 301`).join("\n") + "\n");
 

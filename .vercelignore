@@ -1,0 +1,6 @@
+/.env*
+/tools
+/dist
+/social
+/alternativy
+/v2/src

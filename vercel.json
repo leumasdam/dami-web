@@ -1,0 +1,1501 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "buildCommand": "node build/admin-obsah.cjs && node build/staticke-stranky.cjs --noindex",
+ "outputDirectory": "dist",
+ "installCommand": "",
+ "framework": null,
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.damiodevy.sk"
+    }
+   ],
+   "destination": "https://damiodevy.sk/:path*",
+   "permanent": true
+  },
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "odevydami.sk"
+    }
+   ],
+   "destination": "https://damiodevy.sk/:path*",
+   "permanent": true
+  },
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.odevydami.sk"
+    }
+   ],
+   "destination": "https://damiodevy.sk/:path*",
+   "permanent": true
+  },
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "usporapiestany.sk"
+    }
+   ],
+   "destination": "https://damiodevy.sk/:path*",
+   "permanent": true
+  },
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.usporapiestany.sk"
+    }
+   ],
+   "destination": "https://damiodevy.sk/:path*",
+   "permanent": true
+  },
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "dami-pracovne-odevy.sk"
+    }
+   ],
+   "destination": "https://damiodevy.sk/:path*",
+   "permanent": true
+  },
+  {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.dami-pracovne-odevy.sk"
+    }
+   ],
+   "destination": "https://damiodevy.sk/:path*",
+   "permanent": true
+  },
+  {
+   "source": "/bundy/p-0mzeymzy/1/",
+   "destination": "/bundy/",
+   "permanent": true
+  },
+  {
+   "source": "/cart/",
+   "destination": "/kosik/",
+   "permanent": true
+  },
+  {
+   "source": "/gastro-odevy/",
+   "destination": "/kucharske-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/gastro-odevy/p-eynta5nq/2/",
+   "destination": "/kucharske-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/gastro-odevy/p-eynta5nq/3/",
+   "destination": "/kucharske-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/kontakt/",
+   "destination": "/predajna/",
+   "permanent": true
+  },
+  {
+   "source": "/kopia-reklamacia-tovaru-1/",
+   "destination": "/obchodne-podmienky/#vratenie",
+   "permanent": true
+  },
+  {
+   "source": "/kucharska-obuv/p-5ode1oty/1/",
+   "destination": "/kucharska-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/kucharska-obuv/p-5ode1oty/2/",
+   "destination": "/kucharska-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/kucharska-obuv/p-5ode1oty/3/",
+   "destination": "/kucharska-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/kucharska-obuv/p-5ode1oty/4/",
+   "destination": "/kucharska-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/kucharske-odevy/p-1mdgxote/1/",
+   "destination": "/biele-nohavice/",
+   "permanent": true
+  },
+  {
+   "source": "/kucharske-odevy/p-1mdgxote/2/",
+   "destination": "/kucharske-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/nohavice/p-5mzcymzk/1/",
+   "destination": "/nohavice/",
+   "permanent": true
+  },
+  {
+   "source": "/o1-o2-bez-ocelovej-spice/p-4mjq3mji/1/",
+   "destination": "/o1-o2-bez-ocelovej-spice/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a2115-s1-s-ocelovou-spicou/",
+   "destination": "/p/vm-2115-s1esd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a2125-s1-s-ocelovou-spicou/",
+   "destination": "/p/vm-2125-s1esd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a2135-01/",
+   "destination": "/pracovne-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a2660-s1/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a2665-s1/",
+   "destination": "/p/vm-2665-s1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a2990-o1/",
+   "destination": "/p/vm-2990-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a3175-01/",
+   "destination": "/pracovne-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a5070-s3-s-ocelovou-spicou/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/a922-2460-o1/",
+   "destination": "/o1-o2-bez-ocelovej-spice/",
+   "permanent": true
+  },
+  {
+   "source": "/p/alzette/",
+   "destination": "/p/cerva-03140053/",
+   "permanent": true
+  },
+  {
+   "source": "/p/amske-slapky-rea-white-mix/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/amsterdam-2865-o1/",
+   "destination": "/p/vm-2865-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/apatit-winter-02-zimna-obuv/",
+   "destination": "/p/canis-2310-003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/aragon-920-6060-o1-fo/",
+   "destination": "/o1-o2-bez-ocelovej-spice/",
+   "permanent": true
+  },
+  {
+   "source": "/p/aral-927-4660-o2-fo/",
+   "destination": "/o1-o2-bez-ocelovej-spice/",
+   "permanent": true
+  },
+  {
+   "source": "/p/ardesio-731-616560-o1-fo-esd/",
+   "destination": "/o1-o2-bez-ocelovej-spice/",
+   "permanent": true
+  },
+  {
+   "source": "/p/arius-926-6160-o2-fo/",
+   "destination": "/o1-o2-bez-ocelovej-spice/",
+   "permanent": true
+  },
+  {
+   "source": "/p/balance/",
+   "destination": "/p/malfini-610/",
+   "permanent": true
+  },
+  {
+   "source": "/p/barcelona-2175-s1esd/",
+   "destination": "/p/vm-2175-s1esd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/batz-bori-damske-papuce-v-zlatej-mix-farbe/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/be-01-003/",
+   "destination": "/p/cerva-03020167/",
+   "permanent": true
+  },
+  {
+   "source": "/p/be-01-004-nohavice-na-traky/",
+   "destination": "/p/cerva-03020168/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bern-2885-sn-s1-esd/",
+   "destination": "/p/vm-2885-s1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-araukan-9403-6060-s3l/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-ardara-332-611460-s1-pl-esd/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-ardeus-350-611460-s3l-esd/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-aryel-320-air-619060-s1-pl-esd/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-aryel-320-air-671460-s1-pl/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-aryel-320-air-673560-s1-pl/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-aryk-322-671460-s1-pl/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-aryon-340-618080-s3l-ci-esd/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-aryon-340-673560-s3l/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-dortmund-2540-s7lesd/",
+   "destination": "/p/vm-2540-s7lesd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-hannover-2720-s3/",
+   "destination": "/p/vm-2720-s3/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-obuv-maskat-5440-s1p/",
+   "destination": "/p/vm-5440-s1p/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-poltopanka-bergamo-3165-s1p/",
+   "destination": "/p/vm-3165-s1p/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-poltopanka-braga-2685-s3l/",
+   "destination": "/p/vm-2685-s3l/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-poltopanka-brisbane-4215-s1/",
+   "destination": "/p/vm-4215-s1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-poltopanka-evo-icon-s3s/",
+   "destination": "/p/canis-2128-187/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-poltopanka-georgia-4735-s1p/",
+   "destination": "/p/vm-4735-s1p/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-poltopanka-ibiza-3155-s1/",
+   "destination": "/p/vm-3155-s1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostna-poltopanka-malaga-3125-s1/",
+   "destination": "/p/vm-3125-s1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostny-sandal-cxs-stone-nefrit-s1/",
+   "destination": "/p/canis-2135-004/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bezpecnostny-sandal-otvorena-poltopanka-olib-s1ps-esd/",
+   "destination": "/p/canis-2126-049-808/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bilbao-2165-s1esd/",
+   "destination": "/p/vm-2165-s1esd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/black-knight-honey-ankle-winter/",
+   "destination": "/p/canis-2112-001-612/",
+   "permanent": true
+  },
+  {
+   "source": "/p/brusel-2880-o1-winter/",
+   "destination": "/p/vm-2880-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/brusel-2880-o1/",
+   "destination": "/p/vm-2880-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bunda-cxs-4envi-portland/",
+   "destination": "/p/canis-1210-126/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bunda-cxs-benson-vystrazna-softshell/",
+   "destination": "/p/canis-1117-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bunda-cxs-irvine-pro-panska-zimna/",
+   "destination": "/p/canis-1210-131/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bunda-gaula/",
+   "destination": "/p/canis-1230-072/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bunda-koros/",
+   "destination": "/p/canis-1010-016/",
+   "permanent": true
+  },
+  {
+   "source": "/p/bunda-mikina-cxs-4envi-hampton-panska/",
+   "destination": "/p/canis-1290-189/",
+   "permanent": true
+  },
+  {
+   "source": "/p/cape-mikina-cez-hlavu-damska/",
+   "destination": "/p/malfini-414/",
+   "permanent": true
+  },
+  {
+   "source": "/p/carl-bunda/",
+   "destination": "/p/cerva-03010263/",
+   "permanent": true
+  },
+  {
+   "source": "/p/casual-sotshell-bunda-550/",
+   "destination": "/p/malfini-550/",
+   "permanent": true
+  },
+  {
+   "source": "/p/chic-bluzka-214/",
+   "destination": "/p/malfini-214/",
+   "permanent": true
+  },
+  {
+   "source": "/p/ciapka-latino-324/",
+   "destination": "/p/malfini-324/",
+   "permanent": true
+  },
+  {
+   "source": "/p/ciapka-tahr/",
+   "destination": "/p/cerva-03140022/",
+   "permanent": true
+  },
+  {
+   "source": "/p/comfort/",
+   "destination": "/p/malfini-607/",
+   "permanent": true
+  },
+  {
+   "source": "/p/crambe-t-shirt/",
+   "destination": "/p/canis-1610-403/",
+   "permanent": true
+  },
+  {
+   "source": "/p/cremorne-pracovne-nohavice/",
+   "destination": "/p/cerva-03020402/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-nohavice-s-elastanom-iris/",
+   "destination": "/p/canis-1150-090/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-papuce-elena-black/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-saty-freedom-178/",
+   "destination": "/p/malfini-178/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-slapky-evelin-mix-gray/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-slapky-fc02t-white/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-slapky-fc04-white/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-slapky-fc06-white/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-slapky-fc10-white/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-slapky-nlk-white-rainbow/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-slapky-olga-white/",
+   "destination": "/znacka/batz/",
+   "permanent": true
+  },
+  {
+   "source": "/p/damske-tricko-classic-new/",
+   "destination": "/p/malfini-133/",
+   "permanent": true
+  },
+  {
+   "source": "/p/daniel-tricko-s-kratkym-rukavom-3xl/",
+   "destination": "/p/canis-1610-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/daniel-tricko-s-kratkym-rukavom-4xl-5xl/",
+   "destination": "/p/canis-1610-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/daniel-tricko-s-kratkym-rukavom-6xl-7xl/",
+   "destination": "/p/canis-1610-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/dany-zimna-satka-na-krk/",
+   "destination": "/p/canis-1820-133/",
+   "permanent": true
+  },
+  {
+   "source": "/p/davida-vesta/",
+   "destination": "/p/canis-1310-003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/desman-na-traky/",
+   "destination": "/p/cerva-03020024/",
+   "permanent": true
+  },
+  {
+   "source": "/p/digby-prechodna-softshellova-bunda-damska/",
+   "destination": "/p/canis-1230-025/",
+   "permanent": true
+  },
+  {
+   "source": "/p/dixon-kratasy-cierne-biely-maskac/",
+   "destination": "/p/canis-1450-032/",
+   "permanent": true
+  },
+  {
+   "source": "/p/dixon-kratasy-cierne/",
+   "destination": "/p/canis-1450-032/",
+   "permanent": true
+  },
+  {
+   "source": "/p/dixon-kratasy-tmavy-maskac/",
+   "destination": "/p/canis-1450-032/",
+   "permanent": true
+  },
+  {
+   "source": "/p/eider-kombinovane-rukavice/",
+   "destination": "/p/cerva-01010016/",
+   "permanent": true
+  },
+  {
+   "source": "/p/ella-damske-tricko-do-vecka-s-elastanom/",
+   "destination": "/p/canis-1610-178/",
+   "permanent": true
+  },
+  {
+   "source": "/p/emerton-nohavice/",
+   "destination": "/p/cerva-03020036/",
+   "permanent": true
+  },
+  {
+   "source": "/p/emerton-vesta/",
+   "destination": "/p/cerva-03030003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/exeter-reflexne-tricko/",
+   "destination": "/p/canis-1113-020/",
+   "permanent": true
+  },
+  {
+   "source": "/p/farum/",
+   "destination": "/pracovne-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/p/fern/",
+   "destination": "/p/canis-1150-018/",
+   "permanent": true
+  },
+  {
+   "source": "/p/flash-damska-kosela/",
+   "destination": "/p/malfini-261/",
+   "permanent": true
+  },
+  {
+   "source": "/p/fleecova-bunda-narellan/",
+   "destination": "/p/canis-1010-001-708/",
+   "permanent": true
+  },
+  {
+   "source": "/p/frosty-tenka-fleece-mikina-damska/",
+   "destination": "/p/malfini-528/",
+   "permanent": true
+  },
+  {
+   "source": "/p/funkcne-spodky-cooldry/",
+   "destination": "/p/canis-1740-018/",
+   "permanent": true
+  },
+  {
+   "source": "/p/funkcne-tricko-cooldry/",
+   "destination": "/p/canis-1720-018/",
+   "permanent": true
+  },
+  {
+   "source": "/p/grinder-s3/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/gumaky-cierne-5110/",
+   "destination": "/p/vm-1004-o4/",
+   "permanent": true
+  },
+  {
+   "source": "/p/gustav-gumenna-zastera/",
+   "destination": "/p/canis-1170-005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/irvine-zimna-bunda-damska/",
+   "destination": "/p/canis-1210-098/",
+   "permanent": true
+  },
+  {
+   "source": "/p/irvine-zimna-bunda-panska/",
+   "destination": "/p/canis-1210-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/istanbul-3380-o1-s-nadmernymi-velkostami/",
+   "destination": "/p/vm-3995-ob/",
+   "permanent": true
+  },
+  {
+   "source": "/p/jacket-hi-q-uni-506/",
+   "destination": "/p/malfini-410/",
+   "permanent": true
+  },
+  {
+   "source": "/p/jonah-kosela-flanelova/",
+   "destination": "/p/sup-ardon-flanelova-kosela-ardon-jonah/",
+   "permanent": true
+  },
+  {
+   "source": "/p/kalhoty-do-pasu-cxs-sirius-nikolas-zimni-panske-sedo-zelene/",
+   "destination": "/p/canis-1020-014-708/",
+   "permanent": true
+  },
+  {
+   "source": "/p/keilor-fp-stretch-sortky-olivova/",
+   "destination": "/p/cerva-03570005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/kratasy-cxs-sirius-brighton/",
+   "destination": "/p/canis-1060-001-802/",
+   "permanent": true
+  },
+  {
+   "source": "/p/kratasy-jeans-muret/",
+   "destination": "/p/canis-1450-040/",
+   "permanent": true
+  },
+  {
+   "source": "/p/kucharska-capica-nela/",
+   "destination": "/p/canis-1150-026/",
+   "permanent": true
+  },
+  {
+   "source": "/p/kucharske-nohavice-pepito/",
+   "destination": "/p/kucharske-nohavice-pruzok/",
+   "permanent": true
+  },
+  {
+   "source": "/p/laval-prechodna-softshellova-bunda-panska/",
+   "destination": "/p/canis-1230-026/",
+   "permanent": true
+  },
+  {
+   "source": "/p/leisure/",
+   "destination": "/p/malfini-603/",
+   "permanent": true
+  },
+  {
+   "source": "/p/luton-vystrazna-bunda-zimna/",
+   "destination": "/p/canis-1110-051/",
+   "permanent": true
+  },
+  {
+   "source": "/p/markus-tielko-panske/",
+   "destination": "/p/canis-1690-051/",
+   "permanent": true
+  },
+  {
+   "source": "/p/maskacove-nohavice-do-pasa-crambe/",
+   "destination": "/p/cerva-03020252/",
+   "permanent": true
+  },
+  {
+   "source": "/p/memphis-2115-o1-esd/",
+   "destination": "/p/vm-2115-s1esd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/miami-5125-s3/",
+   "destination": "/p/vm-5125-s3/",
+   "permanent": true
+  },
+  {
+   "source": "/p/michigan-2145-s1p-esd/",
+   "destination": "/p/vm-2145-s1plesd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/mikina-advanture-panska-407/",
+   "destination": "/p/malfini-407/",
+   "permanent": true
+  },
+  {
+   "source": "/p/mikina-fleece/",
+   "destination": "/p/malfini-501/",
+   "permanent": true
+  },
+  {
+   "source": "/p/mikina-tours/",
+   "destination": "/p/malfini-504/",
+   "permanent": true
+  },
+  {
+   "source": "/p/misa-nazuvak/",
+   "destination": "/p/canis-2530-005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/molat-s1p-priedusna-poltopanka/",
+   "destination": "/p/canis-2126-049-806/",
+   "permanent": true
+  },
+  {
+   "source": "/p/moris-tenke-teplakove-kratasy/",
+   "destination": "/p/canis-1450-049/",
+   "permanent": true
+  },
+  {
+   "source": "/p/muse-damske-saty/",
+   "destination": "/p/malfini-816/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nadlat-ponozky/",
+   "destination": "/doplnky-k-obuvi/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nashville-4345-s1/",
+   "destination": "/p/vm-4345-s1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nazouvak-trend/",
+   "destination": "/p/canis-2250-023-401/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nazuvak-trend-damsky/",
+   "destination": "/p/canis-2250-023-301/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nefrit-o1-s-nadmernymi-velkostami/",
+   "destination": "/p/canis-2133-003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nepremokavy-plast-neptun/",
+   "destination": "/p/canis-1170-004/",
+   "permanent": true
+  },
+  {
+   "source": "/p/new-boston-4920-08/",
+   "destination": "/p/vm-4920-08/",
+   "permanent": true
+  },
+  {
+   "source": "/p/new/",
+   "destination": "/p/canis-1290-174/",
+   "permanent": true
+  },
+  {
+   "source": "/p/new1/",
+   "destination": "/p/canis-1010-001-802/",
+   "permanent": true
+  },
+  {
+   "source": "/p/new2/",
+   "destination": "/pracovne-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nohavice-chena/",
+   "destination": "/p/cerva-03020205/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nohavice-do-pasa-stanmore/",
+   "destination": "/p/cerva-03020004/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nohavice-do-pasu-cxs-sirius-brighton/",
+   "destination": "/p/canis-1020-001-802/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nohavice-na-traky-stanmore/",
+   "destination": "/p/cerva-03020003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/nolan-tricko-s-kratkym-rukavom-elasticke/",
+   "destination": "/p/canis-1610-312/",
+   "permanent": true
+  },
+  {
+   "source": "/p/obojstranna-damska-vesta-corio-lady/",
+   "destination": "/p/cerva-03030101/",
+   "permanent": true
+  },
+  {
+   "source": "/p/obuv-kotnikova-cxs-go-tex-mont-blanc-hneda/",
+   "destination": "/p/canis-2112-006/",
+   "permanent": true
+  },
+  {
+   "source": "/p/obuv-nazouvak-cxs-trend-pansky-khaki-cerny/",
+   "destination": "/p/canis-2250-023-401/",
+   "permanent": true
+  },
+  {
+   "source": "/p/obuv-nazouvak-cxs-trend-unisex/",
+   "destination": "/p/canis-2250-023-109/",
+   "permanent": true
+  },
+  {
+   "source": "/p/obuv-nazuvak-cxs-trend-damsky-ruzovo-biely/",
+   "destination": "/p/canis-2250-023-301/",
+   "permanent": true
+  },
+  {
+   "source": "/p/okuliare-basic-5191/",
+   "destination": "/p/cerva-0501038499999/",
+   "permanent": true
+  },
+  {
+   "source": "/p/okuliare-cxs-opsis-tieva-ciry-zornik/",
+   "destination": "/ochrana-oci/",
+   "permanent": true
+  },
+  {
+   "source": "/p/oliver-bunda/",
+   "destination": "/bundy/",
+   "permanent": true
+  },
+  {
+   "source": "/p/omak-zimna-vesta-damska/",
+   "destination": "/p/canis-1310-018/",
+   "permanent": true
+  },
+  {
+   "source": "/p/opasok-knoxfield/",
+   "destination": "/p/cerva-99300025/",
+   "permanent": true
+  },
+  {
+   "source": "/p/opasok-miang-textilny/",
+   "destination": "/p/cerva-99300015/",
+   "permanent": true
+  },
+  {
+   "source": "/p/opasok-neurum-pruzny/",
+   "destination": "/p/cerva-99300034/",
+   "permanent": true
+  },
+  {
+   "source": "/p/orleans-kabat-damsky/",
+   "destination": "/p/canis-1290-144/",
+   "permanent": true
+  },
+  {
+   "source": "/p/outdoor-poltopanka-softshell-brisbane-4215-60/",
+   "destination": "/p/vm-4215-60/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pelican-kombinovane-rukavice/",
+   "destination": "/p/cerva-01010023/",
+   "permanent": true
+  },
+  {
+   "source": "/p/petr-tricko-s-dlhym-rukavom/",
+   "destination": "/p/canis-1620-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/philadelphia-4355-60/",
+   "destination": "/p/vm-4355-60/",
+   "permanent": true
+  },
+  {
+   "source": "/p/phoenix-cefeus-tenke-nohavice-do-pasa/",
+   "destination": "/p/canis-1020-016/",
+   "permanent": true
+  },
+  {
+   "source": "/p/phoenix-cronos-tenke-monterky-na-traky/",
+   "destination": "/p/canis-1030-016/",
+   "permanent": true
+  },
+  {
+   "source": "/p/phoenix-zefyros-tenke-kratasy/",
+   "destination": "/p/canis-1060-016/",
+   "permanent": true
+  },
+  {
+   "source": "/p/plover-rukavice-s-pvc-tercikmi/",
+   "destination": "/p/cerva-01060003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/polokosela-pique-polo/",
+   "destination": "/p/malfini-210/",
+   "permanent": true
+  },
+  {
+   "source": "/p/polokosela-polo-pique-200/",
+   "destination": "/p/malfini-203/",
+   "permanent": true
+  },
+  {
+   "source": "/p/ponozky-otatara/",
+   "destination": "/p/cerva-03160039/",
+   "permanent": true
+  },
+  {
+   "source": "/p/ponozky/",
+   "destination": "/doplnky-k-obuvi/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-obuv-bogota-2470-o2/",
+   "destination": "/p/vm-2470-o2/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-obuv-norwich-5070-o2/",
+   "destination": "/p/vm-5070-o2/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-obuv-rhodos-2020-o2esd/",
+   "destination": "/p/vm-2020-o2esd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-poltopanka-arosio-730-616560-o2-fo-esd/",
+   "destination": "/o1-o2-bez-ocelovej-spice/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-poltopanka-chicago-2285-o1esd/",
+   "destination": "/p/vm-2285-o1esd/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-poltopanka-ibiza-3155-o1/",
+   "destination": "/p/vm-3155-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-poltopanka-malaga-3125-o1/",
+   "destination": "/p/vm-3125-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovna-vesta-cxs-seattle-panska-zimna/",
+   "destination": "/p/canis-1310-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovne-kucharske-nohavicve/",
+   "destination": "/p/pracovne-kucharske-nohavice-cierne/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovne-okuliare-barden/",
+   "destination": "/p/cerva-05010364/",
+   "permanent": true
+  },
+  {
+   "source": "/p/pracovne-okuliare-mondion-s-tesnenim/",
+   "destination": "/p/cerva-05010581/",
+   "permanent": true
+  },
+  {
+   "source": "/p/randwik/",
+   "destination": "/p/canis-1210-128/",
+   "permanent": true
+  },
+  {
+   "source": "/p/reflexna-vesta-gustav/",
+   "destination": "/p/canis-1114-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/reflexna-vesta-lynx-pack/",
+   "destination": "/p/cerva-03030005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/reflexny-elasticky-kriz-cross/",
+   "destination": "/p/canis-1115-005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/road-grand-winter/",
+   "destination": "/p/canis-2310-004/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rufinus-polomacane-rukavice/",
+   "destination": "/p/cerva-01080038/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rukavice-bunting/",
+   "destination": "/p/cerva-01080005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rukavice-cxs-double-roxy-winter-zimne-macane-v-nitrile-vel-10/",
+   "destination": "/p/canis-3700-011/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rukavice-cxs-yungay-zimne-macane-v-latexe/",
+   "destination": "/p/canis-3700-091/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rukavice-hobby/",
+   "destination": "/p/cerva-01010022/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rukavice-magpie/",
+   "destination": "/p/cerva-01010018/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rukavice-palawan1/",
+   "destination": "/p/cerva-01080029/",
+   "permanent": true
+  },
+  {
+   "source": "/p/rukavice-pigeon/",
+   "destination": "/p/cerva-01020005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/siltovka-leo/",
+   "destination": "/p/canis-1820-002/",
+   "permanent": true
+  },
+  {
+   "source": "/p/sirius-brighton-cierno-modre-nohavice-do-pasa/",
+   "destination": "/p/canis-1020-001-802/",
+   "permanent": true
+  },
+  {
+   "source": "/p/sirius-lucius-zimna-bluza-panska/",
+   "destination": "/p/canis-1010-014-708/",
+   "permanent": true
+  },
+  {
+   "source": "/p/sirius-nikolas-modre-nohavice-do-pasa/",
+   "destination": "/p/canis-1020-001-708/",
+   "permanent": true
+  },
+  {
+   "source": "/p/sirius-nikolas-nohavice-do-pasa-panske/",
+   "destination": "/p/canis-1020-001-708/",
+   "permanent": true
+  },
+  {
+   "source": "/p/sirius-tristan-nohavice-na-traky/",
+   "destination": "/p/canis-1030-001-708/",
+   "permanent": true
+  },
+  {
+   "source": "/p/slim-lady/",
+   "destination": "/p/malfini-139/",
+   "permanent": true
+  },
+  {
+   "source": "/p/spodky-lovell/",
+   "destination": "/p/cerva-03090019/",
+   "permanent": true
+  },
+  {
+   "source": "/p/stielky-do-topanok-3000/",
+   "destination": "/p/vm-3000/",
+   "permanent": true
+  },
+  {
+   "source": "/p/stone-apatit-o2/",
+   "destination": "/p/canis-2113-002/",
+   "permanent": true
+  },
+  {
+   "source": "/p/stone-beryl-o2/",
+   "destination": "/p/canis-2123-002/",
+   "permanent": true
+  },
+  {
+   "source": "/p/stone-marble-s2-obuv-s-hladkou-kozou/",
+   "destination": "/p/canis-2117-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/stone-pyrit-s2/",
+   "destination": "/p/canis-2127-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/style-bluzka/",
+   "destination": "/rondony-a-bluze/",
+   "permanent": true
+  },
+  {
+   "source": "/p/sunvisor/",
+   "destination": "/p/malfini-310/",
+   "permanent": true
+  },
+  {
+   "source": "/p/swift-rukavice-pre-extremnu-zataz/",
+   "destination": "/p/cerva-01070007/",
+   "permanent": true
+  },
+  {
+   "source": "/p/teesta-tricko-unisex/",
+   "destination": "/p/cerva-03040046/",
+   "permanent": true
+  },
+  {
+   "source": "/p/termo-tricko-s-dlhym-rukavom-lovell/",
+   "destination": "/p/cerva-03090020/",
+   "permanent": true
+  },
+  {
+   "source": "/p/tirana-3195-o1-kozena-poltopanka/",
+   "destination": "/p/vm-3195-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/tom-flanelova-kosela-seda-modra/",
+   "destination": "/tricka-kosele-polokosele/",
+   "permanent": true
+  },
+  {
+   "source": "/p/traky-darren-cierne/",
+   "destination": "/p/canis-1900-001-800/",
+   "permanent": true
+  },
+  {
+   "source": "/p/tricka-city/",
+   "destination": "/p/malfini-120/",
+   "permanent": true
+  },
+  {
+   "source": "/p/tricko-pure/",
+   "destination": "/p/malfini-122/",
+   "permanent": true
+  },
+  {
+   "source": "/p/tricko-teesta/",
+   "destination": "/p/canis-1610-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/universe-meteor-02/",
+   "destination": "/p/canis-2114-020/",
+   "permanent": true
+  },
+  {
+   "source": "/p/universe-meteor-s3-s-tvrdenim-plastom-a-kevlarom/",
+   "destination": "/p/canis-2118-131/",
+   "permanent": true
+  },
+  {
+   "source": "/p/uppsala-3235-s1/",
+   "destination": "/p/vm-2265-s1non/",
+   "permanent": true
+  },
+  {
+   "source": "/p/vegas-zimna-bunda-panska/",
+   "destination": "/p/canis-1220-013/",
+   "permanent": true
+  },
+  {
+   "source": "/p/vesta-fleece1/",
+   "destination": "/p/malfini-518/",
+   "permanent": true
+  },
+  {
+   "source": "/p/vision-vesta-damska-516/",
+   "destination": "/p/canis-1320-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/vispersan-grey-s1p/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/p/volans-lodicka/",
+   "destination": "/p/cerva-03140006/",
+   "permanent": true
+  },
+  {
+   "source": "/p/volnocasova-poltopanka-fira-4005-60/",
+   "destination": "/p/vm-4005-60/",
+   "permanent": true
+  },
+  {
+   "source": "/p/wienna-2885-o1/",
+   "destination": "/p/vm-2885-o1/",
+   "permanent": true
+  },
+  {
+   "source": "/p/yowie-satka/",
+   "destination": "/p/malfini-328/",
+   "permanent": true
+  },
+  {
+   "source": "/p/yowie-vesta/",
+   "destination": "/p/canis-1310-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/yowie/",
+   "destination": "/p/canis-1210-117/",
+   "permanent": true
+  },
+  {
+   "source": "/p/yvonne-mikina-tenka/",
+   "destination": "/p/canis-1590-003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zastera-do-pasa-pruzok-dlha/",
+   "destination": "/p/zastera-do-pasa-cierna-siroka/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zastera-do-pasa-pruzok-siroka/",
+   "destination": "/p/zastera-do-pasa-cierna-siroka/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zastera-na-krk-pruzok-dlha/",
+   "destination": "/p/zastera-na-krk-biela-dlha/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zastera-na-krk-pruzok-kratka/",
+   "destination": "/p/zastera-nakrk-cierna-kratka/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zimna-capica-kulich/",
+   "destination": "/p/cerva-03140012/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zimna-pilot-bunda-emerton-str-cierna/",
+   "destination": "/p/cerva-03320023/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zimna-vesta-emerton/",
+   "destination": "/p/cerva-03030003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zimne-gumaky-frosta/",
+   "destination": "/p/canis-2461-028/",
+   "permanent": true
+  },
+  {
+   "source": "/p/zimne-pracovne-gumaky-gumofilcove-bruno/",
+   "destination": "/p/canis-2461-005/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovna-obuv/p-xntixnzq/1/",
+   "destination": "/pracovna-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovna-obuv/p-xntixnzq/2/",
+   "destination": "/pracovna-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovna-obuv/p-xntixnzq/3/",
+   "destination": "/pracovna-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovna-obuv/p-xntixnzq/4/",
+   "destination": "/pracovna-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovna-obuv/p-xntixnzq/5/",
+   "destination": "/pracovna-obuv/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovne-odevy/p-1nzu1njy/1/",
+   "destination": "/pracovne-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovne-odevy/p-1nzu1njy/2/",
+   "destination": "/pracovne-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/pracovne-odevy/p-1nzu1njy/3/",
+   "destination": "/pracovne-odevy/",
+   "permanent": true
+  },
+  {
+   "source": "/pravidla-ochrany-sukromia/",
+   "destination": "/obchodne-podmienky/#udaje",
+   "permanent": true
+  },
+  {
+   "source": "/reklamacia-tovaru/",
+   "destination": "/obchodne-podmienky/#reklamacie",
+   "permanent": true
+  },
+  {
+   "source": "/s1-s1p-s3-ocelovou-vystuzou/p-2oti5ota/1/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/s1-s1p-s3-ocelovou-vystuzou/p-2oti5ota/2/",
+   "destination": "/s1-s1p-s3-ocelovou-vystuzou/",
+   "permanent": true
+  },
+  {
+   "source": "/terms-and-conditions/",
+   "destination": "/obchodne-podmienky/",
+   "permanent": true
+  },
+  {
+   "source": "/predajna.html",
+   "destination": "/predajna/",
+   "permanent": true
+  },
+  {
+   "source": "/pre-firmy.html",
+   "destination": "/pre-firmy/",
+   "permanent": true
+  },
+  {
+   "source": "/vyroba.html",
+   "destination": "/vlastna-vyroba/",
+   "permanent": true
+  },
+  {
+   "source": "/znacky.html",
+   "destination": "/znacky/",
+   "permanent": true
+  },
+  {
+   "source": "/kosik.html",
+   "destination": "/kosik/",
+   "permanent": true
+  },
+  {
+   "source": "/podmienky.html",
+   "destination": "/obchodne-podmienky/",
+   "permanent": true
+  },
+  {
+   "source": "/zdravotnictvo.html",
+   "destination": "/zdravotnictvo/",
+   "permanent": true
+  },
+  {
+   "source": "/velkosti.html",
+   "destination": "/velkostne-tabulky/",
+   "permanent": true
+  },
+  {
+   "source": "/index.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/admin",
+   "destination": "https://admin.damiodevy.sk/admin",
+   "permanent": false
+  },
+  {
+   "source": "/admin/",
+   "destination": "https://admin.damiodevy.sk/admin",
+   "permanent": false
+  },
+  {
+   "source": "/admin/:path*",
+   "destination": "https://admin.damiodevy.sk/admin/:path*",
+   "permanent": false
+  },
+  {
+   "source": "/:kat/(p-[^/]+)/(.*)",
+   "destination": "/:kat/",
+   "permanent": true
+  }
+ ],
+ "headers": [
+  {
+   "source": "/data/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=3600"
+    }
+   ]
+  },
+  {
+   "source": "/(img|assets)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=604800"
+    }
+   ]
+  },
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  }
+ ]
+}
