@@ -178,6 +178,10 @@ const SHIP = { "@type": "OfferShippingDetails", shippingRate: { "@type": "Moneta
   deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" } } };
 const RETURNS = { "@type": "MerchantReturnPolicy", applicableCountry: "SK", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14,
   returnMethod: ["https://schema.org/ReturnByMail", "https://schema.org/ReturnInStore"], returnFees: "https://schema.org/ReturnFeesCustomerResponsibility" };
+/* ako Google spozná, že „DAMI“ sme my: alternatívne názvy + oficiálne profily (Google firemný profil, Facebook).
+   Instagram DAMI nemá; Heureka profil obchodu doplniť po schválení obchodu. */
+const DAMI_NAZVY = ["DAMI", "DAMI Piešťany", "DAMI pracovné odevy Piešťany", "Dami pracovné odevy"];
+const DAMI_PROFILY = ["https://www.google.com/maps/place/DAMI+Pracovn%C3%A9+odevy/@48.5862924,17.8173406,17z/data=!4m6!3m5!1s0x476b548abc574b81:0x52fc9a7877705c2c", "https://www.facebook.com/DAMIpracovneodevy/"];
 const SELLER = { "@type": "Organization", name: "DAMI pracovné odevy", url: abs("") };
 
 function bullets(p) {
@@ -506,10 +510,10 @@ for (const [name, out] of Object.entries(STATIC)) {
   let html = page(name, { title: title.replace(/&amp;/g, "&"), desc: desc.replace(/&amp;/g, "&").replace(/&quot;/g, '"'), url: out, robots: noidx ? "noindex,follow" : "index,follow" });
   /* predajňa: do schémy obchodu doplniť adresu stránky a fotku (s doménou ostrého webu) */
   /* domov: schéma firmy (logo do výsledkov Google, prepojenie s firemným profilom) a obrázok pre zdieľanie */
-  if (name === "index") html = html.replace("</head>", ld({ "@context": "https://schema.org", "@type": "Organization", name: "DAMI pracovné odevy", legalName: "Adriána Piknová – DAMI",
+  if (name === "index") html = html.replace("</head>", ld({ "@context": "https://schema.org", "@type": "Organization", "@id": abs("#firma"), name: "DAMI pracovné odevy", alternateName: DAMI_NAZVY, legalName: "Adriána Piknová – DAMI",
     url: abs(""), logo: abs("img/logo-dami-512.png"), image: abs("img/predajna-ext-wide.webp"), telephone: "+421902482244", email: "damiobchod@gmail.com", vatID: undefined, taxID: "40749797",
     address: { "@type": "PostalAddress", streetAddress: "Gaštanová 6396", postalCode: "921 01", addressLocality: "Piešťany", addressCountry: "SK" },
-    sameAs: ["https://www.google.com/maps/place/DAMI+Pracovn%C3%A9+odevy/@48.5862924,17.8173406,17z/data=!4m6!3m5!1s0x476b548abc574b81:0x52fc9a7877705c2c"],
+    sameAs: DAMI_PROFILY,
     hasMerchantReturnPolicy: RETURNS /* podmienky vrátenia aj na úrovni firmy (Google ich berie pre celý e-shop) */ })
     + `<meta property="og:image" content="${abs("img/predajna-ext-wide.webp")}">\n</head>`);
   /* zdravotníctvo: zoznam produktov už v HTML (ako pri kategóriách), inak by blúzy a šaty z tejto sekcie nemali odkaz zo žiadnej stránky */
@@ -525,7 +529,7 @@ for (const [name, out] of Object.entries(STATIC)) {
     html = html.replace(/<div data-sz="(\w+)\.(\w+)"><\/div>/g, (m, a, b) => { const t = win.DAMI_SIZES?.[a]?.[b]; if (!t) return m;
       return `<div data-sz="${a}.${b}"><div class="sztab-wrap"><table class="sztab-t"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td${i ? "" : ' class="sz"'}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="sztab-note">${esc(t.note)}</p></div>`; });
   }
-  if (name === "predajna") html = html.replace('"@type":"ClothingStore",', `"@type":"ClothingStore","url":"${abs(out)}","image":"${abs("img/predajna-ext-wide.webp")}",`);
+  if (name === "predajna") html = html.replace('"@type":"ClothingStore",', `"@type":"ClothingStore","@id":"${abs("#predajna")}","url":"${abs(out)}","image":"${abs("img/predajna-ext-wide.webp")}","alternateName":${JSON.stringify(DAMI_NAZVY)},"parentOrganization":{"@id":"${abs("#firma")}"},`);
   write(out + "index.html", html);
   if (!noidx) add(out, name === "index" ? "1.0" : "0.6");
 }
