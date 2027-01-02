@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/dami2.css?v=0102c">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
-<link rel="stylesheet" href="css/kosik.css?v=0102a">
+<link rel="stylesheet" href="css/kosik.css?v=0102r">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
@@ -20,7 +20,7 @@
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612311023"></script>
 <script src="../data/nazvy.js?v=1231e"></script>
-<script src="js/dami.js?v=0102d"></script>
+<script src="js/dami.js?v=0102e"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=0102a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -78,7 +78,7 @@
     st.step = 3; st.no = qs.get("o"); st.paid = qs.get("platba") === "ok"; st.payFail = !st.paid;
     history.replaceState(null, "", location.pathname);
   }
-  const save = () => store.set("dami-order2", { ship: st.ship, pay: st.pay, c: st.c, pickup: st.pickup });
+  const save = () => store.set("dami-order2", { ship: st.ship, pay: st.pay, c: st.c, pickup: st.pickup, disc: st.disc });
   /* výber výdajného miesta Packety (ich widget, načíta sa až pri kliknutí) */
   function pickPoint() {
     const open = () => window.Packeta.Widget.pick(DAMI.PACKETA_KEY, p => {
@@ -106,7 +106,9 @@
   if (!PAY[st.pay]) st.pay = PAY.karta ? "karta" : "prevzatie";
   const shipPrice = k => (k !== "odber" && cartTotal() >= FREE) ? 0 : SHIP[k].price;
   const payPrice = k => (k === "prevzatie" && st.ship !== "odber") ? 1.2 : 0;
-  const total = () => cartTotal() + shipPrice(st.ship) + payPrice(st.pay);
+  /* zľava: kód z košíka alebo automaticky podľa e-mailu, ktorý sa registroval na 10 % (server ju pri odoslaní overí znova) */
+  const discAmt = () => st.disc?.percent ? Math.round(cartTotal() * st.disc.percent) / 100 : 0;
+  const total = () => cartTotal() - discAmt() + shipPrice(st.ship) + payPrice(st.pay);
   const STEPS = ["Košík", "Doprava a platba", "Údaje"];
   let atShip = false;
 
@@ -155,11 +157,13 @@
       ${s1 ? "" : `<div class="kmini">${cart().map(l => `<div><img src="${P[l.id].img[0]}" alt=""><span>${l.qty}× ${esc(P[l.id].name)}${l.size ? ` <small>· ${esc(l.size)}</small>` : ""}</span><b>${eur(DAMI.linePrice(l) * l.qty)}</b></div>`).join("")}</div>`}
       <div class="ksum__rows">
         <div><span>Medzisúčet</span><span>${eur(cartTotal())}</span></div>
+        ${discAmt() ? `<div class="ksum__disc"><span>Zľava ${st.disc.percent} %${st.disc.auto ? " za registráciu" : ` <small>(${esc(st.disc.code)})</small>`}</span><span>−${eur(discAmt())}</span></div>` : ""}
         <div><span>Doprava</span><span>${eur(sp)}</span></div>
         ${pp ? `<div><span>Dobierka</span><span>${eur(pp)}</span></div>` : ""}
       </div>
       <div class="ksum__tot"><div><b>Spolu</b><small>vrátane DPH</small></div><strong>${eur(t)}</strong></div>
-      ${s1 ? `<form class="kcode" data-code><span class="kcode__ico">${ico("tag")}</span><input placeholder="Zľavový kód" aria-label="Zľavový kód"><button>Použiť</button></form><p class="kcode__msg" data-code-msg role="alert"></p>` : ""}
+      ${s1 && st.disc && !st.disc.auto ? `<p class="kcode__msg is-on is-ok">Zľavový kód ${esc(st.disc.code)} je uplatnený. <button type="button" class="ulink" data-code-rm>Odobrať</button></p>` : ""}
+      ${s1 && !(st.disc && !st.disc.auto) ? `<form class="kcode" data-code><span class="kcode__ico">${ico("tag")}</span><input placeholder="Zľavový kód" aria-label="Zľavový kód"><button>Použiť</button></form><p class="kcode__msg" data-code-msg role="alert"></p>` : ""}
       <button type="button" class="btn btn--red kgo" data-next>${s1 ? "Pokračovať" : "Odoslať objednávku"} ${arrow}</button>
       ${s1 ? `<button type="button" class="kfirm" data-firm-go>${I.doc}<span>Firma? Zadajte IČO a vystavíme faktúru.</span></button>`
         : `<p class="klegal">Odoslaním súhlasíte s <a href="podmienky.html" target="_blank">obchodnými podmienkami</a> a <a href="podmienky.html#udaje" target="_blank">spracovaním osobných údajov</a>.</p><button type="button" class="kback" data-step="1">${ico("chevL")} Späť do košíka</button>`}
@@ -247,7 +251,7 @@
   }
   function go(n, anchor) {
     st.step = n; atShip = false; payVisible = false; render();
-    if (n === 2) document.dispatchEvent(new CustomEvent("dami:checkout"));
+    if (n === 2) { document.dispatchEvent(new CustomEvent("dami:checkout")); checkAuto(st.c.email); }
     const el = anchor && document.getElementById(anchor);
     if (el) { const y = el.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: "smooth" }); }
     else scrollTo({ top: 0, behavior: "smooth" });
@@ -298,12 +302,13 @@
     const web = document.querySelector('[data-contact] [name="web"]')?.value || "";
     const { web: _w, ...contact } = st.c;
     const body = { items: cart().map(l => ({ id: l.id, color: l.color || "", size: l.size || "", qty: l.qty, ...(l.logo ? { logo: DAMI.logoName(l.logo), note: l.note, file: l.file } : {}) })),
-      ship: st.ship, pay: st.pay, contact: { ...contact, isFirm: !!contact.isFirm }, ...(st.ship === "packeta" && st.pickup ? { pickup: st.pickup } : {}), expectedTotal: Math.round(total() * 100) / 100, ...(web ? { web } : {}) };
+      ship: st.ship, pay: st.pay, contact: { ...contact, isFirm: !!contact.isFirm }, ...(st.ship === "packeta" && st.pickup ? { pickup: st.pickup } : {}), expectedTotal: Math.round(total() * 100) / 100, ...(st.disc?.code ? { code: st.disc.code } : {}), ...(web ? { web } : {}) };
     try {
       const r = await fetch(DAMI.API + "/api/objednavky", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
+      if (d.field === "code") { st.disc = null; save(); const y = scrollY; render(); scrollTo(0, y); }
       if (!r.ok || !d.ok) throw new Error(d.error || "Objednávku sa nepodarilo odoslať.");
-      st.no = d.number; st.sum = d.total; st.bank = d.bank || null;
+      st.no = d.number; st.sum = d.total; st.bank = d.bank || null; st.disc = null; autoFor = ""; save();
       document.dispatchEvent(new CustomEvent("dami:purchase", { detail: { number: d.number, total: d.total, items: body.items } }));
       store.set("dami-cart", []); DAMI.syncBadges();
       if (d.redirect) { location.href = d.redirect; return; }
@@ -322,8 +327,35 @@
   document.addEventListener("submit", e => {
     if (!e.target.matches("[data-code]")) return;
     e.preventDefault(); const v = e.target.querySelector("input").value.trim(), m = $("[data-code-msg]");
-    m.textContent = v ? `Kód „${v}“ nie je platný alebo mu vypršala platnosť.` : "Zadajte zľavový kód."; m.classList.add("is-on");
+    const say = t => { m.textContent = t; m.classList.add("is-on"); };
+    if (!v) return say("Zadajte zľavový kód.");
+    if (!DAMI.API) return say(`Kód „${v}“ nie je platný alebo mu vypršala platnosť.`);
+    fetch(DAMI.API + "/api/zlava", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: v, email: st.c.email || "" }) })
+      .then(r => r.json()).then(d => {
+        if (!d.ok) return say(d.error || `Kód „${v}“ nie je platný.`);
+        st.disc = { percent: d.percent, code: d.code }; save(); const y = scrollY; render(); scrollTo(0, y);
+        DAMI.toast(`Zľava ${d.percent} % je uplatnená.`);
+      }).catch(() => say("Kód sa teraz nepodarilo overiť. Skúste to o chvíľu."));
   });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("[data-code-rm]")) return;
+    st.disc = null; autoFor = ""; save(); const y = scrollY; render(); scrollTo(0, y);
+  });
+  /* registrovaný e-mail: zľava 10 % sa odpočíta sama, zákazník nemusí hľadať kód */
+  let autoFor = "";
+  async function checkAuto(email) {
+    email = (email || "").trim().toLowerCase();
+    if (!DAMI.API || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email === autoFor || (st.disc && !st.disc.auto)) return;
+    autoFor = email;
+    try {
+      const d = await (await fetch(DAMI.API + "/api/zlava", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) })).json();
+      const had = !!st.disc;
+      if (d.ok) st.disc = { percent: d.percent, auto: true }; else if (st.disc?.auto) st.disc = null; else return;
+      save(); const a = $(".ksum"); if (a) a.outerHTML = summary();
+      if (d.ok && !had) DAMI.toast(`Tento e-mail má zľavu ${d.percent} % za registráciu. Už je odpočítaná zo sumy.`);
+    } catch {}
+  }
+  document.addEventListener("change", e => { if (e.target.name === "email" && e.target.closest("[data-contact]")) { readContact(); checkAuto(e.target.value); } });
   document.addEventListener("dami:cart", () => { if (st.step < 3) { const y = scrollY; render(); scrollTo(0, y); } });
   render();
 })();

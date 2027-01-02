@@ -56,7 +56,7 @@ for (const p of D.products) if (p.sec.includes("obuv")) {
   if (t.length) p.tr = t; if (/(?<![A-Z])ESD(?![A-Z])/.test(p.name + " " + pop)) p.esd = 1; }
 const SEC_PATH = { gastro: "kucharske-odevy", pracovne: "pracovne-odevy", obuv: "pracovna-obuv", doplnky: "doplnky" };
 const ROOT_SEC = Object.fromEntries(Object.entries(SEC_PATH).map(([k, v]) => [v, k]));
-const STATIC = { index: "", predajna: "predajna/", "pre-firmy": "pre-firmy/", vyroba: "vlastna-vyroba/", znacky: "znacky/", kosik: "kosik/", podmienky: "obchodne-podmienky/", zdravotnictvo: "zdravotnictvo/", velkosti: "velkostne-tabulky/" };
+const STATIC = { index: "", predajna: "predajna/", "pre-firmy": "pre-firmy/", vyroba: "vlastna-vyroba/", znacky: "znacky/", kosik: "kosik/", podmienky: "obchodne-podmienky/", odstupenie: "odstupenie-od-zmluvy/", zdravotnictvo: "zdravotnictvo/", velkosti: "velkostne-tabulky/" };
 
 /* ---------- pomocníci ---------- */
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -81,7 +81,7 @@ function links(s) {
     .replace(/kategoria\.html\?c=oblubene/g, "oblubene/")
     .replace(/kategoria\.html\?c=(zdrav-[a-z0-9-]+)/g, (_, k) => ZDRAV_VYB[k] ? ZDRAV_VYB[k] + "/" : "zdravotnictvo/?k=" + k)
     .replace(/kategoria\.html\?c=([a-z0-9-]+)(&?)/g, (_, k, a) => (SEC_PATH[k] || k) + "/" + (a ? "?" : ""))
-    .replace(/\b(predajna|pre-firmy|vyroba|znacky|kosik|podmienky|zdravotnictvo|velkosti)\.html/g, (_, k) => STATIC[k])
+    .replace(/\b(predajna|pre-firmy|vyroba|znacky|kosik|podmienky|odstupenie|zdravotnictvo|velkosti)\.html/g, (_, k) => STATIC[k])
     .replace(/(["'`=(])index\.html/g, "$1./")
     /* odkaz na stránku, ktorá je len na ostrom webe (výbery, nadmerné veľkosti): v prototype vedie na náhradu v href */
     .replace(/href="[^"]*" data-live="([^"]*)"/g, 'href="$1"');
@@ -165,7 +165,7 @@ function siteNav() {
   const sek = Object.entries(D.sections).map(([k, sct]) => a(k === "zdravotnictvo" ? "zdravotnictvo/" : catPath(k), sct.name));
   const kat = Object.keys(D.cats).filter(k => !k.startsWith("zdrav-") && !ROOT_SEC[k] && !D.sections[k] && D.cats[k].products.length).map(k => a(k + "/", D.cats[k].name));
   const vyb = VYBERY.map(v => a(v[0] + "/", v[2]));
-  const ine = [["nadmerne-velkosti/", "Nadmerné veľkosti"], ["damske-pracovne-odevy/", "Dámske pracovné odevy"], ["znacky/", "Značky"], ["predajna/", "Predajňa Piešťany"], ["pre-firmy/", "Pre firmy"], ["vlastna-vyroba/", "Vlastná výroba"], ["velkostne-tabulky/", "Tabuľky veľkostí"], ["obchodne-podmienky/", "Obchodné podmienky"]].map(([h, t]) => a(h, t));
+  const ine = [["nadmerne-velkosti/", "Nadmerné veľkosti"], ["damske-pracovne-odevy/", "Dámske pracovné odevy"], ["znacky/", "Značky"], ["predajna/", "Predajňa Piešťany"], ["pre-firmy/", "Pre firmy"], ["vlastna-vyroba/", "Vlastná výroba"], ["velkostne-tabulky/", "Tabuľky veľkostí"], ["obchodne-podmienky/", "Obchodné podmienky"], ["odstupenie-od-zmluvy/", "Odstúpenie od zmluvy"]].map(([h, t]) => a(h, t));
   return SITE_NAV = `<style>.ssr-kat{display:none}</style><noscript><style>.ssr-kat{display:block;padding:24px;line-height:2}.ssr-kat a{margin-right:14px}</style></noscript>
 <nav class="ssr-kat" aria-label="Všetky kategórie"><p>${sek.join(" ")}</p><p>${kat.join(" ")}</p><p>${vyb.join(" ")}</p><p>${ine.join(" ")}</p></nav>`;
 }
@@ -511,7 +511,7 @@ for (const [name, out] of Object.entries(STATIC)) {
   /* predajňa: do schémy obchodu doplniť adresu stránky a fotku (s doménou ostrého webu) */
   /* domov: schéma firmy (logo do výsledkov Google, prepojenie s firemným profilom) a obrázok pre zdieľanie */
   if (name === "index") html = html.replace("</head>", ld({ "@context": "https://schema.org", "@type": "Organization", "@id": abs("#firma"), name: "DAMI pracovné odevy", alternateName: DAMI_NAZVY, legalName: "Adriána Piknová – DAMI",
-    url: abs(""), logo: abs("img/logo-dami-512.png"), image: abs("img/predajna-ext-wide.webp"), telephone: "+421902482244", email: "damiobchod@gmail.com", vatID: undefined, taxID: "40749797",
+    url: abs(""), logo: abs("img/logo-dami-512.png"), image: abs("img/predajna-ext-wide.webp"), telephone: "+421902482244", email: "damiobchod@gmail.com", vatID: "SK1020115734", taxID: "1020115734",
     address: { "@type": "PostalAddress", streetAddress: "Gaštanová 6396", postalCode: "921 01", addressLocality: "Piešťany", addressCountry: "SK" },
     sameAs: DAMI_PROFILY,
     hasMerchantReturnPolicy: RETURNS /* podmienky vrátenia aj na úrovni firmy (Google ich berie pre celý e-shop) */ })

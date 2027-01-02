@@ -99,6 +99,8 @@
 .kcode button:hover { background: var(--card); }
 .kcode__msg { display: none; font-size: 13px; color: var(--red); margin-top: -8px; }
 .kcode__msg.is-on { display: block; }
+.kcode__msg.is-ok { color: #1c7a3e; margin-top: 0; } .kcode__msg .ulink { font-size: 13px; margin-left: 6px; }
+.ksum__rows .ksum__disc { color: #1c7a3e; font-weight: 700; } .ksum__disc small { font-weight: 400; }
 .kgo { width: 100%; height: max(56px, calc(80 * var(--u))); font: 800 max(19px, calc(32 * var(--u)))/1 var(--f-d); font-stretch: 84%; letter-spacing: 0; gap: .45em; margin-top: max(4px, calc(18 * var(--u))); }
 .kgo svg { width: 1em; height: 1em; stroke-width: 2.4; }
 .kfirm { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: max(12px, calc(26 * var(--u))); text-align: left; font-size: max(15px, calc(23 * var(--u))); line-height: 1.35; padding: max(4px, calc(10 * var(--u))) 0 max(2px, calc(6 * var(--u))); }

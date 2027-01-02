@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odstúpenie od zmluvy online | DAMI Piešťany</title>
+<meta name="description" content="Odstúpte od zmluvy uzavretej v e-shope DAMI pracovné odevy do 14 dní od prevzatia tovaru. Potvrdenie s dátumom a časom vám príde e-mailom.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
+<link rel="stylesheet" href="css/dami2.css?v=0102c">
+<link rel="stylesheet" href="css/compare.css?v=1215h">
+<link rel="stylesheet" href="css/sub.css">
+
+<script src="../data/catalog.js"></script>
+<script src="../data/catalog-extra.js?v=1215d"></script>
+<script src="../data/catalog-malfini.js?v=2612011948"></script>
+<script src="../data/feed-loader.js?v=1215b"></script>
+<script src="../data/catalog-vm.js?v=2612152130"></script>
+<script src="../data/catalog-cerva.js?v=2612291830"></script>
+<script src="../data/catalog-canis.js?v=2612311023"></script>
+<script src="../data/nazvy.js?v=1231e"></script>
+<script src="js/packshots.js"></script>
+<script src="js/dami.js?v=0102e"></script>
+<script src="js/compare.js?v=1215h" defer></script>
+<script src="js/track.js?v=0102a"></script>
+<script src="js/xmas.js?v=1121z" defer></script>
+<style>
+.legal { max-width: 760px; margin: 0 auto; padding-top: 34px; padding-bottom: 80px; }
+.legal h1 { font-size: clamp(38px, 5vw, 60px); margin-bottom: 10px; }
+.legal p, .legal li { font-size: 16.5px; line-height: 1.6; color: #2b2926; }
+.legal ul { padding-left: 22px; margin: 8px 0; }
+.wd { background: var(--card); border-radius: var(--r); padding: 22px; margin: 22px 0; display: grid; gap: 14px; }
+.wd label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+.wd label small { font-weight: 400; color: #6b665f; }
+.wd input, .wd textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid #d6d0c8; border-radius: 10px; background: #fff; width: 100%; }
+.wd textarea { min-height: 84px; resize: vertical; }
+.wd .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } @media (max-width: 640px) { .wd .row { grid-template-columns: 1fr; } }
+.wd .is-err input, .wd .is-err textarea { border-color: var(--red); }
+.wd__msg { font-weight: 700; color: var(--red); min-height: 1em; margin: 0; }
+.wd__ok { background: #e9f6ee; border: 1.5px solid #9fd3b1; border-radius: var(--r); padding: 22px; margin: 22px 0; }
+.wd__ok h2 { font-size: 28px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<script>DAMI.mount("light", "")</script>
+<main class="wrap legal">
+  <h1>Odstúpenie od zmluvy</h1>
+  <p>Ako spotrebiteľ môžete od zmluvy uzavretej v našom e-shope odstúpiť bez udania dôvodu do 14 dní od prevzatia tovaru. Vyplňte formulár a potvrďte odstúpenie. Potvrdenie s dátumom a časom, kedy sme ho dostali, vám hneď príde na e-mail.</p>
+  <form class="wd" data-wd novalidate>
+    <div class="row">
+      <label>Číslo objednávky <input name="number" placeholder="DM-2027-00012" autocomplete="off" required><small>Nájdete ho v potvrdzovacom e-maile.</small></label>
+      <label>E-mail z objednávky <input name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label>Meno a priezvisko <input name="name" autocomplete="name" required></label>
+    <label>Od čoho odstupujete <small>Ak vraciate len niektoré kusy, napíšte ktoré. Prázdne = celá objednávka.</small><textarea name="items" placeholder="napr. Pracovné nohavice Carl, veľkosť 52, 1 ks"></textarea></label>
+    <label>IBAN na vrátenie peňazí <small>Len ak ste platili prevodom alebo chcete peniaze poslať na iný účet.</small><input name="iban" autocomplete="off" placeholder="SK00 0000 0000 0000 0000 0000"></label>
+    <label>Poznámka <small>nepovinné</small><textarea name="message"></textarea></label>
+    <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p class="wd__msg" data-wd-msg role="alert"></p>
+    <button class="btn btn--red btn--xl" type="submit">Potvrdiť odstúpenie od zmluvy</button>
+  </form>
+  <div class="wd__ok" data-wd-ok hidden></div>
+  <h2 style="font-size:28px;margin-top:40px">Čo bude ďalej</h2>
+  <ul>
+    <li>Tovar nám pošlite alebo prineste do predajne najneskôr do 14 dní od odstúpenia: Adriána Piknová – DAMI, Gaštanová 6396, 921 01 Piešťany. Náklady na vrátenie tovaru znášate vy.</li>
+    <li>Peniaze vrátane ceny najlacnejšej ponúkanej dopravy vrátime do 14 dní od odstúpenia, najskôr však po tom, čo tovar dostaneme späť alebo nám preukážete, že ste ho odoslali.</li>
+    <li>Odstúpiť nemožno pri tovare s potlačou či výšivkou vášho loga, upravenom na mieru a pri hygienických výrobkoch s porušeným obalom. Podrobnosti sú v <a href="podmienky.html#vratenie">obchodných podmienkach</a>.</li>
+    <li>Ak nakupujete na firmu (na IČO), zákonné odstúpenie do 14 dní sa na vás nevzťahuje, ale zavolajte nám na <a href="tel:0902482244">0902 482 244</a>, väčšinou sa dohodneme.</li>
+  </ul>
+</main>
+<script>
+(() => {
+  const f = document.querySelector("[data-wd]"), msg = document.querySelector("[data-wd-msg]"), ok = document.querySelector("[data-wd-ok]");
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); msg.textContent = "";
+    f.querySelectorAll("label").forEach(l => l.classList.remove("is-err"));
+    const d = Object.fromEntries(new FormData(f));
+    const bad = [["number", v => v.trim().length >= 4], ["email", v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())], ["name", v => v.trim().length >= 3]].filter(([n, t]) => !t(d[n] || ""));
+    if (bad.length) { bad.forEach(([n]) => f[n].closest("label").classList.add("is-err")); f[bad[0][0]].focus(); msg.textContent = "Vyplňte prosím číslo objednávky, e-mail a meno."; return; }
+    if (!DAMI.API) { msg.textContent = "Toto je náhľad webu, formulár sa neodoslal. Napíšte nám na damiobchod@gmail.com."; return; }
+    const b = f.querySelector("button"); b.disabled = true; b.textContent = "Odosielam…";
+    try {
+      const r = await (await fetch(DAMI.API + "/api/odstupenie", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })).json();
+      if (!r.ok) throw new Error(r.error || "Odstúpenie sa nepodarilo odoslať.");
+      const when = new Date(r.at).toLocaleString("sk-SK", { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      ok.innerHTML = `<h2>Odstúpenie sme prijali</h2><p>Dostali sme ho <b>${when}</b> k objednávke <b>${DAMI.esc(d.number.toUpperCase())}</b>.${r.mailed ? ` Potvrdenie sme poslali na ${DAMI.esc(d.email)}.` : " Potvrdenie e-mailom sa nepodarilo odoslať – uložte si prosím túto stránku alebo nám zavolajte."}</p>`;
+      ok.hidden = false; f.hidden = true; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.dispatchEvent(new CustomEvent("dami:withdrawal"));
+    } catch (err) {
+      msg.textContent = err.message + " Môžete nám napísať aj na damiobchod@gmail.com.";
+      b.disabled = false; b.textContent = "Potvrdiť odstúpenie od zmluvy";
+    }
+  });
+})();
+</script>
+<script>DAMI.mountFooter()</script>
+</body>
+</html>

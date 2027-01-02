@@ -22,7 +22,7 @@
 <script src="../data/catalog-cerva.js?v=2612291830"></script>
 <script src="../data/catalog-canis.js?v=2612311023"></script>
 <script src="../data/nazvy.js?v=1231e"></script>
-<script src="js/dami.js?v=0102d"></script>
+<script src="js/dami.js?v=0102e"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=0102a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -371,15 +371,24 @@
       else rail.scrollBy({ left: +b.dataset.rail * step, behavior: "smooth" }); };
   });
 
-  /* ---------- registrácia (prototyp: zatiaľ bez odosielania, ukáže potvrdenie) ---------- */
+  /* ---------- registrácia: server uloží súhlas a pošle jednorazový kód na 10 % (v pokladni sa pre tento e-mail odpočíta aj sám) ---------- */
   const rf = $("[data-reg]");
-  rf?.addEventListener("submit", e => {
+  rf?.addEventListener("submit", async e => {
     e.preventDefault();
-    const em = rf.email.value.trim(), msg = $("[data-reg-msg]");
+    const em = rf.email.value.trim(), msg = $("[data-reg-msg]"), b = rf.querySelector("button");
     rf.classList.remove("is-err", "is-done");
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = "Skontroluj e-mail, niečo v ňom chýba."; rf.classList.add("is-err"); return; }
-    if (!rf.news.checked) { msg.textContent = "Potvrď súhlas, aby sme ti mohli kód poslať."; rf.classList.add("is-err"); return; }
-    msg.textContent = `Hotovo! Kód na 10 % sme poslali na ${em}.`; rf.classList.add("is-done");
+    const err = t => { msg.textContent = t; rf.classList.add("is-err"); };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return err("Skontroluj e-mail, niečo v ňom chýba.");
+    if (!rf.news.checked) return err("Potvrď súhlas, aby sme ti mohli kód poslať.");
+    if (!DAMI.API) { msg.textContent = `Hotovo! Kód na 10 % sme poslali na ${em}.`; rf.classList.add("is-done"); return; }
+    b.disabled = true; msg.textContent = "Posielam…";
+    try {
+      const d = await (await fetch(DAMI.API + "/api/registracia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, news: true }) })).json();
+      if (!d.ok) return err(d.error || "Nepodarilo sa to. Skús to prosím znova.");
+      msg.textContent = d.already ? d.message : `Hotovo! Kód na 10 % sme poslali na ${em}. Keď v košíku zadáš tento e-mail, zľava sa odpočíta sama.`;
+      rf.classList.add("is-done"); rf.reset();
+    } catch { err("Nepodarilo sa spojiť so serverom. Skús to prosím o chvíľu."); }
+    finally { b.disabled = false; }
   });
 
   /* ---------- predajňa, značky ---------- */
