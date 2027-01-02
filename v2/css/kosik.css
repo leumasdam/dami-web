@@ -171,6 +171,7 @@
   .kbar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(250,248,245,0), var(--paper) 35%); }
   .kbar .btn { width: 100%; height: 56px; font-size: 22px; }
   body.has-bar { padding-bottom: 84px; }
+  .tabbar { display: none; } /* v pokladni spodná lišta s ikonami prekrývala tlačidlo Pokračovať */
   body.has-bar .toast.is-on { transform: translate(-50%, -70px); }
 }
 @media (max-width: 640px) {
