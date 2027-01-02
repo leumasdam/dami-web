@@ -2,7 +2,7 @@
    - Consent Mode v2: všetko je predvolene zamietnuté, kým návštevník neklikne na lište cookies.
    - Načíta sa LEN na ostrej doméne. Na GitHub Pages / localhoste sa nič neposiela (nekazíme klientove dáta),
      test: ?track=1 (zapne aj debug_mode → udalosti vidno v GA4 DebugView), vypnutie testu ?track=0.
-   - E-commerce udalosti GA4: view_item, add_to_cart, remove_from_cart, view_cart, begin_checkout, purchase,
+   - E-commerce udalosti GA4: view_item, add_to_cart, remove_from_cart, view_cart, begin_checkout (prechod na údaje), purchase,
      sign_up (zľava 10 %), generate_lead (dopyt pre firmy), click_phone, click_navigation. */
 (() => {
   const GTM = "GTM-542MMSL", GA4 = "G-HF1SNM9VH5";
@@ -51,7 +51,9 @@
   function onReady() {
     const page = window.DAMI_PAGE || (location.pathname.split("/").pop() || "index.html").replace(".html", "");
     if (page === "produkt") { const id = window.DAMI_PID || new URLSearchParams(location.search).get("p"); const it = item(id); if (it) ev("view_item", { currency: "EUR", value: it.price, items: [it] }); }
-    if (page === "kosik") { const items = cartItems(); if (items.length) { ev("view_cart", { currency: "EUR", value: sum(items), items }); ev("begin_checkout", { currency: "EUR", value: sum(items), items }); }
+    if (page === "kosik") { const items = cartItems(); if (items.length) { ev("view_cart", { currency: "EUR", value: sum(items), items }); }
+      /* začiatok pokladne = prechod z košíka na kontaktné údaje (nie každé otvorenie košíka) */
+      let bc = false; document.addEventListener("dami:checkout", () => { const c = cartItems(); if (bc || !c.length) return; bc = true; ev("begin_checkout", { currency: "EUR", value: sum(c), items: c }); });
       /* objednávka: košík si pamätáme priebežne, „purchase“ pošleme, keď sa zobrazí poďakovanie */
       let last = items; document.addEventListener("dami:cart", () => { const c = cartItems(); if (c.length) last = c; });
       document.addEventListener("click", () => { const c = cartItems(); if (c.length) last = c; }, true);

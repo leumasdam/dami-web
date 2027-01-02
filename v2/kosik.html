@@ -247,6 +247,7 @@
   }
   function go(n, anchor) {
     st.step = n; atShip = false; payVisible = false; render();
+    if (n === 2) document.dispatchEvent(new CustomEvent("dami:checkout"));
     const el = anchor && document.getElementById(anchor);
     if (el) { const y = el.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: "smooth" }); }
     else scrollTo({ top: 0, behavior: "smooth" });
