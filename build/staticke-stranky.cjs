@@ -15,6 +15,12 @@ const LIMIT = +arg("--limit", 0);
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const D = katalog(), P = D.P;
+/* fotky produktov: JPG z assets/p majú webp dvojča (build/obrazky.py) → v katalógu aj na stránkach použiť webp */
+const jpg2webp = v => Array.isArray(v) ? v.map(jpg2webp) : typeof v === "string" && /assets\/p\/[^/]+\.jpg$/.test(v)
+  && fs.existsSync(path.join(__dirname, "..", v.slice(v.indexOf("assets/p/")).replace(/\.jpg$/, ".webp"))) ? v.replace(/\.jpg$/, ".webp") : v;
+let webpP = 0;
+D.products.forEach(p => { const a = JSON.stringify(p.img); p.img = jpg2webp(p.img || []); (p.colors || []).forEach(c => { c.img = jpg2webp(c.img || []); if (c.big) c.big = jpg2webp(c.big); }); if (JSON.stringify(p.img) !== a) webpP++; });
+console.log("fotky produktov ako webp: " + webpP);
 /* vlastné texty k najhľadanejším produktom: titulok, popis pre Google, úvodný odsek, súvisiace produkty */
 const TEXTY_P = JSON.parse(fs.readFileSync(path.join(__dirname, "texty-produktov.json"), "utf8"));
 for (const [id, t] of Object.entries(TEXTY_P)) { const p = P[id]; if (!p) { if (id[0] !== "_") console.warn("texty-produktov: neznámy produkt " + id); continue; }

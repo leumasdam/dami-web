@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/dami.css?v=1215i">
-<link rel="stylesheet" href="css/dami2.css?v=1229o">
+<link rel="stylesheet" href="css/dami2.css?v=0102a">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/kategoria.css?v=1231c">
 <link rel="stylesheet" href="css/hero.css?v=1231a">
@@ -21,7 +21,7 @@
 <script src="../data/catalog-canis.js?v=2612311023"></script>
 <script src="../data/nazvy.js?v=1231e"></script>
 <script src="js/packshots.js"></script>
-<script src="js/dami.js?v=1231g"></script>
+<script src="js/dami.js?v=0102a"></script>
 <script src="js/compare.js?v=1215h" defer></script>
 <script src="js/track.js?v=1201a"></script>
 <script src="js/xmas.js?v=1121z" defer></script>
@@ -201,16 +201,16 @@ window.DAMI_GOPROD = location.hash === "#produkty";
     const trust = ["★ 4,7 Google (42)", "Osobný odber v Piešťanoch zadarmo"];
     const V = {
       gastro: { id: "chefline-rondon-kratky-rukav-cierny-cvoky", name: "CHEFLINE rondon, krátky rukáv, čierny", h: () => "Rondon, ktorý zvládne celú zmenu.",
-        photo: "img/hero/ph-gastro.webp", pos: "70% 40%", cut: "img/hero/cut-chefline.png",
+        photo: "img/hero/ph-gastro.webp", pos: "70% 40%", cut: "img/hero/cut-chefline.webp",
         specs: ["Zadný diel z ľahkej sieťoviny", "Zapínanie na cvoky", "Veľkosti 44 – 64"], cta: "Pozrieť rondon", all: ["rondony-a-bluze", "Všetky rondony"] },
       pracovne: { id: "carson-bunda-panska", name: "Bunda CARSON, pánska", h: () => `Zimné bundy od ${eur(minP(catProducts("zimne-bundy")))}`,
-        photo: "img/hero/ph-pracovne.webp", pos: "72% 35%", cut: "img/hero/cut-carson.png",
+        photo: "img/hero/ph-pracovne.webp", pos: "72% 35%", cut: "img/hero/cut-carson.webp",
         specs: ["Teplá podšívka a kapucňa", "Reflexné doplnky", "Veľkosti S – 3XL"], cta: "Pozrieť bundu", all: ["zimne-bundy", "Všetky zimné bundy"] },
       obuv: { id: "bezpecnostna-poltopanka-evo-icon-s3s", name: "CXS EVO ICON S3S, poltopánka", h: () => `Bezpečnostná obuv S3 od ${eur(P["bezpecnostna-poltopanka-evo-icon-s3s"].price)}`,
-        photo: "img/hero/kat-obuv.webp", pos: "100% 50%", cut: "img/hero/cut-evo-s3s.png",
+        photo: "img/hero/kat-obuv.webp", pos: "100% 50%", cut: "img/hero/cut-evo-s3s.webp",
         specs: ["Kompozitná špica", "Protišmyková, olejovzdorná podošva", "Veľkosti 41 – 46"], cta: "Pozrieť poltopánku", light: 1, all: ["s1-s1p-s3-ocelovou-vystuzou", "Obuv S1 – S3"] },
       doplnky: { id: "rukavice-cxs-industry-roxy-winter-zimni-macene-v-latexu", name: "CXS ROXY WINTER, zimné rukavice", h: () => `Zimné rukavice od ${eur(P["rukavice-cxs-industry-roxy-winter-zimni-macene-v-latexu"].price)}`,
-        photo: "img/hero/kat-doplnky.webp", pos: "100% 50%", cut: "img/hero/cut-roxy-winter.png",
+        photo: "img/hero/kat-doplnky.webp", pos: "100% 50%", cut: "img/hero/cut-roxy-winter.webp",
         specs: ["Dlaň máčaná v latexe", "Protišmykový úchop", "Veľkosti 8 a 10"], cta: "Pozrieť rukavice", light: 1, all: ["rukavice", "Všetky rukavice"] },
       zdravotnictvo: { id: "cesare-zdrav-noh-belasa", name: "CESARE set blúza + nohavice", h: () => "Set blúza + nohavice za 29,80 €",
         photo: "img/hero/zdrav-set.webp", pos: "50% 50%", cut: "img/hero/set-bordo.webp", set: 1,

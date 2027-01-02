@@ -367,6 +367,11 @@
     && (LOGO_YES.test(p.name) || p.sec.some(s => s === "gastro" || s === "pracovne" || s === "zdravotnictvo")));
   /* druhá fotka karty sa ukazuje len pri prejdení myšou → na dotykových zariadeniach ju nesťahovať */
   const HOVER = typeof matchMedia === "function" && matchMedia("(hover: hover)").matches;
+  /* druhú fotku sťahovať až pri prvom prejdení myšou nad kartou (fotky Malfini majú aj 250 kB) */
+  if (HOVER) document.addEventListener("pointerover", e => {
+    const im = e.target.closest && e.target.closest(".pc")?.querySelector("img[data-hov]"); if (!im) return;
+    im.onload = () => im.classList.add("ok"); im.src = im.dataset.hov; im.removeAttribute("data-hov");
+  }, { passive: true });
   function card(p, o = {}) {
     const sale = p.price > 0 && p.was > p.price;
     const tinted = p.colors.filter(c => c.h.length);
@@ -375,7 +380,7 @@
     const badge = o.badge ? `<span class="pc__badge tg ${o.badge === "Novinka" ? "tg-new" : "tg-hl"}">${o.badge}</span>` : sale ? `<span class="pc__badge tg tg-sale">−${Math.round((1 - p.price / p.was) * 100)}&nbsp;%</span>` : "";
     return `<article class="pc ${o.compact ? "pc--compact" : ""}" data-id="${esc(p.id)}">
       <div class="pc__img">${badge}<button class="pc__fav ${isFav(p.id) ? "is-on" : ""}" data-fav="${esc(p.id)}" aria-label="Pridať k obľúbeným">${ico("heart")}</button>
-        ${p.img.slice(0, HOVER ? 2 : 1).map((src, i) => `<img src="${src}" alt="${i ? "" : esc(p.name)}" loading="lazy" decoding="async" fetchpriority="low" width="700" height="700">`).join("")}</div>
+        ${p.img.slice(0, HOVER ? 2 : 1).map((src, i) => `<img ${i ? `data-hov="${src}"` : `src="${src}"`} alt="${i ? "" : esc(p.name)}" loading="lazy" decoding="async" fetchpriority="low" width="700" height="700">`).join("")}</div>
       <div class="pc__body">
         <span class="pc__brand">${esc(brandLabel(p))}</span>
         <h3 class="pc__name"><a href="${prodUrl(p.id)}">${esc(o.name || (o.compact ? shortName(p) : p.name))}</a></h3>
