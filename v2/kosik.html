@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/dami2.css?v=0102c">
 <link rel="stylesheet" href="css/compare.css?v=1215h">
 <link rel="stylesheet" href="css/sub.css">
-<link rel="stylesheet" href="css/kosik.css?v=1229m">
+<link rel="stylesheet" href="css/kosik.css?v=0102a">
 <script src="../data/catalog.js"></script>
 <script src="../data/catalog-extra.js?v=1215d"></script>
 <script src="../data/catalog-malfini.js?v=2612011948"></script>
@@ -73,6 +73,11 @@
   /* stav objednávky: krok 1 = košík + doprava + platba, 2 = údaje, 3 = potvrdenie */
   const st = Object.assign({ step: 1, ship: "odber", pay: "karta", c: {} }, store.get("dami-order2", {}));
   st.step = 1;
+  /* návrat z platobnej brány: ?platba=ok|zrusena&o=<číslo objednávky> */
+  if (qs.get("platba") && qs.get("o")) {
+    st.step = 3; st.no = qs.get("o"); st.paid = qs.get("platba") === "ok"; st.payFail = !st.paid;
+    history.replaceState(null, "", location.pathname);
+  }
   const save = () => store.set("dami-order2", { ship: st.ship, pay: st.pay, c: st.c, pickup: st.pickup });
   /* výber výdajného miesta Packety (ich widget, načíta sa až pri kliknutí) */
   function pickPoint() {
@@ -92,10 +97,11 @@
   };
   const PAY = {
     karta: { ico: I.card, t: "Kartou online", s: "Zaplatíte hneď pri dokončení objednávky." },
-    prevod: { ico: I.bank, t: "Bankový prevod", s: "Platobné údaje vám pošleme e-mailom." },
+    prevod: { ico: I.bank, t: "Bankový prevod", s: "QR kód a platobné údaje dostanete hneď po odoslaní objednávky." },
     prevzatie: { ico: I.hand, t: "Pri prevzatí" },
   };
-  if (DAMI.API) delete PAY.karta;  /* platobná brána zatiaľ nie je, s ostrým serverom sa kartou neplatí */
+  if (DAMI.API && !window.DAMI_KARTA) delete PAY.karta;  /* platobná brána zatiaľ nie je, s ostrým serverom sa kartou neplatí */
+  if (DAMI.API && !DAMI.PACKETA_KEY) delete SHIP.packeta;  /* bez kľúča Packety sa nedá vybrať výdajné miesto → len predajňa a Packeta na adresu */
   if (!SHIP[st.ship]) st.ship = "odber";
   if (!PAY[st.pay]) st.pay = PAY.karta ? "karta" : "prevzatie";
   const shipPrice = k => (k !== "odber" && cartTotal() >= FREE) ? 0 : SHIP[k].price;
@@ -191,7 +197,12 @@
   function stepDone() {
     return `<section class="kdone">${ico("checkC")}<span class="label">Objednávka prijatá</span>
       <h2 class="h2x">Ďakujeme za objednávku!</h2>
-      <div class="kdone__no">Číslo objednávky: <b>${st.no || ""}</b></div>
+      <div class="kdone__no">Číslo objednávky: <b>${esc(st.no || "")}</b></div>
+      ${st.paid ? `<p><b>Platba kartou prebehla.</b></p>` : ""}
+      ${st.payFail ? `<p><b>Platba kartou neprebehla.</b> Objednávku máme uloženú – ozveme sa vám a dohodneme platbu, alebo nám zavolajte.</p>` : ""}
+      ${st.bank ? `<div class="kbank">${st.bank.qr}<div><b>Zaplaťte prevodom</b><span>Naskenujte QR kód v bankovej aplikácii alebo zadajte:</span>
+        <dl><dt>IBAN</dt><dd>${esc(st.bank.iban)}</dd><dt>Príjemca</dt><dd>${esc(st.bank.name)}</dd><dt>Suma</dt><dd>${eur(st.bank.amount)}</dd><dt>Variabilný symbol</dt><dd>${esc(st.bank.vs)}</dd></dl>
+        <small>Údaje sme poslali aj e-mailom.</small></div></div>` : ""}
       <p>${st.ship === "odber" ? `Keď bude objednávka pripravená na odber v predajni (${FIRM.street}, Piešťany), ozveme sa vám.` : "Potvrdenie pošleme na váš e-mail a o odoslaní vás budeme informovať."} Otázky? Volajte <a href="tel:${tel}"><b>${FIRM.phone}</b></a>.</p>
       ${DAMI.API ? "" : `<p class="kdone__note">Toto je prototyp nového e-shopu – objednávka sa v skutočnosti neodoslala.</p>`}
       <a class="btn btn--red bx" href="index.html">Späť na hlavnú stránku ${arrow}</a></section>`;
@@ -291,9 +302,10 @@
       const r = await fetch(DAMI.API + "/api/objednavky", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.error || "Objednávku sa nepodarilo odoslať.");
-      st.no = d.number; st.sum = d.total;
+      st.no = d.number; st.sum = d.total; st.bank = d.bank || null;
       document.dispatchEvent(new CustomEvent("dami:purchase", { detail: { number: d.number, total: d.total, items: body.items } }));
       store.set("dami-cart", []); DAMI.syncBadges();
+      if (d.redirect) { location.href = d.redirect; return; }
       go(3);
     } catch (err) {
       DAMI.toast(err.message && !/fetch|network/i.test(err.message) ? err.message : `Objednávku sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na ${FIRM.phone}.`);

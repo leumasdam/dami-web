@@ -13,6 +13,8 @@ const OUT = path.resolve(ROOT, arg("--out", "dist"));
 const NOINDEX = process.argv.includes("--noindex");
 /* server objednávok (dami-shop, POST /api/objednavky); bez neho košík objednávku nikam nepošle */
 const API = arg("--api", "https://dami-shop-pi.vercel.app").replace(/\/$/, "");
+/* verejný kľúč Packety (client.packeta.com → Nastavenia) pre výber výdajného miesta; --karta 1 = platba kartou (server má STRIPE_SECRET_KEY) */
+const PACKETA = arg("--packeta", process.env.DAMI_PACKETA_KEY || ""), KARTA = arg("--karta", "") === "1";
 const LIMIT = +arg("--limit", 0);
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -127,7 +129,7 @@ const oneCatalog = s => s.replace(/<script src="data\/(catalog[a-z-]*|feed-loade
 function page(name, { title, desc, url, robots = "index,follow", flags = {}, head = "", body = null, og = {} }) {
   let s = oneCatalog(tpl[name]);
   const rb = NOINDEX ? "noindex,nofollow" : robots;
-  const js = Object.entries({ DAMI_LIVE: 1, DAMI_PAGE: name, ...(API ? { DAMI_API: API } : {}), ...flags }).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join("");
+  const js = Object.entries({ DAMI_LIVE: 1, DAMI_PAGE: name, ...(API ? { DAMI_API: API } : {}), ...(PACKETA ? { DAMI_PACKETA_KEY: PACKETA } : {}), ...(KARTA ? { DAMI_KARTA: 1 } : {}), ...flags }).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join("");
   const meta = [
     `<base href="/">`, `<link rel="icon" href="/img/hand-red.svg" type="image/svg+xml">`,
     `<script>${js}</script>`,

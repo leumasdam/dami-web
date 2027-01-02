@@ -204,3 +204,12 @@
 
 /* mobil 29. 12.: prázdny košík – tlačidlá rovnako široké pod sebou */
 @media (max-width: 640px) { .kempty__cta { display: grid; width: 100%; max-width: 300px; } .kempty__cta .btn { justify-content: center; } }
+/* platba prevodom na stránke poďakovania: QR PAY by square + údaje */
+.kbank { display: flex; gap: 20px; align-items: center; text-align: left; background: #fff; border-radius: var(--r-s); padding: 18px; max-width: 560px; }
+.kbank > svg { width: 150px; height: 150px; flex: none; }
+.kbank > div { display: grid; gap: 6px; font-size: 15px; }
+.kbank span, .kbank small { color: var(--muted); }
+.kbank dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 4px 0; }
+.kbank dt { color: var(--muted); } .kbank dd { margin: 0; font-weight: 700; }
+@media (max-width: 560px) { .kbank { flex-direction: column; } }
+
