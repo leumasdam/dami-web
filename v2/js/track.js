@@ -18,7 +18,10 @@
 
   /* ---------- súhlas (Consent Mode v2) ---------- */
   const CK = "dami-consent";
-  const saved = (() => { try { return localStorage.getItem(CK); } catch { return null; } })();
+  /* voľba sa ukladá do localStorage aj do cookie na rok: keď prehliadač jedno z úložísk blokuje alebo maže (súkromné okno, prehliadač v aplikácii), platí druhé */
+  const ckRead = () => { try { const m = document.cookie.match(/(?:^|;\s*)dami-consent=([a-z]+)/); return m ? m[1] : null; } catch { return null; } };
+  const saved = (() => { try { return localStorage.getItem(CK) || ckRead(); } catch { return ckRead(); } })();
+  const ckSave = v => { try { localStorage.setItem(CK, v); } catch {} try { document.cookie = `dami-consent=${v}; max-age=31536000; path=/; SameSite=Lax; Secure`; } catch {} };
   const granted = { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" };
   const denied = { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
   gtag("consent", "default", { ...denied, functionality_storage: "granted", security_storage: "granted", wait_for_update: 500 });
@@ -82,7 +85,7 @@
       b.innerHTML = `<p><b>Cookies.</b> Pomáhajú nám merať návštevnosť a ukazovať relevantné ponuky. Nevyhnutné cookies pre košík fungujú vždy.</p>
         <div class="ckb__btns"><button type="button" data-ck="none">Len nevyhnutné</button><button type="button" data-ck="analytics">Len meranie</button><button type="button" class="ckb__all" data-ck="all">Prijať všetko</button></div>`;
       b.addEventListener("click", e => { const v = e.target.closest("[data-ck]")?.dataset.ck; if (!v) return;
-        try { localStorage.setItem(CK, v); } catch {}
+        ckSave(v);
         gtag("consent", "update", v === "all" ? granted : v === "analytics" ? { ...denied, analytics_storage: "granted" } : denied);
         b.remove(); });
       document.body.appendChild(b);
