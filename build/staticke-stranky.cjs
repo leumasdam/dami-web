@@ -2,15 +2,17 @@
    (titulok, popis, h1, cena, vlastnosti, odkazy, štruktúrované dáta), plus sitemap, robots, 404 a presmerovania starých adries.
    Prototyp v2 na GitHub Pages ostáva bez zmeny (bez DAMI_LIVE beží na ?p= a ?c=).
 
-   Použitie: node build/staticke-stranky.cjs [--site https://www.dami-pracovne-odevy.sk] [--out dist] [--noindex] [--limit 50]
+   Použitie: node build/staticke-stranky.cjs [--site https://damiodevy.sk] [--api https://dami-shop-pi.vercel.app] [--out dist] [--noindex] [--limit 50]
    --noindex  náhľad: všetky stránky noindex + robots.txt zakáže prechádzanie (kým nebeží ostrá doména)
    --limit N  len prvých N produktov (rýchly test) */
 const fs = require("fs"), path = require("path"), katalog = require("./katalog.cjs");
 const ROOT = katalog.ROOT, V2 = path.join(ROOT, "v2");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
-const SITE = arg("--site", "https://www.dami-pracovne-odevy.sk").replace(/\/$/, "");
+const SITE = arg("--site", "https://damiodevy.sk").replace(/\/$/, "");
 const OUT = path.resolve(ROOT, arg("--out", "dist"));
 const NOINDEX = process.argv.includes("--noindex");
+/* server objednávok (dami-shop, POST /api/objednavky); bez neho košík objednávku nikam nepošle */
+const API = arg("--api", "https://dami-shop-pi.vercel.app").replace(/\/$/, "");
 const LIMIT = +arg("--limit", 0);
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -125,7 +127,7 @@ const oneCatalog = s => s.replace(/<script src="data\/(catalog[a-z-]*|feed-loade
 function page(name, { title, desc, url, robots = "index,follow", flags = {}, head = "", body = null, og = {} }) {
   let s = oneCatalog(tpl[name]);
   const rb = NOINDEX ? "noindex,nofollow" : robots;
-  const js = Object.entries({ DAMI_LIVE: 1, DAMI_PAGE: name, ...flags }).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join("");
+  const js = Object.entries({ DAMI_LIVE: 1, DAMI_PAGE: name, ...(API ? { DAMI_API: API } : {}), ...flags }).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join("");
   const meta = [
     `<base href="/">`, `<link rel="icon" href="/img/hand-red.svg" type="image/svg+xml">`,
     `<script>${js}</script>`,
