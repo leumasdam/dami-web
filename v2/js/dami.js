@@ -183,7 +183,9 @@
   function mega(k) {
     const s = D.sections[k]; if (!s) return "";
     const subs = s.subs.filter(c => D.cats[c]?.products.length);
-    const cols = [[], [], []]; subs.forEach((c, i) => cols[Math.floor(i / Math.ceil(subs.length / 3))].push(c));
+    /* podkategórie najviac po 6 pod sebou; voľné stĺpce zaplnia značky a pomoc (predtým sa 3 podkategórie roztiahli do 3 prázdnych stĺpcov) */
+    const nCol = Math.min(3, Math.max(1, Math.ceil((subs.length + 1) / 6))), per = Math.ceil(subs.length / nCol);
+    const cols = [[], [], []]; subs.forEach((c, i) => cols[Math.floor(i / per)].push(c));
     const bc = new Map(); secProducts(k).forEach(p => { if (p.brand) bc.set(p.brand, (bc.get(p.brand) || 0) + 1); });
     const brands = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
     const zd = k === "zdravotnictvo", allUrl = zd ? "zdravotnictvo.html#vsetko" : catUrl(k);
@@ -191,7 +193,8 @@
     return `<div class="mega"><div class="mega__in">
       ${cols.map((col, i) => col.length ? `<div>${i === 0 ? `<h4>${esc(s.name)}</h4>` : "<h4>&nbsp;</h4>"}<ul>${i === 0 ? `<li><a class="mega__all" href="${allUrl}"><b>Všetky produkty</b> <small>${secProducts(k).length}</small></a></li>` : ""}${col.map(c =>
         `<li><a href="${catUrl(c)}">${esc(D.cats[c].name)} <small>${D.cats[c].products.length}</small></a></li>`).join("")}</ul></div>` :
-        (brands.length ? `<div><h4>Značky</h4><ul>${brands.map(b => `<li><a href="${brandUrl(b)}">${esc(b)}</a></li>`).join("")}</ul></div>` : "<div></div>")).join("")}
+        (i === nCol && brands.length ? `<div><h4>Značky</h4><ul>${brands.map(b => `<li><a href="${brandUrl(b)}">${esc(b)}</a></li>`).join("")}</ul></div>`
+          : `<div><h4>Poradíme</h4><ul><li><a href="velkosti.html">Veľkostné tabuľky</a></li><li><a href="vyroba.html">Výšivka a potlač loga</a></li><li><a href="pre-firmy.html">Ponuka pre firmy</a></li><li><a href="predajna.html">Vyskúšajte v predajni</a></li><li><a href="tel:${FIRM.phone.replace(/\s/g, "")}">${FIRM.phone}</a></li></ul></div>`)).join("")}
       <a class="mega__feat" href="${k === "zdravotnictvo" ? "zdravotnictvo.html" : catUrl(k)}"><img src="${SEC_IMG[k]}" alt="" loading="lazy">
         <span class="eyebrow">${secProducts(k).length} produktov</span><b>Zobraziť celú kategóriu ${esc(s.name.toLowerCase())}</b></a>
     </div></div>`;
