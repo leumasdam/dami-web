@@ -376,7 +376,7 @@
 .firm2__list { margin: 0; padding: 26px 24px; list-style: none; background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 12px; font-weight: 700; font-size: 15.5px; }
 .firm2__list li { display: flex; gap: 10px; align-items: center; }
 .firm2__list li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex: none; }
-.firm2:hover .btn { background: var(--red-2); }
+@media (hover: hover) { .firm2:hover .btn { background: var(--red-2); } }
 .firm2__txt .btn { align-self: flex-end; }
 @media (max-width: 1060px) { .firm2 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) {

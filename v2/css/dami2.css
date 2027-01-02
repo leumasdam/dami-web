@@ -523,3 +523,5 @@ html.is-capped body { max-width: calc(1440px / var(--k, 1)); margin-inline: auto
 .ballx a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .ballx a:hover { text-decoration-color: var(--red); }
 .ballx small { color: var(--muted-2); }
+/* dotyk: ťuknutie na odkaz/tlačidlo hneď reaguje (bez čakania na dvojité ťuknutie = zoom), bez sivého bliknutia */
+a, button, label, summary, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
